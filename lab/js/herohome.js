@@ -1,12 +1,12 @@
 // Home hero pieces shared by the members Lab (app.js) and the free Lab (free.js): the learning journey strip and the animated SQL demo.
-import { esc, hl } from "./sqlpanel.js?v=0705d1b1c3";
-import { t } from "./i18n.js?v=0705d1b1c3";
+import { esc, hl } from "./sqlpanel.js?v=8057ddf851";
+import { t } from "./i18n.js?v=8057ddf851";
 
-// Learning journey strip on the home hero (same four steps as the thehaudata.com landing page). Step 3 is the one this Lab trains.
+// Learning journey strip on the home hero (same four steps as the thehaudata.com landing page). Step 2 is the one this Lab trains.
 const STEPS = [
   { ico: "🧱", title: "Data Foundation", chips: ["SQL fundamentals", "Basic statistics", "Data thinking"] },
-  { ico: "🛠️", title: "Tech Stacks", chips: ["SQL", "Python", "Power BI", "Looker Studio", "Agentic AI"] },
   { ico: "🧠", title: "Mindset & Analytical Thinking", chips: ["Issue tree", "Hypotheses", "Storytelling"], on: true },
+  { ico: "🛠️", title: "Tech Stacks", chips: ["SQL", "Python", "Power BI", "Looker Studio", "Agentic AI"] },
   { ico: "🚀", title: "Hands-on Case Studies & Projects", chips: ["Real-life case studies", "Capstone", "Portfolio"] },
 ];
 export const journey = () => `<div class="jr" role="list" aria-label="${esc(t("Learning journey"))}"><div class="jrh"><span>${t("Learning journey")}</span><i></i></div>

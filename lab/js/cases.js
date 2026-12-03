@@ -1,9 +1,9 @@
-import { mount as mountSql, confirmDialog } from "./sqlpanel.js?v=0705d1b1c3";
-import { MODE } from "./mode.js?v=0705d1b1c3";
-import * as free from "./free.js?v=0705d1b1c3";
-import { chip, DOMAINS } from "./domains.js?v=0705d1b1c3";
-import { t, getLang } from "./i18n.js?v=0705d1b1c3";
-import { resizable } from "./splitter.js?v=0705d1b1c3";
+import { mount as mountSql, confirmDialog } from "./sqlpanel.js?v=8057ddf851";
+import { MODE } from "./mode.js?v=8057ddf851";
+import * as free from "./free.js?v=8057ddf851";
+import { chip, DOMAINS } from "./domains.js?v=8057ddf851";
+import { t, getLang } from "./i18n.js?v=8057ddf851";
+import { resizable } from "./splitter.js?v=8057ddf851";
 
 // Ported from case-studies-src/cases.template.html. Changes: data passed in, live SQL editor in step 3, hub wording.
 export function mountCases(DATA){

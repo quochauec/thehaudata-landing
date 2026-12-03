@@ -1,12 +1,12 @@
 // Homework zone: lessons -> questions. Each question has a Vietnamese brief, a hint, the editor, an answer check
 // (where the output is fixed) and the model answer.
-import * as engine from "./engine.js?v=0705d1b1c3";
-import { MODE } from "./mode.js?v=0705d1b1c3";
-import * as free from "./free.js?v=0705d1b1c3";
-import { mount, esc, hl, resultTable, resultMeta, confirmDialog } from "./sqlpanel.js?v=0705d1b1c3";
-import { chip, chipsFor, DOMAINS } from "./domains.js?v=0705d1b1c3";
-import { t, getLang } from "./i18n.js?v=0705d1b1c3";
-import { resizable } from "./splitter.js?v=0705d1b1c3";
+import * as engine from "./engine.js?v=8057ddf851";
+import { MODE } from "./mode.js?v=8057ddf851";
+import * as free from "./free.js?v=8057ddf851";
+import { mount, esc, hl, resultTable, resultMeta, confirmDialog } from "./sqlpanel.js?v=8057ddf851";
+import { chip, chipsFor, DOMAINS } from "./domains.js?v=8057ddf851";
+import { t, getLang } from "./i18n.js?v=8057ddf851";
+import { resizable } from "./splitter.js?v=8057ddf851";
 
 
 const LS = {
