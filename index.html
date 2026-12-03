@@ -373,7 +373,10 @@
   .fb-text{font-size:.85rem;color:var(--ink2);line-height:1.68;font-weight:500}
   .fb-tag{margin-top:11px}
   .fb-tag span{font-size:.71rem;font-weight:700;background:var(--violet-pale);color:var(--violet);border:1.5px solid var(--border);border-radius:20px;padding:2px 9px}
-  .off-row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:28px}
+  .off-row{display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin-bottom:28px}
+  .off-row>.off-card{flex:0 0 calc((100% - 26px)/3)}
+  @media(max-width:1024px){.off-row>.off-card{flex-basis:calc((100% - 13px)/2)}}
+  @media(max-width:600px){.off-row>.off-card{flex-basis:100%}}
   .off-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:16px;transition:all .2s}
   .off-card:hover{border-color:var(--violet);box-shadow:var(--shadow-sm)}
   .off-co{font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--violet)}
@@ -962,7 +965,7 @@
     -->
     <div style="margin-top:36px">
       <img
-        src="images/companies.webp" loading="lazy" decoding="async"
+        src="images/companies.webp?v=20261203b" loading="lazy" decoding="async"
         alt="Các công ty học viên TheHauData Academy đang làm việc"
         class="logo-wall-img"
       >
@@ -1223,6 +1226,7 @@
     <div class="reveal" style="margin:28px 0">
       <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px">🎉 Học viên đã nhận offer tại</p>
       <div class="off-row">
+        <div class="off-card"><div class="off-co">Samsung</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
         <div class="off-card"><div class="off-co">Colgate-Palmolive</div><div class="off-role">Data Analytics Engineer (DAE)</div><div class="off-who">Học viên Pro Analyst</div></div>
         <div class="off-card"><div class="off-co">VNG</div><div class="off-role">Data Analyst Fresher</div><div class="off-who">Học viên Pro Analyst</div></div>
         <div class="off-card"><div class="off-co">Yes4All</div><div class="off-role">Business Intelligence Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
