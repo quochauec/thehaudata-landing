@@ -319,6 +319,47 @@
   .step-card h3{font-family:var(--font-display);font-weight:800;font-size:.94rem;color:var(--ink);margin-bottom:7px}
   .step-card p{font-size:.83rem;color:var(--muted);font-weight:500;line-height:1.6}
 
+
+  /* ── PROJECT SHOWCASE ── */
+  .ps-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .ps-stat{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-sm)}
+  .ps-stat b{display:block;font-family:var(--font-display);font-weight:900;font-size:1.9rem;line-height:1;background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ps-stat span{display:block;font-size:.8rem;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.4}
+  .ps-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 18px}
+  .ps-chip{font-family:var(--font-body);font-weight:800;font-size:.84rem;padding:9px 18px;border-radius:50px;border:2px solid var(--border);background:var(--surface);color:var(--ink2);cursor:pointer;transition:all .2s}
+  .ps-chip:hover{border-color:var(--violet-lite);color:var(--violet)}
+  .ps-chip.active{background:var(--grad-hero);color:#fff;border-color:transparent;box-shadow:0 6px 20px rgba(91,33,255,.3)}
+  .ps-stage{display:grid;grid-template-columns:290px 1fr;gap:18px;background:linear-gradient(145deg,#140a3c,#22105e 60%,#3b1380);border-radius:calc(var(--radius) + 6px);padding:18px;box-shadow:0 24px 60px rgba(26,10,79,.35)}
+  .ps-list{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+  .ps-item{display:flex;gap:11px;align-items:center;text-align:left;width:100%;padding:9px;border-radius:12px;border:1.5px solid transparent;background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+  .ps-item:hover{background:rgba(255,255,255,.1)}
+  .ps-item.active{background:rgba(255,255,255,.14);border-color:rgba(196,181,253,.7)}
+  .ps-item img{width:78px;height:44px;object-fit:cover;object-position:top;border-radius:6px;flex-shrink:0;background:#fff}
+  .ps-item b{display:block;font-size:.8rem;font-weight:800;line-height:1.3}
+  .ps-item small{display:block;font-size:.7rem;color:rgba(255,255,255,.65);font-weight:600;margin-top:2px}
+  .ps-view{min-width:0}
+  .ps-main{position:relative;border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:16/9;cursor:zoom-in}
+  .ps-main img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .25s}
+  .ps-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(13,10,40,.7);color:#fff;font-size:1.3rem;cursor:pointer;opacity:.85;transition:opacity .2s}
+  .ps-nav:hover{opacity:1}
+  .ps-prev{left:10px}.ps-next{right:10px}
+  .ps-count,.ps-zoom{position:absolute;bottom:10px;background:rgba(13,10,40,.75);color:#fff;font-size:.72rem;font-weight:800;padding:5px 11px;border-radius:50px}
+  .ps-count{left:10px}.ps-zoom{right:10px}
+  .ps-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:14px 2px 12px;color:#fff}
+  .ps-meta h3{font-family:var(--font-display);font-weight:900;font-size:1.12rem;line-height:1.3}
+  .ps-meta p{font-size:.8rem;color:rgba(255,255,255,.7);font-weight:600;margin-top:3px}
+  .ps-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .ps-tags span{font-size:.7rem;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 10px}
+  .ps-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+  .ps-thumbs button{flex:0 0 132px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;opacity:.6;transition:all .2s}
+  .ps-thumbs button.active,.ps-thumbs button:hover{opacity:1;border-color:#c4b5fd}
+  .ps-thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+  @media(max-width:900px){
+    .ps-stage{grid-template-columns:1fr;padding:12px}
+    .ps-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;order:2;padding-bottom:4px}
+    .ps-item{flex:0 0 220px}
+  }
+  @media(max-width:600px){.ps-stats{grid-template-columns:1fr}.ps-stat{display:flex;align-items:center;gap:12px;padding:12px 16px}.ps-stat span{margin-top:0}.ps-nav{width:34px;height:34px;font-size:1.1rem}.ps-zoom{display:none}}
   /* ── FEEDBACK ── */
   #feedback{background:var(--bg2)}
   .fb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:24px}
@@ -515,7 +556,7 @@
   @media(max-width:700px){.mp-tab{font-size:.8rem;padding:9px 14px}.mp-view{max-height:70vh}}
   /* Lightbox */
   .lbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,6,30,.92);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px}
-  .lbox.open{display:flex}
+  .lbox.open{display:flex;flex-direction:column}
   .lbox-inner{position:relative;max-width:92vw;max-height:90vh;border-radius:var(--radius);overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.6)}
   .lbox-inner img{display:block;max-width:92vw;max-height:85vh;object-fit:contain;border-radius:var(--radius)}
   .lbox-close{position:absolute;top:14px;right:14px;width:38px;height:38px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:1.1rem;transition:background .2s;z-index:10}
@@ -765,7 +806,7 @@
       </ul>
       <a class="btn-lab" href="https://thehaudata-open-lab.quochauec.workers.dev/#home" target="_blank" rel="noopener"><span>🚀 Học thử TheHauData Lab miễn phí<small>Lab premium được cấp miễn phí cho mentee khi đăng ký khoá</small></span><span class="bl-arrow">→</span></a>
       <div class="hero-actions">
-        <a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="btn-p">   Giữ slot Khoá 19 ✦   </a>
+        <a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="btn-p">   Giữ slot Khoá 20 ✦   </a>
         <a href="#tracks" class="btn-s">Xem chương trình →</a>
         <a href="https://zalo.me/0362550761" target="_blank" class="btn-p" style="white-space:nowrap">💬 Nhận tư vấn về khoá</a>
       </div>
@@ -818,7 +859,7 @@
   <div class="container reveal">
     <span class="eyebrow">🔥 Khoá sắp mở</span>
     <h2 class="sec-title">Upcoming <span class="gt">Courses</span></h2>
-    <p class="sec-sub">Khoá 19 chỉ còn 2–3 slot cuối. Khoá 20 đã mở tuyển sinh, dự kiến khai giảng sau Tết.</p>
+    <p class="sec-sub">Khoá 19 đã full slot. Khoá 20 đang mở tuyển sinh, dự kiến khai giảng sau Tết.</p>
 
     <div class="timeline">
 
@@ -832,7 +873,7 @@
               <h3 class="tl-title">Pro Analyst with Agentic AI</h3>
               <p class="tl-desc">Học trực tiếp 100% qua Zoom với mentor. Lớp nhỏ 25–30 người, chấm bài trực tiếp, feedback project live. Phiên bản mới tích hợp Agentic AI vào workflow phân tích.</p>
             </div>
-            <div class="tl-status open">CHỈ CÒN 2–3 SLOT CUỐI</div>
+            <div class="tl-status full">ĐÃ FULL SLOT</div>
           </div>
           <div class="tl-meta">
             <span class="tl-m">📅 Dự kiến khai giảng giữa tháng 12</span>
@@ -841,11 +882,11 @@
             <span class="tl-m" style="background:#fee2e2;border-color:#fca5a5;color:#dc2626">💰 <s>6.000.000</s> → 5.500.000 VNĐ · giảm 500K cho sinh viên &amp; học viên cũ giới thiệu (số lượng có giới hạn)</span>
           </div>
           <div class="tl-prog">
-            <div class="tl-prog-top"><span>🔥 Tiến độ tuyển sinh Khoá 19</span><b>Còn 2–3 slot cuối</b></div>
-            <div class="tl-prog-bar"><div class="tl-prog-fill"></div></div>
-            <p class="tl-prog-note">Khoá 19 chỉ còn 2–3 slot cuối. Lớp giới hạn 25–30 người, bạn chốt đăng ký sớm để giữ chỗ trước khi lớp full như Khoá 18.</p>
+            <div class="tl-prog-top"><span>🔥 Tiến độ tuyển sinh Khoá 19</span><b>Đã full slot</b></div>
+            <div class="tl-prog-bar"><div class="tl-prog-fill" style="width:100%"></div></div>
+            <p class="tl-prog-note">Khoá 19 đã full slot, cảm ơn các bạn đã tin tưởng. Bạn nào chưa kịp đăng ký thì giữ chỗ Khoá 20 nhé.</p>
           </div>
-          <a href="https://zalo.me/0362550761" target="_blank" class="btn-p" style="margin-top:18px;display:inline-flex;font-size:.85rem;padding:10px 22px">💬 Giữ slot cuối Khoá 19 →</a>
+          <a href="https://zalo.me/0362550761" target="_blank" class="btn-s" style="margin-top:18px;display:inline-flex;font-size:.85rem;padding:10px 22px">💬 Đăng ký giữ chỗ Khoá 20 →</a>
         </div>
       </div>
 
@@ -857,7 +898,7 @@
             <div>
               <div class="tl-badge">🎥 Live Zoom · Khoá 20</div>
               <h3 class="tl-title">Pro Analyst with Agentic AI</h3>
-              <p class="tl-desc">Khoá 20 đã mở tuyển sinh. Vẫn học trực tiếp 100% qua Zoom với mentor, lớp nhỏ, chấm bài và feedback project live. Bạn chưa kịp vào Khoá 19 thì đăng ký Khoá 20 để giữ chỗ sớm.</p>
+              <p class="tl-desc">Khoá 20 đã mở tuyển sinh. Vẫn học trực tiếp 100% qua Zoom với mentor, lớp nhỏ, chấm bài và feedback project live. Khoá 19 đã full slot, bạn đăng ký Khoá 20 để giữ chỗ sớm.</p>
             </div>
             <div class="tl-status open">ĐANG MỞ TUYỂN SINH</div>
           </div>
@@ -866,7 +907,7 @@
             <span class="tl-m">🎓 24–26 buổi</span>
             <span class="tl-m">👥 Lớp 25–30 người</span>
           </div>
-          <a href="https://zalo.me/0362550761" target="_blank" class="btn-s" style="margin-top:18px;display:inline-flex;font-size:.85rem;padding:10px 22px">💬 Đăng ký giữ chỗ Khoá 20 →</a>
+          <a href="https://zalo.me/0362550761" target="_blank" class="btn-p" style="margin-top:18px;display:inline-flex;font-size:.85rem;padding:10px 22px">💬 Đăng ký giữ chỗ Khoá 20 →</a>
         </div>
       </div>
 
@@ -1088,7 +1129,7 @@
         <div class="p-row"><span class="p-old">6.000.000 VNĐ</span><span class="p-save">🔥 Giảm 500K</span></div>
         <div class="p-main">5.500.000</div>
         <div class="p-per">VNĐ / khoá · 24–26 buổi · Sinh viên được hỗ trợ đóng học phí sau</div>
-        <div class="p-limit">⏳ Ưu đãi 500K cho sinh viên &amp; đăng ký qua học viên cũ giới thiệu. Số lượng có giới hạn, hết khi lớp đủ sĩ số (Khoá 19 chỉ còn 2–3 slot cuối, Khoá 20 đang mở tuyển sinh).</div>
+        <div class="p-limit">⏳ Ưu đãi 500K cho sinh viên &amp; đăng ký qua học viên cũ giới thiệu. Số lượng có giới hạn, hết khi lớp đủ sĩ số (Khoá 19 đã full slot, Khoá 20 đang mở tuyển sinh).</div>
         <ul class="pf">
           <li><span class="pfchk">✓</span>Học trực tiếp 90% qua Zoom với mentor + 10% các buổi bổ sung kiến thức</li>
           <li><span class="pfchk">✓</span>Chấm chữa từng bài tập, feedback loop liên tục</li>
@@ -1100,7 +1141,7 @@
           <li><span class="pfchk">✓</span>AI Agent (Claude) như analytics co-pilot (webinar sharing bonus)</li>
         </ul>
 
-        <a href="https://zalo.me/0362550761" target="_blank" class="pcta pcta-m">Giữ slot cuối Khoá 19 →</a>
+        <a href="https://zalo.me/0362550761" target="_blank" class="pcta pcta-m">Giữ chỗ Khoá 20 →</a>
       </div>
       <div class="pcard">
         <div class="pop-badge">⭐ Tiết kiệm & linh hoạt nhất</div>
@@ -1167,12 +1208,14 @@
       <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px;text-align:center">📸 Tin nhắn &amp; phản hồi thật từ mentees</p>
       <div class="mp-tabs" role="tablist">
         <button class="mp-tab active" role="tab" data-mp="achievements">🎉 Thành tích</button>
+        <button class="mp-tab" role="tab" data-mp="selfreview">⭐ Mentee kể lại hành trình</button>
         <button class="mp-tab" role="tab" data-mp="feedbacks">💬 Course Feedbacks</button>
         <button class="mp-tab" role="tab" data-mp="referral">🤝 Referral từ mentee</button>
         <button class="mp-tab" role="tab" data-mp="community">☕ Career Support &amp; Community</button>
       </div>
       <p class="mp-hint">Cuộn để xem tiếp · Bấm vào ảnh để phóng to, đọc rõ từng tin nhắn</p>
       <div class="mp-panel active" id="mp-achievements"><div class="mp-view" data-title="Thành tích của mentees"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img src="images/mentee/achievements.webp" loading="lazy" decoding="async" alt="Thành tích của mentees: offer letter và tin nhắn báo tin vui"></div></div>
+      <div class="mp-panel" id="mp-selfreview"><div class="mp-view" data-title="Mentee kể lại hành trình"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/self-review.webp" decoding="async" alt="Mentee tự chia sẻ hành trình: offer, phỏng vấn, cuộc thi và review khoá học"></div></div>
       <div class="mp-panel" id="mp-feedbacks"><div class="mp-view" data-title="Course Feedbacks"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/feedbacks.webp" decoding="async" alt="Feedback của mentees về khoá học"></div></div>
       <div class="mp-panel" id="mp-referral"><div class="mp-view" data-title="Referral từ mentee các khoá"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/referral.webp" decoding="async" alt="Mentee giới thiệu bạn bè đến khoá học"></div></div>
       <div class="mp-panel" id="mp-community"><div class="mp-view" data-title="Career Support, Catchup &amp; Community"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/community.webp" decoding="async" alt="Catch-up offline và cộng đồng mentees"></div></div>
@@ -1212,71 +1255,55 @@
 <!-- MENTEE PROJECT SNAPSHOTS -->
 <section id="projects">
   <div class="container reveal">
-    <span class="eyebrow">📁 Project chất lượng</span>
-    <h2 class="sec-title">Dự án thực tế của <span class="gt">học viên</span></h2>
-    <p class="sec-sub">Mỗi học viên hoàn thành capstone project chuyên nghiệp — phân tích dữ liệu thực, insight thực, sẵn sàng cho portfolio. Click vào ảnh để xem chi tiết.</p>
+    <span class="eyebrow">📁 Capstone Projects</span>
+    <h2 class="sec-title">Học viên làm project <span class="gt">như analyst đi làm thật</span></h2>
+    <p class="sec-sub">Đây là slide trích từ deck capstone của học viên: từ issue tree, phân tích, đến recommendation cho business. Chọn một project để xem, bấm vào slide để phóng to.</p>
 
-    <div class="proj-grid">
+    <div class="ps-stats">
+      <div class="ps-stat"><b>13</b><span>deck capstone tiêu biểu</span></div>
+      <div class="ps-stat"><b>370+</b><span>slide phân tích</span></div>
+      <div class="ps-stat"><b>5</b><span>lĩnh vực: E-commerce, Credit Risk, Gaming, F&amp;B, Transport</span></div>
+    </div>
 
-      <!-- Project 1 -->
-      <div class="proj-card" onclick="openLbox(0)">
-        <img src="images/proj-1.webp" loading="lazy" decoding="async" alt="Consumer Finance Rate Analysis">
-        <div class="proj-overlay"></div>
-        <div class="proj-zoom-btn">⛶</div>
-        <div class="proj-info">
-          <h4>Consumer Finance Rate Analysis</h4>
-          <p>Competitive benchmarking · Market positioning · Data visualization</p>
-          <span class="proj-tag">Capstone Project</span>
+    <div class="ps-filters" id="psFilters" role="tablist">
+      <button class="ps-chip active" data-f="all">Tất cả</button>
+      <button class="ps-chip" data-f="ecom">🛒 E-commerce</button>
+      <button class="ps-chip" data-f="risk">🏦 Credit Risk</button>
+      <button class="ps-chip" data-f="game">🎮 Gaming</button>
+      <button class="ps-chip" data-f="fnb">☕ F&amp;B Rewards</button>
+      <button class="ps-chip" data-f="transport">🚆 Transport</button>
+    </div>
+
+    <div class="ps-stage">
+      <div class="ps-list" id="psList"></div>
+      <div class="ps-view">
+        <div class="ps-main" id="psMain" title="Bấm để phóng to">
+          <img id="psImg" src="images/projects/credit-phuc-1.webp" alt="Slide project học viên" decoding="async">
+          <button class="ps-nav ps-prev" id="psPrev" type="button" aria-label="Slide trước">‹</button>
+          <button class="ps-nav ps-next" id="psNext" type="button" aria-label="Slide sau">›</button>
+          <span class="ps-count" id="psCount">1 / 5</span>
+          <span class="ps-zoom">⛶ Phóng to</span>
         </div>
-      </div>
-
-      <!-- Project 2 -->
-      <div class="proj-card" onclick="openLbox(1)">
-        <img src="images/proj-2.webp" loading="lazy" decoding="async" alt="Fraud Transaction Flow Analysis">
-        <div class="proj-overlay"></div>
-        <div class="proj-zoom-btn">⛶</div>
-        <div class="proj-info">
-          <h4>Fraud Transaction Flow Analysis</h4>
-          <p>SQL · MCC analysis · Behavioral analytics · Takeaways</p>
-          <span class="proj-tag">Capstone Project</span>
+        <div class="ps-meta">
+          <div>
+            <h3 id="psTitle"></h3>
+            <p id="psWho"></p>
+          </div>
+          <div class="ps-tags" id="psTags"></div>
         </div>
+        <div class="ps-thumbs" id="psThumbs"></div>
       </div>
-
-      <!-- Project 3 -->
-      <div class="proj-card" onclick="openLbox(2)">
-        <img src="images/proj-3.webp" loading="lazy" decoding="async" alt="Customer & Revenue Analysis">
-        <div class="proj-overlay"></div>
-        <div class="proj-zoom-btn">⛶</div>
-        <div class="proj-info">
-          <h4>Customer & Revenue Traffic Analysis</h4>
-          <p>Power BI · Traffic source analysis · Age segmentation · Storytelling</p>
-          <span class="proj-tag">Capstone Project</span>
-        </div>
-      </div>
-
-      <!-- Project 4 -->
-      <div class="proj-card" onclick="openLbox(3)">
-        <img src="images/proj-4.webp" loading="lazy" decoding="async" alt="Cafe Rewards Offer Performance Analysis">
-        <div class="proj-overlay"></div>
-        <div class="proj-zoom-btn">⛶</div>
-        <div class="proj-info">
-          <h4>Cafe Rewards — Offer Performance Analysis</h4>
-          <p>Issue tree · Offer segmentation · Conversion analysis · Recommendations</p>
-          <span class="proj-tag">Capstone Project</span>
-        </div>
-      </div>
-
     </div>
 
     <div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px">
-      <a href="https://docs.google.com/document/d/13IJC09e8tDsWtm4iSBVQ6x--8QvrbeJl0tiEGNXtjD0/edit?tab=t.0" target="_blank" rel="noopener" class="btn-p">Xem Projects nổi bật →</a>
+      <a href="https://docs.google.com/document/d/13IJC09e8tDsWtm4iSBVQ6x--8QvrbeJl0tiEGNXtjD0/edit?tab=t.0" target="_blank" rel="noopener" class="btn-p">Xem thêm projects nổi bật →</a>
     </div>
 
     <div style="margin-top:20px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <div style="font-size:1.5rem">💡</div>
       <div>
-        <div style="font-family:var(--font-display);font-weight:800;font-size:.93rem;color:var(--ink)">Project được mentor review & feedback trực tiếp</div>
-        <div style="font-size:.82rem;color:var(--muted);font-weight:500;margin-top:2px">Mỗi học viên nhận feedback chi tiết — dùng ngay cho CV và portfolio khi ứng tuyển</div>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:.93rem;color:var(--ink)">Project được mentor review &amp; feedback trực tiếp</div>
+        <div style="font-size:.82rem;color:var(--muted);font-weight:500;margin-top:2px">Mỗi học viên nhận feedback chi tiết, dùng ngay cho CV và portfolio khi ứng tuyển</div>
       </div>
     </div>
   </div>
@@ -1366,7 +1393,7 @@
   <div class="ci reveal">
     <span class="eyebrow" style="margin:0 auto 14px;display:inline-flex">🚀 Bắt đầu ngay hôm nay</span>
     <h2>Sẵn sàng bắt đầu hành trình<br><span class="gt">Data Analytics</span> của bạn?</h2>
-    <p>Khoá 19 chỉ còn 2–3 slot cuối, Khoá 20 đã mở tuyển sinh (dự kiến khai giảng sau Tết). Nhắn mentor để được tư vấn khoá phù hợp và giữ chỗ trước khi lớp full.</p>
+    <p>Khoá 19 đã full slot, Khoá 20 đang mở tuyển sinh (dự kiến khai giảng sau Tết). Nhắn mentor để được tư vấn khoá phù hợp và giữ chỗ trước khi lớp full.</p>
     <a class="btn-lab btn-lab-sm" href="https://thehaudata-open-lab.quochauec.workers.dev/#home" target="_blank" rel="noopener"><span>🚀 Học thử TheHauData Lab miễn phí</span><span class="bl-arrow">→</span></a>
     <div class="cta-acts">
       <a href="https://zalo.me/0362550761" target="_blank" class="btn-p">Nhắn Zalo cho mentor ✦</a>
@@ -1437,7 +1464,7 @@
 <!-- MOBILE STICKY CTA BAR -->
 <div id="mobile-cta-bar">
   <a href="https://zalo.me/0362550761" target="_blank" class="mob-bar-zalo">💬 Nhắn Zalo</a>
-  <a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="mob-bar-reg">✦ Giữ slot cuối</a>
+  <a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="mob-bar-reg">✦ Giữ chỗ Khoá 20</a>
 </div>
 
 <script>
@@ -1467,12 +1494,7 @@
     });
   });
   // ── LIGHTBOX ──
-  const lboxData = [
-    { src:'images/proj-1.webp', title:'Consumer Finance Rate Analysis', desc:'Competitive benchmarking · Market positioning · Data visualization' },
-    { src:'images/proj-2.webp', title:'Fraud Transaction Flow Analysis', desc:'SQL · MCC analysis · Behavioral analytics · Takeaways' },
-    { src:'images/proj-3.webp', title:'Customer & Revenue Traffic Analysis', desc:'Power BI · Traffic source analysis · Age segmentation · Storytelling' },
-    { src:'images/proj-4.webp', title:'Cafe Rewards — Offer Performance Analysis', desc:'Issue tree · Offer segmentation · Conversion analysis · Recommendations' }
-  ];
+  let lboxData = [];
   let lboxCur = 0;
   const lbox = document.getElementById('lightbox');
   const lboxImg = document.getElementById('lboxImg');
@@ -1514,6 +1536,64 @@
     if (e.key === 'ArrowRight') shiftLbox(1);
     if (e.key === 'ArrowLeft') shiftLbox(-1);
   });
+
+
+  // ── PROJECT SHOWCASE ──
+  const PROJECTS = [
+    {id:'credit-phuc', n:5, d:'risk', title:'Nova Bank: Credit Risk Analytics', who:'Đặng Huy Phúc · K13', tags:['SQL Server','Python','Power BI','Default drivers']},
+    {id:'game', n:5, d:'game', title:'Player Retention & Monetization Optimization', who:'Game Analytics · Học viên TheHauData', tags:['Retention','Monetization','Issue tree']},
+    {id:'thelook-dan', n:5, d:'ecom', title:'The Look: Sales, Customer & Product Portfolio', who:'Chu Ngọc Linh Đan', tags:['Cohort retention','RFM','Product portfolio']},
+    {id:'credit-tam', n:6, d:'risk', title:'SHBFinance: Credit Risk Analysis', who:'Thanh Tâm', tags:['Roll rate','Vintage','Logistic regression','K-means']},
+    {id:'thelook-nhan', n:5, d:'ecom', title:'The Look: Traffic, User Funnel & Behaviors', who:'Nguyễn Lê Phúc Nhân · K07', tags:['Funnel','Traffic source','RFM']},
+    {id:'thelook-khang', n:5, d:'ecom', title:'Look E-commerce: Insights & Analysis', who:'Võ Hưng Khang', tags:['Basket analysis','LTV drivers','Return rate']},
+    {id:'coffee-ngan', n:6, d:'fnb', title:'Coffee Rewards Program Optimization', who:'Ngân Nguyễn · K11', tags:['Data cleaning','Offer analysis','RFM']},
+    {id:'thelook-ngan', n:6, d:'ecom', title:'The Look: Traffic, Growth & Operations', who:'Trần Lê Ngân · K11', tags:['SQL','Funnel','Revenue growth','Operations']},
+    {id:'thelook-bang', n:5, d:'ecom', title:'The Look: Business Performance & Customer Insights', who:'Thiên Băng · K06', tags:['Sales performance','Cohort','Root cause']},
+    {id:'train-linh', n:5, d:'transport', title:'UK Train: Operations & Passenger Behavior', who:'Linh Lê', tags:['Purchase patterns','Delay root cause','Issue tree']},
+    {id:'rail-ivy', n:4, d:'transport', title:'UK National Rail: Customer Behavior', who:'Ivy Phan · K06', tags:['Python','Segmentation','Customer profiles']},
+    {id:'cafe-dat', n:3, d:'fnb', title:'Cafe Rewards: Insights & Analysis', who:'Phạm Thành Đạt · K01', tags:['Power BI','Offer performance','Clustering']},
+    {id:'thelook-trang', n:4, d:'ecom', title:'The Look: Customer Segmentation & Behavior', who:'Mai Huyền Trang · K03', tags:['Power BI','Segmentation','RFM']}
+  ];
+  (function(){
+    const list=document.getElementById('psList'), img=document.getElementById('psImg'), thumbs=document.getElementById('psThumbs');
+    const tEl=document.getElementById('psTitle'), wEl=document.getElementById('psWho'), tagEl=document.getElementById('psTags'), cEl=document.getElementById('psCount');
+    let cur=PROJECTS[0], idx=0;
+    const src=(p,k,t)=>'images/projects/'+(t?'t/':'')+p.id+'-'+k+'.webp';
+    function renderList(f){
+      list.innerHTML=PROJECTS.filter(p=>f==='all'||p.d===f).map(p=>
+        `<button type="button" class="ps-item${p===cur?' active':''}" data-id="${p.id}"><img src="${src(p,1,1)}" alt="" loading="lazy"><span><b>${p.title}</b><small>${p.who}</small></span></button>`).join('');
+    }
+    function show(i){
+      idx=(i+cur.n)%cur.n; img.style.opacity=.25;
+      const n=new Image(); n.onload=()=>{img.src=n.src;img.style.opacity=1}; n.src=src(cur,idx+1);
+      img.alt=cur.title+' - slide '+(idx+1);
+      cEl.textContent=(idx+1)+' / '+cur.n;
+      thumbs.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('active',k===idx));
+      const a=thumbs.children[idx]; if(a) thumbs.scrollTo({left:a.offsetLeft-thumbs.offsetLeft-40,behavior:'smooth'});
+    }
+    function pick(p){
+      cur=p; tEl.textContent=p.title; wEl.textContent=p.who;
+      tagEl.innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
+      thumbs.innerHTML=Array.from({length:p.n},(_,k)=>`<button type="button" aria-label="Slide ${k+1}"><img src="${src(p,k+1,1)}" alt="" loading="lazy"></button>`).join('');
+      list.querySelectorAll('.ps-item').forEach(b=>b.classList.toggle('active',b.dataset.id===p.id));
+      show(0);
+    }
+    list.addEventListener('click',e=>{const b=e.target.closest('.ps-item');if(b)pick(PROJECTS.find(p=>p.id===b.dataset.id))});
+    thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...thumbs.children].indexOf(b))});
+    document.getElementById('psPrev').addEventListener('click',e=>{e.stopPropagation();show(idx-1)});
+    document.getElementById('psNext').addEventListener('click',e=>{e.stopPropagation();show(idx+1)});
+    document.getElementById('psMain').addEventListener('click',()=>{
+      lboxData=Array.from({length:cur.n},(_,k)=>({src:src(cur,k+1),title:cur.title,desc:cur.who+' · slide '+(k+1)+'/'+cur.n}));
+      openLbox(idx);
+    });
+    document.getElementById('psFilters').addEventListener('click',e=>{
+      const c=e.target.closest('.ps-chip'); if(!c) return;
+      document.querySelectorAll('.ps-chip').forEach(x=>x.classList.toggle('active',x===c));
+      const f=c.dataset.f; renderList(f);
+      const first=PROJECTS.find(p=>f==='all'||p.d===f); if(first) pick(first);
+    });
+    renderList('all'); pick(cur);
+  })();
 
 
   // ── MENTEE PROOF TABS + ZOOM ──
