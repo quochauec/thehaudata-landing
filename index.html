@@ -734,9 +734,9 @@
   /* ── ZONES (4 nav groups) + new section order ── */
   .zone{scroll-margin-top:66px}
   .nav-links a{white-space:nowrap;display:block}
-  @media(max-width:1180px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
-  /* 5 nav items no longer fit below 1100px: switch to the hamburger menu there */
-  @media(max-width:1100px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
+  @media(max-width:1360px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
+  /* 6 nav items no longer fit below 1200px: switch to the hamburger menu there */
+  @media(max-width:1200px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
   /* desktop: the hero card already lists the companies; strip only shows when .hero-visual is hidden */
   #logo-strip{display:none;background:var(--surface);border-top:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);padding:16px 40px}
   .ls-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.6;color:var(--muted);font-weight:600}
@@ -747,8 +747,8 @@
   @media(max-width:900px){#logo-strip{display:block}}
   @media(max-width:700px){#logo-strip{padding:14px 18px}.ls-inner{font-size:.84rem}}
   /* alternate backgrounds in the current section order */
-  #for-whom,#outcomes,#faq,#mentor,#company-logos,#feedback,#cta-final{background:var(--surface)}
-  #upcoming,#tracks,#pricing,#process,#why,#projects,#community{background:var(--bg2)}
+  #for-whom,#outcomes,#process,#why,#projects,#faq,#cta-final{background:var(--surface)}
+  #upcoming,#tracks,#pricing,#mentor,#company-logos,#feedback,#community{background:var(--bg2)}
   /* ── FEEDBACK SUMMARY (replaces offer cards + testimonial cards) ── */
   #mentee-proof{scroll-margin-top:80px}
   .fs-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin:26px 0 34px}
@@ -828,6 +828,7 @@
     <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
     <li><a href="#ve-mentor">Về Mentor</a></li>
     <li><a href="#hoc-vien">Feedbacks &amp; Outcome Học viên</a></li>
+    <li><a href="#faqs">FAQs</a></li>
     <li><a href="#cong-dong">Community</a></li>
     <li><a href="https://zalo.me/0362550761" target="_blank" class="nav-cta">💬 Nhắn Zalo giữ chỗ →</a></li>
   </ul>
@@ -844,6 +845,7 @@
     <a href="#chuong-trinh" class="mob-link">📖 Chương trình &amp; Học phí</a>
     <a href="#ve-mentor" class="mob-link">👤 Về Mentor</a>
     <a href="#hoc-vien" class="mob-link">🏆 Feedbacks &amp; Outcome Học viên</a>
+    <a href="#faqs" class="mob-link">❓ FAQs</a>
     <a href="#cong-dong" class="mob-link">🤝 Community</a>
     <div class="mob-cta-wrap">
       <a href="https://zalo.me/0362550761" target="_blank" class="mob-zalo-btn">💬 Nhắn Zalo tư vấn miễn phí</a>
@@ -1177,29 +1179,6 @@
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="container reveal">
-    <span class="eyebrow">❓ Câu hỏi thường gặp</span>
-    <h2 class="sec-title">Trước khi đăng ký, <span class="gt">bạn hay hỏi</span></h2>
-    <div class="faq-list">
-      <details class="faq-item" data-q="1"><summary><span class="faq-n">01</span>Mình trái ngành, chưa biết SQL thì có học được không?</summary><div class="faq-a"><p>Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: "Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL." Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước.</p></div></details>
-      <details class="faq-item" data-q="2"><summary><span class="faq-n">02</span>Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?</summary><div class="faq-a"><p>Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn.</p></div></details>
-      <details class="faq-item" data-q="3"><summary><span class="faq-n">03</span>Lớp học lúc mấy giờ? Lỡ buổi thì sao?</summary><div class="faq-a"><p>Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại.</p></div></details>
-      <details class="faq-item" data-q="4"><summary><span class="faq-n">04</span>Ngoài giờ học cần dành bao nhiêu thời gian?</summary><div class="faq-a"><p>Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần.</p></div></details>
-      <details class="faq-item" data-q="5"><summary><span class="faq-n">05</span>Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?</summary><div class="faq-a"><p>Khoá Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Khoá Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng.</p></div></details>
-      <details class="faq-item" data-q="6"><summary><span class="faq-n">06</span>Ngoài giờ học, mình hỏi bài ở đâu?</summary><div class="faq-a"><p>Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: "Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project."</p></div></details>
-      <details class="faq-item" data-q="7"><summary><span class="faq-n">07</span>Học xong có được hỗ trợ xin việc không?</summary><div class="faq-a"><p>Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio.</p></div></details>
-      <details class="faq-item" data-q="8"><summary><span class="faq-n">08</span>Cần chuẩn bị máy gì? Dùng MacBook có học được không?</summary><div class="faq-a"><p>Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt.</p></div></details>
-      <details class="faq-item" data-q="9"><summary><span class="faq-n">09</span>Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?</summary><div class="faq-a"><p>Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký.</p></div></details>
-    </div>
-    <div class="faq-more">
-      <p>Còn câu hỏi khác? Nhắn Zalo cho mentor.</p>
-      <a href="https://zalo.me/0362550761" target="_blank" class="btn-p">💬 Hỏi mentor qua Zalo</a>
-    </div>
-  </div>
-</section>
-
 <!-- PROCESS -->
 <section id="process">
   <div class="container reveal">
@@ -1442,6 +1421,34 @@
 
 </div>
 
+<!-- ═══ ZONE: FAQS ═══ -->
+<div class="zone" id="faqs" data-zone="faq">
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container reveal">
+    <span class="eyebrow">❓ Câu hỏi thường gặp</span>
+    <h2 class="sec-title">Trước khi đăng ký, <span class="gt">bạn hay hỏi</span></h2>
+    <div class="faq-list">
+      <details class="faq-item" data-q="1"><summary><span class="faq-n">01</span>Mình trái ngành, chưa biết SQL thì có học được không?</summary><div class="faq-a"><p>Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: "Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL." Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước.</p></div></details>
+      <details class="faq-item" data-q="2"><summary><span class="faq-n">02</span>Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?</summary><div class="faq-a"><p>Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn.</p></div></details>
+      <details class="faq-item" data-q="3"><summary><span class="faq-n">03</span>Lớp học lúc mấy giờ? Lỡ buổi thì sao?</summary><div class="faq-a"><p>Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại.</p></div></details>
+      <details class="faq-item" data-q="4"><summary><span class="faq-n">04</span>Ngoài giờ học cần dành bao nhiêu thời gian?</summary><div class="faq-a"><p>Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần.</p></div></details>
+      <details class="faq-item" data-q="5"><summary><span class="faq-n">05</span>Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?</summary><div class="faq-a"><p>Khoá Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Khoá Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng.</p></div></details>
+      <details class="faq-item" data-q="6"><summary><span class="faq-n">06</span>Ngoài giờ học, mình hỏi bài ở đâu?</summary><div class="faq-a"><p>Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: "Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project."</p></div></details>
+      <details class="faq-item" data-q="7"><summary><span class="faq-n">07</span>Học xong có được hỗ trợ xin việc không?</summary><div class="faq-a"><p>Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio.</p></div></details>
+      <details class="faq-item" data-q="8"><summary><span class="faq-n">08</span>Cần chuẩn bị máy gì? Dùng MacBook có học được không?</summary><div class="faq-a"><p>Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt.</p></div></details>
+      <details class="faq-item" data-q="9"><summary><span class="faq-n">09</span>Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?</summary><div class="faq-a"><p>Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký.</p></div></details>
+    </div>
+    <div class="faq-more">
+      <p>Còn câu hỏi khác? Nhắn Zalo cho mentor.</p>
+      <a href="https://zalo.me/0362550761" target="_blank" class="btn-p">💬 Hỏi mentor qua Zalo</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
 <!-- ═══ ZONE: COMMUNITY ═══ -->
 <div class="zone" id="cong-dong" data-zone="community">
 
@@ -1577,7 +1584,7 @@
     <ul>
       <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
       <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
-      <li><a href="#faq">Câu hỏi thường gặp</a></li>
+      <li><a href="#faqs">FAQs</a></li>
       <li><a href="#ve-mentor">Về Mentor</a></li>
       <li><a href="#hoc-vien">Feedbacks &amp; Outcome Học viên</a></li>
     </ul>
@@ -1862,7 +1869,7 @@
    Kiểm tra: mở trang với ?track_debug=1 rồi xem Console (chạy cả khi chưa có ID).
    Events:
      section_view   {section, zone}                  section đi qua giữa màn hình (1 lần / lượt xem)
-     zone_view      {zone}                           zone (5 mục nav + hero, cta_final) lần đầu được xem
+     zone_view      {zone}                           zone (6 mục nav + hero, cta_final) lần đầu được xem
      zone_time      {zone, seconds}                  thời gian ở mỗi zone, gửi khi rời trang
      scroll_depth   {percent: 25|50|75|100}
      nav_click      {target, link_text, zone}        link nội trang (nav, mobile menu, footer, nút trong trang)
