@@ -731,12 +731,27 @@
     .wr-card{padding:18px}
     #back-to-top{bottom:82px;right:14px;width:42px;height:42px;font-size:1rem}
   }
+  /* ── ZONES (4 nav groups) + new section order ── */
+  .zone{scroll-margin-top:66px}
+  /* desktop: the hero card already lists the companies; strip only shows when .hero-visual is hidden */
+  #logo-strip{display:none;background:var(--surface);border-top:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);padding:16px 40px}
+  .ls-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.6;color:var(--muted);font-weight:600}
+  .ls-label{font-weight:800;color:var(--ink)}
+  .ls-names{color:var(--ink2);font-weight:700}
+  .ls-more{color:var(--violet);font-weight:800;text-decoration:none;white-space:nowrap}
+  .ls-more:hover{text-decoration:underline}
+  @media(max-width:900px){#logo-strip{display:block}}
+  @media(max-width:700px){#logo-strip{padding:14px 18px}.ls-inner{font-size:.84rem}}
+  #for-whom{background:var(--surface)}
+  #mentor{background:var(--bg2)}
+  #company-logos{background:var(--bg2)}
+  #projects{background:var(--surface)}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav data-zone="nav">
   <a class="nav-logo" href="#hero">
     <div class="nav-logo-icon" style="background:none;box-shadow:none;padding:0;overflow:visible">
       <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" style="display:block">
@@ -757,14 +772,10 @@
       <span class="acc">TheHauData</span> Academy
   </a>
   <ul class="nav-links">
-    <li><a href="#upcoming">🔥 Upcoming Courses </a></li>
-    <li><a href="#company-logos"> Công ty học viên </a></li>
-    <li><a href="#mentor">Về Mentor</a></li>
-    <li><a href="#tracks">Pro Analyst </a></li>
-    <li><a href="#pricing">Học phí</a></li>
-    <li><a href="#feedback">Feedbacks học viên </a></li>
-    <li><a href="#projects">Projects học viên </a></li>
-    <li><a href="#community">Community</a></li>
+    <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
+    <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
+    <li><a href="#ve-mentor">Về Mentor</a></li>
+    <li><a href="#hoc-vien">Học viên &amp; Community</a></li>
     <li><a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="nav-cta">Đăng ký ngay →</a></li>
   </ul>
   <!-- Hamburger toggle (mobile only) -->
@@ -774,16 +785,12 @@
 </nav>
 
 <!-- MOBILE MENU (slide-down dropdown) -->
-<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+<div class="mobile-menu" id="mobileMenu" data-zone="mobile_menu" role="navigation" aria-label="Mobile navigation">
   <div class="mobile-menu-inner">
-    <a href="#upcoming" class="mob-link">🔥 Upcoming Courses</a>
-    <a href="#company-logos" class="mob-link">🏢 Công ty học viên</a>
-    <a href="#mentor" class="mob-link">👤 Về Mentor</a>
-    <a href="#tracks" class="mob-link">📖 Pro Analyst</a>
-    <a href="#pricing" class="mob-link">💳 Học phí</a>
-    <a href="#feedback" class="mob-link">💬 Feedbacks học viên</a>
-    <a href="#projects" class="mob-link">📁 Projects học viên</a>
-    <a href="#community" class="mob-link">🤝 Community</a>
+    <a href="#khoa-sap-mo" class="mob-link">🔥 Khoá sắp mở</a>
+    <a href="#chuong-trinh" class="mob-link">📖 Chương trình &amp; Học phí</a>
+    <a href="#ve-mentor" class="mob-link">👤 Về Mentor</a>
+    <a href="#hoc-vien" class="mob-link">🏆 Học viên &amp; Community</a>
     <div class="mob-cta-wrap">
       <a href="https://zalo.me/0362550761" target="_blank" class="mob-zalo-btn">💬 Nhắn Zalo tư vấn miễn phí</a>
       <a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="mob-reg-btn">✦ Đăng ký khoá học ngay</a>
@@ -792,7 +799,7 @@
 </div>
 
 <!-- HERO -->
-<section id="hero">
+<section id="hero" data-zone="hero">
   <div class="hblob hb1"></div>
   <div class="hblob hb2"></div>
   <div class="hblob hb3"></div>
@@ -856,6 +863,18 @@
   </div>
 </section>
 
+
+<!-- MENTEE COMPANIES STRIP (full logo wall is in #company-logos) -->
+<div id="logo-strip" data-zone="logo_strip">
+  <div class="ls-inner">
+    <span class="ls-label">🏢 Mentees đang làm tại</span>
+    <span class="ls-names">VPBank · ACB · MB · TPBank · NAPAS · VNG · Zalo · Samsung · ShopeeXpress · Ahamove · Jabil · ROKT</span>
+    <a href="#company-logos" class="ls-more">và nhiều công ty khác&nbsp;→</a>
+  </div>
+</div>
+
+<!-- ═══ ZONE: KHOÁ SẮP MỞ ═══ -->
+<div class="zone" id="khoa-sap-mo" data-zone="khoa_sap_mo">
 
 <!-- UPCOMING COURSES TIMELINE -->
 <section id="upcoming">
@@ -940,6 +959,8 @@
   </div>
 </section>
 
+</div>
+
 <!-- MARQUEE -->
 <!-- <div id="companies">
   <p class="mq-label">Học viên đã &amp; đang làm việc tại</p>
@@ -951,80 +972,13 @@
   </div>
 </div> -->
 
-<!-- COMPANY LOGOS — where mentees landed jobs -->
-<section id="company-logos">
-  <div class="container reveal">
-    <span class="eyebrow">🏢 Nơi học viên đang làm việc</span>
-    <h2 class="sec-title">Mentees đã trúng tuyển tại <span class="gt">các công ty lớn</span></h2>
-    <p class="sec-sub">Học viên TheHauData Academy đã và đang làm việc tại các công ty công nghệ, fintech, logistics trong nước lẫn quốc tế.</p>
-    <!--
-      ═══ HƯỚNG DẪN CẬP NHẬT ẢNH LOGO ═══
-      1. Upload file ảnh mới lên: public_html/images/companies.webp trên Hostinger
-      2. Ảnh bên dưới sẽ tự động cập nhật — không cần sửa code
-      3. Kích thước khuyến nghị: 1100 × 560px, nền trắng hoặc trong suốt
-    -->
-    <div style="margin-top:36px">
-      <img
-        src="images/companies.webp?v=20261203b" loading="lazy" decoding="async"
-        alt="Các công ty học viên TheHauData Academy đang làm việc"
-        class="logo-wall-img"
-      >
-    </div>
-    <p class="logo-wall-note">🌍 Bao gồm <span>overseas companies</span>: ROKT · Whale Logistics · Metso và nhiều công ty quốc tế khác</p>
-  </div>
-</section>
-
-<!-- MENTOR -->
-<section id="mentor">
-  <div class="container reveal">
-    <span class="eyebrow">👤 Mentor đồng hành</span>
-    <h2 class="sec-title">Học cùng người đang <span class="gt">làm thực tế</span></h2>
-    <p class="sec-sub">Không chỉ dạy lý thuyết — mentor chia sẻ kinh nghiệm thực chiến từ chính các dự án hàng ngày tại MoMo, Shopee.</p>
-    <div class="mentor-grid">
-      <div class="mentor-card">
-        <div class="mavatar"><img src="images/mentor-avatar.jpg" loading="lazy" decoding="async" alt="Lê Quốc Hậu" style="width:100%;height:100%;object-fit:cover;object-position:top center"></div>
-        <div class="mentor-name">Lê Quốc Hậu</div>
-        <div class="mentor-role">Data Analytics Team Leader · MoMo</div>
-        <a href="https://zalo.me/0362550761" class="mcbtn" target="_blank">💬 Zalo: 0362 550 761</a>
-        <a href="mailto:quochauec@gmail.com" class="mcbtn">✉️ quochauec@gmail.com</a>
-        <p class="mnote">Scan QR / Zalo để nhận tư vấn miễn phí về lộ trình DA</p>
-        <div class="social-links">
-          <a href="https://substack.com/@thehaudata?utm_source=user-menu" target="_blank" class="soc-btn" title="Substack">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/le-quoc-hau/" target="_blank" class="soc-btn" title="LinkedIn">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="https://www.threads.com/" target="_blank" class="soc-btn" title="Threads">
-            <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.15-23.821 1.372-39.134 15.265-38.105 34.569.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 10.208 125.202.195 97.07 0h-.113C68.882.195 47.292 10.24 32.788 29.808 19.882 47.27 13.224 72.569 13.002 96v.027c.222 23.43 6.88 48.73 19.786 66.193 14.504 19.568 36.094 29.613 64.199 29.808h.113c25.316-.177 43.08-6.805 57.707-21.42 19.13-19.112 18.524-43.234 12.238-57.953-4.61-10.741-13.295-19.371-25.508-24.667zM97.44 135.4c-10.43.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.745 22.461-16.735 1.966-.113 3.895-.169 5.79-.169 6.235 0 12.068.606 17.354 1.765-1.971 24.558-13.797 28.688-23.785 29.274z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="mentor-info">
-        <div class="iblock">
-          <h3>💼 Kinh nghiệm chuyên môn</h3>
-          <div class="exp-item"><div class="edot"></div><div><b>Data Analytics Team Leader</b> <span>tại MoMo</span></div></div>
-          <div class="exp-item"><div class="edot"></div><div><b>Former Business Intelligence Analyst</b> <span>tại Shopee</span></div></div>
-          <div class="exp-item"><div class="edot"></div><div><b>Former Business Intelligence Analyst</b> <span>tại ILA VietNam</span></div></div>
-          <div class="exp-item"><div class="edot"></div><div><b>Former Business Analyst</b> <span>tại Chợ Tốt</span></div></div>
-          <div style="margin-top:13px"><div style="font-size:.73rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px">Lĩnh vực kinh nghiệm</div><div class="dchips"><span class="dc">Fintech</span><span class="dc w">OTA</span><span class="dc t">Ecommerce</span><span class="dc">Food Delivery</span></div></div>
-        </div>
-        <div class="iblock">
-          <h3>🎓 Kinh nghiệm giảng dạy & chia sẻ</h3>
-          <div class="exp-item"><div class="edot"></div><div><span>Tốt nghiệp khoá đào tạo <b>nghiệp vụ sư phạm giảng dạy Đại Học</b> tại khoa Giáo Dục, ĐH KHXH-NV, ĐHQG TPHCM</span></div></div>
-          <div class="exp-item"><div class="edot"></div><div><b>Former Data Analytics mentor</b> <span> tại MindX Tech School</span></div></div>
-          <div class="exp-item"><div class="edot"></div><div><b>Speaker, Giám khảo & Advisors</b> <span>tại các cuộc thi Data Analytics & Business Intelligence</span></div></div>
-          <div class="exp-item"><div class="edot"></div><div><b>Content creator</b> <span>trong lĩnh vực data tại Thehaudata (Threads, Substack)</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ═══ ZONE: CHƯƠNG TRÌNH & HỌC PHÍ ═══ -->
+<div class="zone" id="chuong-trinh" data-zone="chuong_trinh_hoc_phi">
 
 <!-- FOR WHOM -->
 <section id="for-whom">
   <div class="container reveal">
-    <span class="eyebrow">🎯 Dành cho ai</span>
+    <span class="eyebrow">📖 Chương trình &amp; Học phí</span>
     <h2 class="sec-title">Nếu như <span class="gt">bạn...</span></h2>
     <div class="fw-grid">
       <div class="fw-card"><div class="fw-icon">🎓</div><h3>Sinh viên & người đi làm</h3><p>Là sinh viên, người đi làm và mong muốn <strong>học thêm kỹ năng phân tích dữ liệu</strong> để phát triển sự nghiệp.</p></div>
@@ -1034,25 +988,6 @@
     <div class="fw-cta"><p>✦ Vậy thì chương trình này dành cho bạn ✦</p></div>
   </div>
 </section>
-
-<!-- WHY -->
-<section id="why">
-  <div class="container reveal">
-    <span class="eyebrow">⭐ Điểm khác biệt</span>
-    <h2 class="sec-title">Tại sao chọn <span class="gt">TheHauData?</span></h2>
-    <div class="why-grid">
-      <div class="why-card"><div class="why-icon">💰</div><div class="why-num">01</div><h3>Học phí phù hợp</h3><p>Học phí dễ tiếp cận cho nhiều đối tượng. Có ưu đãi riêng cho sinh viên và học viên cũ giới thiệu.</p></div>
-      <div class="why-card"><div class="why-icon">👥</div><div class="why-num">02</div><h3>Lớp nhỏ 25–30 người</h3><p>Giới hạn sĩ số để đảm bảo chất lượng và mentor chú ý từng học viên.</p></div>
-      <div class="why-card"><div class="why-icon">🏢</div><div class="why-num">03</div><h3>Thực chiến từ Big Tech</h3><p>Cách tiếp cận bài bản từ kinh nghiệm làm việc tại các công ty công nghệ lớn của mentor.</p></div>
-      <div class="why-card"><div class="why-icon">📚</div><div class="why-num">04</div><h3>Bài tập & case study cập nhật liên tục</h3><p>Datasets & case study sát với thực tế doanh nghiệp, chú trọng tư duy giải quyết vấn đề.</p></div>
-      <div class="why-card"><div class="why-icon">🕐</div><div class="why-num">05</div><h3>Hỗ trợ 24/7 & Community cho học viên</h3><p>Nhận sự hỗ trợ từ mentors bất cứ lúc nào. Coffee chat & tư vấn lộ trình miễn phí sau khoá.</p></div>
-      <div class="why-card"><div class="why-icon">🔗</div><div class="why-num">06</div><h3>Kết nối việc làm</h3><p>Học viên được ưu tiên giới thiệu công việc tới network của mentors (nếu CV phù hợp).</p></div>
-      <div class="why-card"><div class="why-icon">📋</div><div class="why-num">07</div><h3>Tài liệu đầy đủ</h3><p>Hệ thống bài giảng, giáo trình, tài liệu tham khảo & record buổi học đầy đủ.</p></div>
-      <div class="why-card"><div class="why-icon">🎯</div><div class="why-num">08</div><h3>Mục tiêu rõ ràng</h3><p>4 mục tiêu: kiến thức ngành, kỹ năng thiết yếu, case study thực tế, portfolio & phỏng vấn.</p></div>
-    </div>
-  </div>
-</section>
-
 
 <!-- TRACKS -->
 <section id="tracks">
@@ -1200,59 +1135,101 @@
   </div>
 </section>
 
-<!-- FEEDBACK -->
-<section id="feedback">
-  <div class="container">
-    <div class="reveal">
-      <span class="eyebrow">💬 Thành tích & Feedback</span>
-      <h2 class="sec-title">Học viên nói gì về <span class="gt">khoá học?</span></h2>
-    </div>
-    <div class="mp-wrap reveal" id="mentee-proof">
-      <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px;text-align:center">📸 Tin nhắn &amp; phản hồi thật từ mentees</p>
-      <div class="mp-tabs" role="tablist">
-        <button class="mp-tab active" role="tab" data-mp="achievements">🎉 Thành tích</button>
-        <button class="mp-tab" role="tab" data-mp="selfreview">⭐ Mentee kể lại hành trình</button>
-        <button class="mp-tab" role="tab" data-mp="feedbacks">💬 Course Feedbacks</button>
-        <button class="mp-tab" role="tab" data-mp="referral">🤝 Referral từ mentee</button>
-        <button class="mp-tab" role="tab" data-mp="community">☕ Career Support &amp; Community</button>
-      </div>
-      <p class="mp-hint">Cuộn để xem tiếp · Bấm vào ảnh để phóng to, đọc rõ từng tin nhắn</p>
-      <div class="mp-panel active" id="mp-achievements"><div class="mp-view" data-title="Thành tích của mentees"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img src="images/mentee/achievements.webp?v=2" loading="lazy" decoding="async" alt="Thành tích của mentees: offer letter và tin nhắn báo tin vui"></div></div>
-      <div class="mp-panel" id="mp-selfreview"><div class="mp-view" data-title="Mentee kể lại hành trình"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/self-review.webp" decoding="async" alt="Mentee tự chia sẻ hành trình: offer, phỏng vấn, cuộc thi và review khoá học"></div></div>
-      <div class="mp-panel" id="mp-feedbacks"><div class="mp-view" data-title="Course Feedbacks"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/feedbacks.webp?v=2" decoding="async" alt="Tin nhắn và khảo sát feedback của mentees sau khoá học"></div></div>
-      <div class="mp-panel" id="mp-referral"><div class="mp-view" data-title="Referral từ mentee các khoá"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/referral.webp?v=2" decoding="async" alt="Mentee giới thiệu bạn bè đến khoá học"></div></div>
-      <div class="mp-panel" id="mp-community"><div class="mp-view" data-title="Career Support, Catchup &amp; Community"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/community.webp?v=2" decoding="async" alt="Catch-up offline và cộng đồng mentees"></div></div>
-    </div>
-    <div class="reveal" style="margin:28px 0">
-      <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px">🎉 Học viên đã nhận offer tại</p>
-      <div class="off-row">
-        <div class="off-card"><div class="off-co">Samsung</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Colgate-Palmolive</div><div class="off-role">Data Analytics Engineer (DAE)</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">VNG</div><div class="off-role">Data Analyst Fresher</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Yes4All</div><div class="off-role">Business Intelligence Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Ahamove</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Kamereo</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên khoá</div></div>
-        <div class="off-card"><div class="off-co">Rocket Game Studio</div><div class="off-role">DA Intern</div><div class="off-who">Học viên khoá</div></div>
-      </div>
-    </div>
-    <div class="fb-grid reveal">
-      <div class="fb-card"><div class="fb-hd"><div class="fba">VN</div><div><div class="fb-name">Vinh Nguyen</div><div class="fb-role">University Student</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Mentor siêu nhiệt tình, giải đáp mọi thắc mắc của học viên và chấm chữa bài tập rất kỹ. Lượng kiến thức trong mỗi lesson rất đầy đủ và cách giảng dạy của mentor rất dễ tiếp thu.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">TN</div><div><div class="fb-name">Thong Nguyen</div><div class="fb-role">University Student</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Khoá học giúp em hiểu quy trình sử dụng SQL trong case-study để mà đem vào trong PowerBI visualize. Bài tập khá khó nhưng cực kỳ có ích khi vào doanh nghiệp.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">HT</div><div><div class="fb-name">Huyen Trang</div><div class="fb-role">Marketing Executive · 30Shine</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">E so sánh mình học 1 tháng với anh vs các bạn học ở trung tâm khác 6 tháng thấy rõ sự khác biệt về tư duy giải quyết bài toán, không chỉ viết câu lệnh.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">MT</div><div><div class="fb-name">Minh Thu</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">3 điều em thích nhất: khoá học chất lượng cao, không quá khó, cuối khoá có outcome rõ ràng (project capstone). Mentor tận tâm, giải đáp nhiều thắc mắc. Thank you anh!</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">PN</div><div><div class="fb-name">Phúc Nhân</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Anh Hậu giảng siêu kỹ và siêu dễ hiểu. Chương trình học được thiết kế cẩn thận và chi tiết, giúp học viên nắm bắt được các kiến thức từ bao quát đến chi tiết nhất.</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">TĐ</div><div><div class="fb-name">Thành Đạt</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Nói thật lòng — đây là khoá online đầu tiên em không tiếc tiền kể cả so với nhiều khoá tiếng Anh, học rất practical và sát thực tế.</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
-    </div>
-    <div class="wr-row reveal" style="margin-top:20px">
-      <div class="wr-card"><h4>💬 Điều thích nhất ở chương trình</h4><p>"Mình đã tham gia hai khoá của anh Hậu và cảm thấy mình đã học được rất nhiều cả về kỹ năng và những kiến thức chuyên môn cần thiết về ngành. Hoàn thành được hết capstone project thì mình tự tin có một portfolio siêu xịn luôn."</p></div>
-      <div class="wr-card"><h4>💬 Trước & sau chương trình</h4><p>"Em bắt đầu khoá từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá em đã nắm vững các câu lệnh và cũng cảm nhận thấy sự tiến bộ trong mindset, cách lấy dữ liệu và rút ra insights từ chính các case study trong doanh nghiệp anh Hậu chia sẻ trong lúc học."</p></div>
-    </div>
-    <div class="sat-box reveal">
-      <div class="sat-num">100%</div>
-      <div class="sat-label">học viên sẵn sàng giới thiệu khoá học cho bạn bè, người thân</div>
-      <div class="sat-sub">Khảo sát từ học viên sau khoá Practical SQL K01</div>
-    </div>
+</div>
 
+<!-- ═══ ZONE: VỀ MENTOR ═══ -->
+<div class="zone" id="ve-mentor" data-zone="ve_mentor">
+
+<!-- MENTOR -->
+<section id="mentor">
+  <div class="container reveal">
+    <span class="eyebrow">👤 Về Mentor</span>
+    <h2 class="sec-title">Học cùng người đang <span class="gt">làm thực tế</span></h2>
+    <p class="sec-sub">Không chỉ dạy lý thuyết — mentor chia sẻ kinh nghiệm thực chiến từ chính các dự án hàng ngày tại MoMo, Shopee.</p>
+    <div class="mentor-grid">
+      <div class="mentor-card">
+        <div class="mavatar"><img src="images/mentor-avatar.jpg" loading="lazy" decoding="async" alt="Lê Quốc Hậu" style="width:100%;height:100%;object-fit:cover;object-position:top center"></div>
+        <div class="mentor-name">Lê Quốc Hậu</div>
+        <div class="mentor-role">Data Analytics Team Leader · MoMo</div>
+        <a href="https://zalo.me/0362550761" class="mcbtn" target="_blank">💬 Zalo: 0362 550 761</a>
+        <a href="mailto:quochauec@gmail.com" class="mcbtn">✉️ quochauec@gmail.com</a>
+        <p class="mnote">Scan QR / Zalo để nhận tư vấn miễn phí về lộ trình DA</p>
+        <div class="social-links">
+          <a href="https://substack.com/@thehaudata?utm_source=user-menu" target="_blank" class="soc-btn" title="Substack">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/le-quoc-hau/" target="_blank" class="soc-btn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://www.threads.com/" target="_blank" class="soc-btn" title="Threads">
+            <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.15-23.821 1.372-39.134 15.265-38.105 34.569.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 10.208 125.202.195 97.07 0h-.113C68.882.195 47.292 10.24 32.788 29.808 19.882 47.27 13.224 72.569 13.002 96v.027c.222 23.43 6.88 48.73 19.786 66.193 14.504 19.568 36.094 29.613 64.199 29.808h.113c25.316-.177 43.08-6.805 57.707-21.42 19.13-19.112 18.524-43.234 12.238-57.953-4.61-10.741-13.295-19.371-25.508-24.667zM97.44 135.4c-10.43.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.745 22.461-16.735 1.966-.113 3.895-.169 5.79-.169 6.235 0 12.068.606 17.354 1.765-1.971 24.558-13.797 28.688-23.785 29.274z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="mentor-info">
+        <div class="iblock">
+          <h3>💼 Kinh nghiệm chuyên môn</h3>
+          <div class="exp-item"><div class="edot"></div><div><b>Data Analytics Team Leader</b> <span>tại MoMo</span></div></div>
+          <div class="exp-item"><div class="edot"></div><div><b>Former Business Intelligence Analyst</b> <span>tại Shopee</span></div></div>
+          <div class="exp-item"><div class="edot"></div><div><b>Former Business Intelligence Analyst</b> <span>tại ILA VietNam</span></div></div>
+          <div class="exp-item"><div class="edot"></div><div><b>Former Business Analyst</b> <span>tại Chợ Tốt</span></div></div>
+          <div style="margin-top:13px"><div style="font-size:.73rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px">Lĩnh vực kinh nghiệm</div><div class="dchips"><span class="dc">Fintech</span><span class="dc w">OTA</span><span class="dc t">Ecommerce</span><span class="dc">Food Delivery</span></div></div>
+        </div>
+        <div class="iblock">
+          <h3>🎓 Kinh nghiệm giảng dạy & chia sẻ</h3>
+          <div class="exp-item"><div class="edot"></div><div><span>Tốt nghiệp khoá đào tạo <b>nghiệp vụ sư phạm giảng dạy Đại Học</b> tại khoa Giáo Dục, ĐH KHXH-NV, ĐHQG TPHCM</span></div></div>
+          <div class="exp-item"><div class="edot"></div><div><b>Former Data Analytics mentor</b> <span> tại MindX Tech School</span></div></div>
+          <div class="exp-item"><div class="edot"></div><div><b>Speaker, Giám khảo & Advisors</b> <span>tại các cuộc thi Data Analytics & Business Intelligence</span></div></div>
+          <div class="exp-item"><div class="edot"></div><div><b>Content creator</b> <span>trong lĩnh vực data tại Thehaudata (Threads, Substack)</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container reveal">
+    <span class="eyebrow">⭐ Điểm khác biệt</span>
+    <h2 class="sec-title">Tại sao chọn <span class="gt">TheHauData?</span></h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">💰</div><div class="why-num">01</div><h3>Học phí phù hợp</h3><p>Học phí dễ tiếp cận cho nhiều đối tượng. Có ưu đãi riêng cho sinh viên và học viên cũ giới thiệu.</p></div>
+      <div class="why-card"><div class="why-icon">👥</div><div class="why-num">02</div><h3>Lớp nhỏ 25–30 người</h3><p>Giới hạn sĩ số để đảm bảo chất lượng và mentor chú ý từng học viên.</p></div>
+      <div class="why-card"><div class="why-icon">🏢</div><div class="why-num">03</div><h3>Thực chiến từ Big Tech</h3><p>Cách tiếp cận bài bản từ kinh nghiệm làm việc tại các công ty công nghệ lớn của mentor.</p></div>
+      <div class="why-card"><div class="why-icon">📚</div><div class="why-num">04</div><h3>Bài tập & case study cập nhật liên tục</h3><p>Datasets & case study sát với thực tế doanh nghiệp, chú trọng tư duy giải quyết vấn đề.</p></div>
+      <div class="why-card"><div class="why-icon">🕐</div><div class="why-num">05</div><h3>Hỗ trợ 24/7 & Community cho học viên</h3><p>Nhận sự hỗ trợ từ mentors bất cứ lúc nào. Coffee chat & tư vấn lộ trình miễn phí sau khoá.</p></div>
+      <div class="why-card"><div class="why-icon">🔗</div><div class="why-num">06</div><h3>Kết nối việc làm</h3><p>Học viên được ưu tiên giới thiệu công việc tới network của mentors (nếu CV phù hợp).</p></div>
+      <div class="why-card"><div class="why-icon">📋</div><div class="why-num">07</div><h3>Tài liệu đầy đủ</h3><p>Hệ thống bài giảng, giáo trình, tài liệu tham khảo & record buổi học đầy đủ.</p></div>
+      <div class="why-card"><div class="why-icon">🎯</div><div class="why-num">08</div><h3>Mục tiêu rõ ràng</h3><p>4 mục tiêu: kiến thức ngành, kỹ năng thiết yếu, case study thực tế, portfolio & phỏng vấn.</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ═══ ZONE: HỌC VIÊN & COMMUNITY ═══ -->
+<div class="zone" id="hoc-vien" data-zone="hoc_vien_community">
+
+<!-- COMPANY LOGOS — where mentees landed jobs -->
+<section id="company-logos">
+  <div class="container reveal">
+    <span class="eyebrow">🏆 Học viên &amp; Community</span>
+    <h2 class="sec-title">Mentees đã trúng tuyển tại <span class="gt">các công ty lớn</span></h2>
+    <p class="sec-sub">Học viên TheHauData Academy đã và đang làm việc tại các công ty công nghệ, fintech, logistics trong nước lẫn quốc tế.</p>
+    <!--
+      ═══ HƯỚNG DẪN CẬP NHẬT ẢNH LOGO ═══
+      1. Upload file ảnh mới lên: public_html/images/companies.webp trên Hostinger
+      2. Ảnh bên dưới sẽ tự động cập nhật — không cần sửa code
+      3. Kích thước khuyến nghị: 1100 × 560px, nền trắng hoặc trong suốt
+    -->
+    <div style="margin-top:36px">
+      <img
+        src="images/companies.webp?v=20261203b" loading="lazy" decoding="async"
+        alt="Các công ty học viên TheHauData Academy đang làm việc"
+        class="logo-wall-img"
+      >
+    </div>
+    <p class="logo-wall-note">🌍 Bao gồm <span>overseas companies</span>: ROKT · Whale Logistics · Metso và nhiều công ty quốc tế khác</p>
   </div>
 </section>
 
@@ -1314,30 +1291,61 @@
   </div>
 </section>
 
-
-<!-- MENTEE PROOF ZOOM -->
-<div class="mz" id="mz" role="dialog" aria-modal="true">
-  <div class="mz-bar">
-    <div class="mz-title" id="mzTitle"></div>
-    <div class="mz-ctl"><button type="button" id="mzOut" aria-label="Thu nhỏ">−</button><button type="button" id="mzReset">100%</button><button type="button" id="mzIn" aria-label="Phóng to">+</button><button type="button" id="mzClose" aria-label="Đóng">✕</button></div>
-  </div>
-  <div class="mz-body" id="mzBody"><img id="mzImg" src="" alt=""></div>
-</div>
-
-<!-- LIGHTBOX MODAL -->
-<div class="lbox" id="lightbox" onclick="closeLboxOutside(event)">
-  <div class="lbox-inner" id="lboxInner">
-    <button class="lbox-close" onclick="closeLbox()">✕</button>
-    <button class="lbox-nav lbox-prev" onclick="shiftLbox(-1)">‹</button>
-    <button class="lbox-nav lbox-next" onclick="shiftLbox(1)">›</button>
-    <img id="lboxImg" src="" alt="">
-    <div class="lbox-caption">
-      <h4 id="lboxTitle"></h4>
-      <p id="lboxDesc"></p>
+<!-- FEEDBACK -->
+<section id="feedback">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">💬 Thành tích & Feedback</span>
+      <h2 class="sec-title">Học viên nói gì về <span class="gt">khoá học?</span></h2>
     </div>
+    <div class="mp-wrap reveal" id="mentee-proof">
+      <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px;text-align:center">📸 Tin nhắn &amp; phản hồi thật từ mentees</p>
+      <div class="mp-tabs" role="tablist">
+        <button class="mp-tab active" role="tab" data-mp="achievements">🎉 Thành tích</button>
+        <button class="mp-tab" role="tab" data-mp="selfreview">⭐ Mentee kể lại hành trình</button>
+        <button class="mp-tab" role="tab" data-mp="feedbacks">💬 Course Feedbacks</button>
+        <button class="mp-tab" role="tab" data-mp="referral">🤝 Referral từ mentee</button>
+        <button class="mp-tab" role="tab" data-mp="community">☕ Career Support &amp; Community</button>
+      </div>
+      <p class="mp-hint">Cuộn để xem tiếp · Bấm vào ảnh để phóng to, đọc rõ từng tin nhắn</p>
+      <div class="mp-panel active" id="mp-achievements"><div class="mp-view" data-title="Thành tích của mentees"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img src="images/mentee/achievements.webp?v=2" loading="lazy" decoding="async" alt="Thành tích của mentees: offer letter và tin nhắn báo tin vui"></div></div>
+      <div class="mp-panel" id="mp-selfreview"><div class="mp-view" data-title="Mentee kể lại hành trình"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/self-review.webp" decoding="async" alt="Mentee tự chia sẻ hành trình: offer, phỏng vấn, cuộc thi và review khoá học"></div></div>
+      <div class="mp-panel" id="mp-feedbacks"><div class="mp-view" data-title="Course Feedbacks"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/feedbacks.webp?v=2" decoding="async" alt="Tin nhắn và khảo sát feedback của mentees sau khoá học"></div></div>
+      <div class="mp-panel" id="mp-referral"><div class="mp-view" data-title="Referral từ mentee các khoá"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/referral.webp?v=2" decoding="async" alt="Mentee giới thiệu bạn bè đến khoá học"></div></div>
+      <div class="mp-panel" id="mp-community"><div class="mp-view" data-title="Career Support, Catchup &amp; Community"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/community.webp?v=2" decoding="async" alt="Catch-up offline và cộng đồng mentees"></div></div>
+    </div>
+    <div class="reveal" style="margin:28px 0">
+      <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px">🎉 Học viên đã nhận offer tại</p>
+      <div class="off-row">
+        <div class="off-card"><div class="off-co">Samsung</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
+        <div class="off-card"><div class="off-co">Colgate-Palmolive</div><div class="off-role">Data Analytics Engineer (DAE)</div><div class="off-who">Học viên Pro Analyst</div></div>
+        <div class="off-card"><div class="off-co">VNG</div><div class="off-role">Data Analyst Fresher</div><div class="off-who">Học viên Pro Analyst</div></div>
+        <div class="off-card"><div class="off-co">Yes4All</div><div class="off-role">Business Intelligence Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
+        <div class="off-card"><div class="off-co">Ahamove</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
+        <div class="off-card"><div class="off-co">Kamereo</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên khoá</div></div>
+        <div class="off-card"><div class="off-co">Rocket Game Studio</div><div class="off-role">DA Intern</div><div class="off-who">Học viên khoá</div></div>
+      </div>
+    </div>
+    <div class="fb-grid reveal">
+      <div class="fb-card"><div class="fb-hd"><div class="fba">VN</div><div><div class="fb-name">Vinh Nguyen</div><div class="fb-role">University Student</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Mentor siêu nhiệt tình, giải đáp mọi thắc mắc của học viên và chấm chữa bài tập rất kỹ. Lượng kiến thức trong mỗi lesson rất đầy đủ và cách giảng dạy của mentor rất dễ tiếp thu.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
+      <div class="fb-card"><div class="fb-hd"><div class="fba">TN</div><div><div class="fb-name">Thong Nguyen</div><div class="fb-role">University Student</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Khoá học giúp em hiểu quy trình sử dụng SQL trong case-study để mà đem vào trong PowerBI visualize. Bài tập khá khó nhưng cực kỳ có ích khi vào doanh nghiệp.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
+      <div class="fb-card"><div class="fb-hd"><div class="fba">HT</div><div><div class="fb-name">Huyen Trang</div><div class="fb-role">Marketing Executive · 30Shine</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">E so sánh mình học 1 tháng với anh vs các bạn học ở trung tâm khác 6 tháng thấy rõ sự khác biệt về tư duy giải quyết bài toán, không chỉ viết câu lệnh.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
+      <div class="fb-card"><div class="fb-hd"><div class="fba">MT</div><div><div class="fb-name">Minh Thu</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">3 điều em thích nhất: khoá học chất lượng cao, không quá khó, cuối khoá có outcome rõ ràng (project capstone). Mentor tận tâm, giải đáp nhiều thắc mắc. Thank you anh!</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
+      <div class="fb-card"><div class="fb-hd"><div class="fba">PN</div><div><div class="fb-name">Phúc Nhân</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Anh Hậu giảng siêu kỹ và siêu dễ hiểu. Chương trình học được thiết kế cẩn thận và chi tiết, giúp học viên nắm bắt được các kiến thức từ bao quát đến chi tiết nhất.</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
+      <div class="fb-card"><div class="fb-hd"><div class="fba">TĐ</div><div><div class="fb-name">Thành Đạt</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Nói thật lòng — đây là khoá online đầu tiên em không tiếc tiền kể cả so với nhiều khoá tiếng Anh, học rất practical và sát thực tế.</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
+    </div>
+    <div class="wr-row reveal" style="margin-top:20px">
+      <div class="wr-card"><h4>💬 Điều thích nhất ở chương trình</h4><p>"Mình đã tham gia hai khoá của anh Hậu và cảm thấy mình đã học được rất nhiều cả về kỹ năng và những kiến thức chuyên môn cần thiết về ngành. Hoàn thành được hết capstone project thì mình tự tin có một portfolio siêu xịn luôn."</p></div>
+      <div class="wr-card"><h4>💬 Trước & sau chương trình</h4><p>"Em bắt đầu khoá từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá em đã nắm vững các câu lệnh và cũng cảm nhận thấy sự tiến bộ trong mindset, cách lấy dữ liệu và rút ra insights từ chính các case study trong doanh nghiệp anh Hậu chia sẻ trong lúc học."</p></div>
+    </div>
+    <div class="sat-box reveal">
+      <div class="sat-num">100%</div>
+      <div class="sat-label">học viên sẵn sàng giới thiệu khoá học cho bạn bè, người thân</div>
+      <div class="sat-sub">Khảo sát từ học viên sau khoá Practical SQL K01</div>
+    </div>
+
   </div>
-  <div class="lbox-dots" id="lboxDots"></div>
-</div>
+</section>
 
 <!-- COMMUNITY -->
 <section id="community">
@@ -1393,8 +1401,34 @@
   </div>
 </section>
 
+</div>
+
+<!-- MENTEE PROOF ZOOM -->
+<div class="mz" id="mz" data-zone="modal" role="dialog" aria-modal="true">
+  <div class="mz-bar">
+    <div class="mz-title" id="mzTitle"></div>
+    <div class="mz-ctl"><button type="button" id="mzOut" aria-label="Thu nhỏ">−</button><button type="button" id="mzReset">100%</button><button type="button" id="mzIn" aria-label="Phóng to">+</button><button type="button" id="mzClose" aria-label="Đóng">✕</button></div>
+  </div>
+  <div class="mz-body" id="mzBody"><img id="mzImg" src="" alt=""></div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lbox" id="lightbox" data-zone="modal" onclick="closeLboxOutside(event)">
+  <div class="lbox-inner" id="lboxInner">
+    <button class="lbox-close" onclick="closeLbox()">✕</button>
+    <button class="lbox-nav lbox-prev" onclick="shiftLbox(-1)">‹</button>
+    <button class="lbox-nav lbox-next" onclick="shiftLbox(1)">›</button>
+    <img id="lboxImg" src="" alt="">
+    <div class="lbox-caption">
+      <h4 id="lboxTitle"></h4>
+      <p id="lboxDesc"></p>
+    </div>
+  </div>
+  <div class="lbox-dots" id="lboxDots"></div>
+</div>
+
 <!-- CTA FINAL -->
-<section id="cta-final">
+<section id="cta-final" data-zone="cta_final">
   <div class="ci reveal">
     <span class="eyebrow" style="margin:0 auto 14px;display:inline-flex">🚀 Bắt đầu ngay hôm nay</span>
     <h2>Sẵn sàng bắt đầu hành trình<br><span class="gt">Data Analytics</span> của bạn?</h2>
@@ -1414,7 +1448,7 @@
 </section>
 
 <!-- FOOTER -->
-<footer>
+<footer data-zone="footer">
   <div class="foot-brand">
     <a class="fl" href="#hero">
       <div class="fl-icon" style="background:none;padding:0;overflow:visible">
@@ -1441,10 +1475,10 @@
   <div class="foot-col">
     <h4>Chương trình</h4>
     <ul>
-      <li><a href="#upcoming">🔥 Khoá sắp mở</a></li>
-      <li><a href="#mentor">Mentor Profile</a></li>
-      <li><a href="#tracks">Pro Analyst</a></li>
-      <li><a href="#pricing">Học phí & Ưu đãi</a></li>
+      <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
+      <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
+      <li><a href="#ve-mentor">Về Mentor</a></li>
+      <li><a href="#hoc-vien">Học viên &amp; Community</a></li>
     </ul>
   </div>
   <div class="foot-col">
@@ -1452,9 +1486,9 @@
     <ul>
       <li><a href="https://zalo.me/0362550761" target="_blank">💬 Zalo Mentor</a></li>
       <li><a href="https://forms.gle/oWpGhwvcoZVH1M9H8">✉️ Đăng Ký Ngay</a></li>
-      <li><a href="#feedback">Feedback từ học viên</a></li>
-      <li><a href="#projects">Mentee Projects 📁</a></li>
-      <li><a href="#community">Community & Discord</a></li>
+      <li><a href="#projects">Projects học viên 📁</a></li>
+      <li><a href="#feedback">Feedbacks học viên</a></li>
+      <li><a href="#community">Community &amp; Discord</a></li>
     </ul>
   </div>
   <div class="foot-btm">
@@ -1467,7 +1501,7 @@
 <button id="back-to-top" aria-label="Back to top" title="Về đầu trang">↑</button>
 
 <!-- MOBILE STICKY CTA BAR -->
-<div id="mobile-cta-bar">
+<div id="mobile-cta-bar" data-zone="mobile_bar">
   <a href="https://zalo.me/0362550761" target="_blank" class="mob-bar-zalo">💬 Nhắn Zalo</a>
   <a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="mob-bar-reg">✦ Giữ chỗ Khoá 20</a>
 </div>
@@ -1486,7 +1520,7 @@
     });
   });
 
-  const secs = document.querySelectorAll('section[id]');
+  const secs = document.querySelectorAll('.zone[id]');
   const navAs = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
     let cur = '';
@@ -1715,19 +1749,134 @@
 })();
 </script>
 <script>
-/* Analytics: put a GA4 id in GA_ID (e.g. 'G-XXXXXXXXXX') to switch on page views + CTA click events. Empty = off. */
+/* ── TRACKING ─────────────────────────────────────────────────────────────
+   GA4 (traffic, nguồn, events) + Microsoft Clarity (heatmap, session replay).
+   Điền ID vào 2 biến dưới. Để trống = tắt (không tải script nào).
+   Kiểm tra: mở trang với ?track_debug=1 rồi xem Console (chạy cả khi chưa có ID).
+   Events:
+     section_view   {section, zone}                  section đi qua giữa màn hình (1 lần / lượt xem)
+     zone_view      {zone}                           zone (4 mục nav + hero, cta_final) lần đầu được xem
+     zone_time      {zone, seconds}                  thời gian ở mỗi zone, gửi khi rời trang
+     scroll_depth   {percent: 25|50|75|100}
+     nav_click      {target, link_text, zone}        link nội trang (nav, mobile menu, footer, nút trong trang)
+     cta_click      {cta_type, cta_text, zone, section, link_url}
+                    cta_type: register | zalo | lab | discord | facebook | email | phone | other
+     generate_lead  {method: register|zalo, zone}    đánh dấu Key event trong GA4
+     project_view   {project_id}  project_filter {filter}  proof_tab {tab}
+     image_zoom     {zone, section}  menu_open  back_to_top
+   ───────────────────────────────────────────────────────────────────────── */
 (function(){
-  var GA_ID='';
-  if(!GA_ID)return;
-  var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g);
-  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-  gtag('js',new Date());gtag('config',GA_ID);
-  var kinds=[['zalo.me','zalo'],['forms.gle','register'],['docs.google.com/forms','register'],['docs.google.com/document','projects_doc'],['canva.site','feedbacks'],['/lab','lab'],['open-lab','lab']];
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
-    var h=a.getAttribute('href')||'';
-    for(var i=0;i<kinds.length;i++){if(h.indexOf(kinds[i][0])>-1){gtag('event','cta_click',{cta:kinds[i][1],link_url:h});break;}}
-  });
+  var GA_ID = '';        // vd 'G-XXXXXXXXXX'
+  var CLARITY_ID = '';   // vd 'abcd1234ef'
+  var DEBUG = /[?&]track_debug=1/.test(location.search);
+  if (!GA_ID && !CLARITY_ID && !DEBUG) return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (GA_ID) {
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(g);
+    gtag('js', new Date());
+    gtag('config', GA_ID, DEBUG ? { debug_mode: true } : {});
+  }
+  if (CLARITY_ID) {
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',CLARITY_ID);
+  }
+
+  function track(name, params){
+    params = params || {};
+    if (GA_ID) gtag('event', name, params);
+    if (CLARITY_ID && window.clarity) clarity('event', name);
+    if (DEBUG) console.log('[track]', name, params);
+  }
+  function zoneOf(el){ var z = el.closest('[data-zone]'); return z ? z.getAttribute('data-zone') : 'other'; }
+  function sectionOf(el){ var s = el.closest('section[id], [id="logo-strip"]'); return s ? s.id : ''; }
+  function txt(el){ return (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g,' ').trim().slice(0,80); }
+  function ctaType(h){
+    if (/forms\.gle|docs\.google\.com\/forms/.test(h)) return 'register';
+    if (/zalo\.me/.test(h)) return 'zalo';
+    if (/open-lab|\/lab\b/.test(h)) return 'lab';
+    if (/discord/.test(h)) return 'discord';
+    if (/facebook\.com|fb\.com/.test(h)) return 'facebook';
+    if (/^mailto:/.test(h)) return 'email';
+    if (/^tel:/.test(h)) return 'phone';
+    return 'other';
+  }
+
+  // Clicks: capture phase so handlers that stopPropagation (slide arrows) are still seen.
+  document.addEventListener('click', function(e){
+    var t = e.target; if (!t.closest) return;
+    var a = t.closest('a[href]');
+    if (a) {
+      var h = a.getAttribute('href') || '', zone = zoneOf(a);
+      if (h.charAt(0) === '#') {
+        track('nav_click', { target: h.slice(1) || 'top', link_text: txt(a), zone: zone });
+      } else {
+        var type = ctaType(h);
+        track('cta_click', { cta_type: type, cta_text: txt(a), zone: zone, section: sectionOf(a), link_url: h });
+        if (type === 'register' || type === 'zalo') track('generate_lead', { method: type, zone: zone });
+      }
+      return;
+    }
+    var b;
+    if ((b = t.closest('.ps-item'))) return track('project_view', { project_id: b.getAttribute('data-id') });
+    if ((b = t.closest('.ps-chip'))) return track('project_filter', { filter: b.getAttribute('data-f') });
+    if ((b = t.closest('.mp-tab'))) return track('proof_tab', { tab: b.getAttribute('data-mp') });
+    if ((b = t.closest('.mp-view, #psMain'))) {
+      if (!t.closest('.ps-nav')) track('image_zoom', { zone: zoneOf(b), section: sectionOf(b) });
+      return;
+    }
+    if (t.closest('#navHamburger')) return track('menu_open');
+    if (t.closest('#back-to-top')) return track('back_to_top');
+  }, true);
+
+  // Section / zone views + time per zone: whatever crosses the middle line of the screen counts as "being read".
+  if ('IntersectionObserver' in window) {
+    var seenS = {}, seenZ = {}, timeZ = {}, curZ = null, since = Date.now();
+    function enterZone(z){
+      var now = Date.now();
+      if (curZ) timeZ[curZ] = (timeZ[curZ] || 0) + (now - since);
+      curZ = z; since = now;
+      if (z && !seenZ[z]) { seenZ[z] = 1; track('zone_view', { zone: z }); }
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.matches('section[id]') && !seenS[el.id]) {
+          seenS[el.id] = 1; track('section_view', { section: el.id, zone: zoneOf(el) });
+        }
+        if (el.matches('.zone, #hero, #cta-final')) enterZone(el.getAttribute('data-zone'));
+      });
+    }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+    document.querySelectorAll('section[id], .zone').forEach(function(el){ io.observe(el); });
+
+    var sent = false, lastZ = null;
+    function flush(){
+      if (sent) return; sent = true;
+      lastZ = curZ; enterZone(null);
+      Object.keys(timeZ).forEach(function(z){
+        var s = Math.round(timeZ[z] / 1000);
+        if (s >= 1) track('zone_time', { zone: z, seconds: s, transport_type: 'beacon' });
+      });
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'hidden') flush();
+      else if (sent) { sent = false; timeZ = {}; curZ = lastZ; since = Date.now(); }
+    });
+    window.addEventListener('pagehide', flush);
+  }
+
+  // Scroll depth 25/50/75/100
+  var marks = [25, 50, 75, 100], hit = {};
+  window.addEventListener('scroll', function(){
+    var max = document.documentElement.scrollHeight - innerHeight; if (max <= 0) return;
+    var pct = scrollY / max * 100;
+    marks.forEach(function(m){ if (pct >= m - 1 && !hit[m]) { hit[m] = 1; track('scroll_depth', { percent: m }); } });
+  }, { passive: true });
 })();
 </script>
 <script>
