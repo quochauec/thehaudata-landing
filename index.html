@@ -733,6 +733,10 @@
   }
   /* ── ZONES (4 nav groups) + new section order ── */
   .zone{scroll-margin-top:66px}
+  .nav-links a{white-space:nowrap;display:block}
+  @media(max-width:1180px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
+  /* 5 nav items no longer fit below 1100px: switch to the hamburger menu there */
+  @media(max-width:1100px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
   /* desktop: the hero card already lists the companies; strip only shows when .hero-visual is hidden */
   #logo-strip{display:none;background:var(--surface);border-top:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);padding:16px 40px}
   .ls-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.6;color:var(--muted);font-weight:600}
@@ -775,7 +779,8 @@
     <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
     <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
     <li><a href="#ve-mentor">Về Mentor</a></li>
-    <li><a href="#hoc-vien">Học viên &amp; Community</a></li>
+    <li><a href="#hoc-vien">Feedbacks &amp; Outcome Học viên</a></li>
+    <li><a href="#cong-dong">Community</a></li>
     <li><a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="nav-cta">Đăng ký ngay →</a></li>
   </ul>
   <!-- Hamburger toggle (mobile only) -->
@@ -790,7 +795,8 @@
     <a href="#khoa-sap-mo" class="mob-link">🔥 Khoá sắp mở</a>
     <a href="#chuong-trinh" class="mob-link">📖 Chương trình &amp; Học phí</a>
     <a href="#ve-mentor" class="mob-link">👤 Về Mentor</a>
-    <a href="#hoc-vien" class="mob-link">🏆 Học viên &amp; Community</a>
+    <a href="#hoc-vien" class="mob-link">🏆 Feedbacks &amp; Outcome Học viên</a>
+    <a href="#cong-dong" class="mob-link">🤝 Community</a>
     <div class="mob-cta-wrap">
       <a href="https://zalo.me/0362550761" target="_blank" class="mob-zalo-btn">💬 Nhắn Zalo tư vấn miễn phí</a>
       <a href="https://forms.gle/oWpGhwvcoZVH1M9H8" target="_blank" class="mob-reg-btn">✦ Đăng ký khoá học ngay</a>
@@ -1207,13 +1213,13 @@
 
 </div>
 
-<!-- ═══ ZONE: HỌC VIÊN & COMMUNITY ═══ -->
-<div class="zone" id="hoc-vien" data-zone="hoc_vien_community">
+<!-- ═══ ZONE: FEEDBACKS & OUTCOME HỌC VIÊN ═══ -->
+<div class="zone" id="hoc-vien" data-zone="hoc_vien_outcome">
 
 <!-- COMPANY LOGOS — where mentees landed jobs -->
 <section id="company-logos">
   <div class="container reveal">
-    <span class="eyebrow">🏆 Học viên &amp; Community</span>
+    <span class="eyebrow">🏆 Feedbacks &amp; Outcome Học viên</span>
     <h2 class="sec-title">Mentees đã trúng tuyển tại <span class="gt">các công ty lớn</span></h2>
     <p class="sec-sub">Học viên TheHauData Academy đã và đang làm việc tại các công ty công nghệ, fintech, logistics trong nước lẫn quốc tế.</p>
     <!--
@@ -1347,6 +1353,11 @@
   </div>
 </section>
 
+</div>
+
+<!-- ═══ ZONE: COMMUNITY ═══ -->
+<div class="zone" id="cong-dong" data-zone="community">
+
 <!-- COMMUNITY -->
 <section id="community">
   <div class="container reveal">
@@ -1478,7 +1489,7 @@
       <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
       <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
       <li><a href="#ve-mentor">Về Mentor</a></li>
-      <li><a href="#hoc-vien">Học viên &amp; Community</a></li>
+      <li><a href="#hoc-vien">Feedbacks &amp; Outcome Học viên</a></li>
     </ul>
   </div>
   <div class="foot-col">
@@ -1755,7 +1766,7 @@
    Kiểm tra: mở trang với ?track_debug=1 rồi xem Console (chạy cả khi chưa có ID).
    Events:
      section_view   {section, zone}                  section đi qua giữa màn hình (1 lần / lượt xem)
-     zone_view      {zone}                           zone (4 mục nav + hero, cta_final) lần đầu được xem
+     zone_view      {zone}                           zone (5 mục nav + hero, cta_final) lần đầu được xem
      zone_time      {zone, seconds}                  thời gian ở mỗi zone, gửi khi rời trang
      scroll_depth   {percent: 25|50|75|100}
      nav_click      {target, link_text, zone}        link nội trang (nav, mobile menu, footer, nút trong trang)
