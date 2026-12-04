@@ -734,9 +734,10 @@
   /* ── ZONES (4 nav groups) + new section order ── */
   .zone{scroll-margin-top:66px}
   .nav-links a{white-space:nowrap;display:block}
-  @media(max-width:1360px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
-  /* 6 nav items no longer fit below 1200px: switch to the hamburger menu there */
-  @media(max-width:1200px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
+  .nav-links a.nav-home{font-size:1rem;line-height:1.2;padding-left:10px;padding-right:10px}
+  @media(max-width:1480px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
+  /* 7 nav items no longer fit below 1240px: switch to the hamburger menu there */
+  @media(max-width:1240px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
   /* desktop: the hero card already lists the companies; strip only shows when .hero-visual is hidden */
   #logo-strip{display:none;background:var(--surface);border-top:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);padding:16px 40px}
   .ls-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.6;color:var(--muted);font-weight:600}
@@ -827,6 +828,7 @@
       <span class="acc">TheHauData</span> Academy
   </a>
   <ul class="nav-links">
+    <li><a href="#hero" class="nav-home" aria-label="Home: về đầu trang" title="Home: về đầu trang">🏠</a></li>
     <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
     <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
     <li><a href="#ve-mentor">Về Mentor</a></li>
@@ -844,6 +846,7 @@
 <!-- MOBILE MENU (slide-down dropdown) -->
 <div class="mobile-menu" id="mobileMenu" data-zone="mobile_menu" role="navigation" aria-label="Mobile navigation">
   <div class="mobile-menu-inner">
+    <a href="#hero" class="mob-link">🏠 Home</a>
     <a href="#khoa-sap-mo" class="mob-link">🔥 Khoá sắp mở</a>
     <a href="#chuong-trinh" class="mob-link">📖 Chương trình &amp; Học phí</a>
     <a href="#ve-mentor" class="mob-link">👤 Về Mentor</a>
@@ -1632,7 +1635,7 @@
     });
   });
 
-  const secs = document.querySelectorAll('.zone[id]');
+  const secs = document.querySelectorAll('#hero, .zone[id]');
   const navAs = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
     let cur = '';
