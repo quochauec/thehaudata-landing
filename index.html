@@ -746,10 +746,9 @@
   .ls-more:hover{text-decoration:underline}
   @media(max-width:900px){#logo-strip{display:block}}
   @media(max-width:700px){#logo-strip{padding:14px 18px}.ls-inner{font-size:.84rem}}
-  #for-whom{background:var(--surface)}
-  #mentor{background:var(--bg2)}
-  #company-logos{background:var(--bg2)}
-  #projects{background:var(--surface)}
+  /* alternate backgrounds in the current section order */
+  #for-whom,#outcomes,#faq,#mentor,#company-logos,#feedback,#cta-final{background:var(--surface)}
+  #upcoming,#tracks,#pricing,#process,#why,#projects,#community{background:var(--bg2)}
   /* ── FEEDBACK SUMMARY (replaces offer cards + testimonial cards) ── */
   #mentee-proof{scroll-margin-top:80px}
   .fs-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin:26px 0 34px}
@@ -784,7 +783,22 @@
   .mt-q blockquote{margin:0;font-size:.93rem;line-height:1.6;color:var(--ink2);font-style:italic;flex:1}
   .mt-q figcaption{font-size:.76rem;font-weight:700;color:var(--violet)}
   @media(max-width:900px){.mt-qrow{grid-template-columns:1fr}}
+  /* ── FAQ ── */
+  .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:26px;max-width:860px}
+  .faq-item{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);transition:border-color .2s,box-shadow .2s}
+  .faq-item[open]{border-color:var(--violet);box-shadow:var(--shadow-sm)}
+  .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:17px 52px 17px 18px;font-weight:800;font-size:.98rem;color:var(--ink);position:relative}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--violet-pale);color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;transition:transform .2s}
+  .faq-item[open] summary::after{content:'−'}
+  .faq-n{font-family:var(--font-display);font-size:.8rem;font-weight:900;color:var(--violet);min-width:22px}
+  .faq-a{padding:0 22px 18px 54px}
+  .faq-a p{font-size:.93rem;line-height:1.7;color:var(--ink2)}
+  .faq-more{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .faq-more p{font-weight:700;color:var(--ink)}
+  @media(max-width:700px){.faq-item summary{font-size:.93rem;padding:15px 48px 15px 14px;gap:10px}.faq-a{padding:0 16px 16px 16px}.faq-more{flex-direction:column;align-items:stretch;text-align:center}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mình trái ngành, chưa biết SQL thì có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: \"Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL.\" Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước."}}, {"@type": "Question", "name": "Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?", "acceptedAnswer": {"@type": "Answer", "text": "Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn."}}, {"@type": "Question", "name": "Lớp học lúc mấy giờ? Lỡ buổi thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại."}}, {"@type": "Question", "name": "Ngoài giờ học cần dành bao nhiêu thời gian?", "acceptedAnswer": {"@type": "Answer", "text": "Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần."}}, {"@type": "Question", "name": "Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Khoá Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Khoá Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng."}}, {"@type": "Question", "name": "Ngoài giờ học, mình hỏi bài ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: \"Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project.\""}}, {"@type": "Question", "name": "Học xong có được hỗ trợ xin việc không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio."}}, {"@type": "Question", "name": "Cần chuẩn bị máy gì? Dùng MacBook có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt."}}, {"@type": "Question", "name": "Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký."}}]}</script>
 </head>
 <body>
 
@@ -1159,6 +1173,29 @@
         </tbody>
       </table>
       <div class="tip">💡 <strong>Lời khuyên:</strong> Nếu bạn là người cần được hướng dẫn sát sao và muốn được review bài tập chi tiết, hãy chọn <strong>Khoá Live</strong>. Nếu bạn tự tin tự học, có khả năng quản lý thời gian tốt và muốn tiết kiệm chi phí, <strong>Khoá Online Hybrid</strong> là lựa chọn phù hợp!</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container reveal">
+    <span class="eyebrow">❓ Câu hỏi thường gặp</span>
+    <h2 class="sec-title">Trước khi đăng ký, <span class="gt">bạn hay hỏi</span></h2>
+    <div class="faq-list">
+      <details class="faq-item" data-q="1"><summary><span class="faq-n">01</span>Mình trái ngành, chưa biết SQL thì có học được không?</summary><div class="faq-a"><p>Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: "Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL." Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước.</p></div></details>
+      <details class="faq-item" data-q="2"><summary><span class="faq-n">02</span>Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?</summary><div class="faq-a"><p>Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn.</p></div></details>
+      <details class="faq-item" data-q="3"><summary><span class="faq-n">03</span>Lớp học lúc mấy giờ? Lỡ buổi thì sao?</summary><div class="faq-a"><p>Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại.</p></div></details>
+      <details class="faq-item" data-q="4"><summary><span class="faq-n">04</span>Ngoài giờ học cần dành bao nhiêu thời gian?</summary><div class="faq-a"><p>Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần.</p></div></details>
+      <details class="faq-item" data-q="5"><summary><span class="faq-n">05</span>Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?</summary><div class="faq-a"><p>Khoá Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Khoá Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng.</p></div></details>
+      <details class="faq-item" data-q="6"><summary><span class="faq-n">06</span>Ngoài giờ học, mình hỏi bài ở đâu?</summary><div class="faq-a"><p>Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: "Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project."</p></div></details>
+      <details class="faq-item" data-q="7"><summary><span class="faq-n">07</span>Học xong có được hỗ trợ xin việc không?</summary><div class="faq-a"><p>Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio.</p></div></details>
+      <details class="faq-item" data-q="8"><summary><span class="faq-n">08</span>Cần chuẩn bị máy gì? Dùng MacBook có học được không?</summary><div class="faq-a"><p>Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt.</p></div></details>
+      <details class="faq-item" data-q="9"><summary><span class="faq-n">09</span>Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?</summary><div class="faq-a"><p>Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký.</p></div></details>
+    </div>
+    <div class="faq-more">
+      <p>Còn câu hỏi khác? Nhắn Zalo cho mentor.</p>
+      <a href="https://zalo.me/0362550761" target="_blank" class="btn-p">💬 Hỏi mentor qua Zalo</a>
     </div>
   </div>
 </section>
@@ -1540,6 +1577,7 @@
     <ul>
       <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
       <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
+      <li><a href="#faq">Câu hỏi thường gặp</a></li>
       <li><a href="#ve-mentor">Về Mentor</a></li>
       <li><a href="#hoc-vien">Feedbacks &amp; Outcome Học viên</a></li>
     </ul>
@@ -1831,7 +1869,7 @@
      cta_click      {cta_type, cta_text, zone, section, link_url}
                     cta_type: register | zalo | lab | discord | facebook | email | phone | other
      generate_lead  {method: register|zalo, zone}    đánh dấu Key event trong GA4
-     project_view   {project_id}  project_filter {filter}  proof_tab {tab}  feedback_summary_click {tab}
+     project_view   {project_id}  project_filter {filter}  proof_tab {tab}  feedback_summary_click {tab}  faq_open {q, question}
      image_zoom     {zone, section}  menu_open  back_to_top
    ───────────────────────────────────────────────────────────────────────── */
 (function(){
@@ -1901,6 +1939,13 @@
     }
     if (t.closest('#navHamburger')) return track('menu_open');
     if (t.closest('#back-to-top')) return track('back_to_top');
+  }, true);
+
+  // FAQ: which questions get opened (toggle does not bubble, so listen in capture phase)
+  document.addEventListener('toggle', function(e){
+    var d = e.target;
+    if (d.matches && d.matches('details.faq-item') && d.open)
+      track('faq_open', { q: d.getAttribute('data-q'), question: txt(d.querySelector('summary')).replace(/^\d+/, '') });
   }, true);
 
   // Section / zone views + time per zone: whatever crosses the middle line of the screen counts as "being read".
