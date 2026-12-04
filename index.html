@@ -750,6 +750,23 @@
   #mentor{background:var(--bg2)}
   #company-logos{background:var(--bg2)}
   #projects{background:var(--surface)}
+  /* ── FEEDBACK SUMMARY (replaces offer cards + testimonial cards) ── */
+  #mentee-proof{scroll-margin-top:80px}
+  .fs-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin:26px 0 34px}
+  .fs-hero{grid-row:span 2;background:var(--grad-hero);color:#fff;border-radius:var(--radius);padding:34px 30px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 44px rgba(91,33,255,.28)}
+  .fs-num{font-family:var(--font-display);font-weight:900;font-size:5.4rem;line-height:.95;letter-spacing:-.04em}
+  .fs-hero-t{font-family:var(--font-display);font-weight:800;font-size:1.32rem;line-height:1.3;margin-top:12px}
+  .fs-hero-s{font-size:.8rem;font-weight:600;opacity:.8;margin-top:8px}
+  .fs-hero-p{font-size:.92rem;line-height:1.6;margin-top:18px;opacity:.95}
+  .fs-btn{align-self:flex-start;margin-top:18px;font-family:var(--font-body);font-weight:800;font-size:.86rem;padding:10px 18px;border-radius:50px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:background .2s}
+  .fs-btn:hover{background:rgba(255,255,255,.26)}
+  .fs-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 22px 18px;display:flex;flex-direction:column}
+  .fs-ic{font-size:1.5rem;line-height:1}
+  .fs-card h3{font-family:var(--font-display);font-weight:800;font-size:1.04rem;color:var(--ink);margin:10px 0 8px}
+  .fs-q{font-size:.9rem;line-height:1.6;color:var(--ink2);font-style:italic;flex:1}
+  .fs-n{font-size:.76rem;font-weight:700;color:var(--violet);margin-top:12px}
+  @media(max-width:1024px){.fs-grid{grid-template-columns:1fr 1fr}.fs-hero{grid-row:auto;grid-column:1/-1}}
+  @media(max-width:640px){.fs-grid{grid-template-columns:1fr}.fs-hero{padding:28px 22px}.fs-num{font-size:4.2rem}}
 </style>
 </head>
 <body>
@@ -1303,6 +1320,40 @@
     <div class="reveal">
       <span class="eyebrow">💬 Thành tích & Feedback</span>
       <h2 class="sec-title">Học viên nói gì về <span class="gt">khoá học?</span></h2>
+      <p class="sec-sub">Tóm tắt từ tin nhắn và khảo sát sau khoá. Muốn đọc nguyên văn thì xem ảnh chụp tin nhắn ngay bên dưới.</p>
+    </div>
+    <div class="fs-grid reveal">
+      <div class="fs-hero">
+        <div class="fs-num">100%</div>
+        <div class="fs-hero-t">học viên sẵn sàng giới thiệu khoá học cho bạn bè, người&nbsp;thân</div>
+        <div class="fs-hero-s">Khảo sát học viên sau khoá Practical SQL K01</div>
+        <p class="fs-hero-p">Nhiều bạn đến lớp vì được mentee cũ giới thiệu. Tin nhắn gốc nằm ở tab Referral bên dưới.</p>
+        <button type="button" class="fs-btn" data-mp-open="referral">🤝 Xem tin nhắn referral&nbsp;→</button>
+      </div>
+      <div class="fs-card">
+        <div class="fs-ic">✍️</div>
+        <h3>Bài nào cũng được chữa chi tiết</h3>
+        <p class="fs-q">"Feedback bài tập cực kỳ chi tiết: đây là điểm em thích nhất."</p>
+        <p class="fs-n">Ý được nhắc nhiều nhất trong tin nhắn feedback</p>
+      </div>
+      <div class="fs-card">
+        <div class="fs-ic">🧭</div>
+        <h3>Bắt đầu từ số 0 vẫn theo kịp</h3>
+        <p class="fs-q">"Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL."</p>
+        <p class="fs-n">Lộ trình đi từ cơ bản đến nâng cao</p>
+      </div>
+      <div class="fs-card">
+        <div class="fs-ic">🧠</div>
+        <h3>Đổi cách nghĩ, không chỉ học syntax</h3>
+        <p class="fs-q">"Khi gặp 1 câu hỏi em không mất hàng chục phút để nghĩ nữa, mà học được cách list ra từng bước cần làm."</p>
+        <p class="fs-n">Đặt câu hỏi, chọn metrics, chọn chart</p>
+      </div>
+      <div class="fs-card">
+        <div class="fs-ic">💼</div>
+        <h3>Đi phỏng vấn tự tin hơn</h3>
+        <p class="fs-q">"Học xong khoá 1 em đi phỏng vấn 2 chỗ, thấy test SQL không quá đáng sợ."</p>
+        <p class="fs-n">Case study sát việc thật, có review CV và mock interview</p>
+      </div>
     </div>
     <div class="mp-wrap reveal" id="mentee-proof">
       <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px;text-align:center">📸 Tin nhắn &amp; phản hồi thật từ mentees</p>
@@ -1320,34 +1371,6 @@
       <div class="mp-panel" id="mp-referral"><div class="mp-view" data-title="Referral từ mentee các khoá"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/referral.webp?v=2" decoding="async" alt="Mentee giới thiệu bạn bè đến khoá học"></div></div>
       <div class="mp-panel" id="mp-community"><div class="mp-view" data-title="Career Support, Catchup &amp; Community"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/community.webp?v=2" decoding="async" alt="Catch-up offline và cộng đồng mentees"></div></div>
     </div>
-    <div class="reveal" style="margin:28px 0">
-      <p style="font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px">🎉 Học viên đã nhận offer tại</p>
-      <div class="off-row">
-        <div class="off-card"><div class="off-co">Samsung</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Colgate-Palmolive</div><div class="off-role">Data Analytics Engineer (DAE)</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">VNG</div><div class="off-role">Data Analyst Fresher</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Yes4All</div><div class="off-role">Business Intelligence Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Ahamove</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên Pro Analyst</div></div>
-        <div class="off-card"><div class="off-co">Kamereo</div><div class="off-role">Data Analyst</div><div class="off-who">Học viên khoá</div></div>
-        <div class="off-card"><div class="off-co">Rocket Game Studio</div><div class="off-role">DA Intern</div><div class="off-who">Học viên khoá</div></div>
-      </div>
-    </div>
-    <div class="fb-grid reveal">
-      <div class="fb-card"><div class="fb-hd"><div class="fba">VN</div><div><div class="fb-name">Vinh Nguyen</div><div class="fb-role">University Student</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Mentor siêu nhiệt tình, giải đáp mọi thắc mắc của học viên và chấm chữa bài tập rất kỹ. Lượng kiến thức trong mỗi lesson rất đầy đủ và cách giảng dạy của mentor rất dễ tiếp thu.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">TN</div><div><div class="fb-name">Thong Nguyen</div><div class="fb-role">University Student</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Khoá học giúp em hiểu quy trình sử dụng SQL trong case-study để mà đem vào trong PowerBI visualize. Bài tập khá khó nhưng cực kỳ có ích khi vào doanh nghiệp.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">HT</div><div><div class="fb-name">Huyen Trang</div><div class="fb-role">Marketing Executive · 30Shine</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">E so sánh mình học 1 tháng với anh vs các bạn học ở trung tâm khác 6 tháng thấy rõ sự khác biệt về tư duy giải quyết bài toán, không chỉ viết câu lệnh.</div><div class="fb-tag"><span>Practical SQL K01</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">MT</div><div><div class="fb-name">Minh Thu</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">3 điều em thích nhất: khoá học chất lượng cao, không quá khó, cuối khoá có outcome rõ ràng (project capstone). Mentor tận tâm, giải đáp nhiều thắc mắc. Thank you anh!</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">PN</div><div><div class="fb-name">Phúc Nhân</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Anh Hậu giảng siêu kỹ và siêu dễ hiểu. Chương trình học được thiết kế cẩn thận và chi tiết, giúp học viên nắm bắt được các kiến thức từ bao quát đến chi tiết nhất.</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
-      <div class="fb-card"><div class="fb-hd"><div class="fba">TĐ</div><div><div class="fb-name">Thành Đạt</div><div class="fb-role">Học viên</div></div></div><div class="fb-stars">★★★★★</div><div class="fb-text">Nói thật lòng — đây là khoá online đầu tiên em không tiếc tiền kể cả so với nhiều khoá tiếng Anh, học rất practical và sát thực tế.</div><div class="fb-tag"><span>Pro Analyst</span></div></div>
-    </div>
-    <div class="wr-row reveal" style="margin-top:20px">
-      <div class="wr-card"><h4>💬 Điều thích nhất ở chương trình</h4><p>"Mình đã tham gia hai khoá của anh Hậu và cảm thấy mình đã học được rất nhiều cả về kỹ năng và những kiến thức chuyên môn cần thiết về ngành. Hoàn thành được hết capstone project thì mình tự tin có một portfolio siêu xịn luôn."</p></div>
-      <div class="wr-card"><h4>💬 Trước & sau chương trình</h4><p>"Em bắt đầu khoá từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá em đã nắm vững các câu lệnh và cũng cảm nhận thấy sự tiến bộ trong mindset, cách lấy dữ liệu và rút ra insights từ chính các case study trong doanh nghiệp anh Hậu chia sẻ trong lúc học."</p></div>
-    </div>
-    <div class="sat-box reveal">
-      <div class="sat-num">100%</div>
-      <div class="sat-label">học viên sẵn sàng giới thiệu khoá học cho bạn bè, người thân</div>
-      <div class="sat-sub">Khảo sát từ học viên sau khoá Practical SQL K01</div>
     </div>
 
   </div>
@@ -1680,6 +1703,12 @@
     document.addEventListener('keydown',function(e){if(!mz.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='+'||e.key==='=')zoom(.25);if(e.key==='-')zoom(-.25)});
   })();
 
+  // Feedback summary → open a proof tab
+  document.querySelectorAll('[data-mp-open]').forEach(function(b){b.addEventListener('click',function(){
+    var t=document.querySelector('.mp-tab[data-mp="'+b.getAttribute('data-mp-open')+'"]'); if(!t) return;
+    t.click(); document.getElementById('mentee-proof').scrollIntoView({behavior:'smooth',block:'start'});
+  })});
+
   // ── MOBILE NAV TOGGLE ──
   const hamburger = document.getElementById('navHamburger');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -1773,7 +1802,7 @@
      cta_click      {cta_type, cta_text, zone, section, link_url}
                     cta_type: register | zalo | lab | discord | facebook | email | phone | other
      generate_lead  {method: register|zalo, zone}    đánh dấu Key event trong GA4
-     project_view   {project_id}  project_filter {filter}  proof_tab {tab}
+     project_view   {project_id}  project_filter {filter}  proof_tab {tab}  feedback_summary_click {tab}
      image_zoom     {zone, section}  menu_open  back_to_top
    ───────────────────────────────────────────────────────────────────────── */
 (function(){
@@ -1835,6 +1864,7 @@
     var b;
     if ((b = t.closest('.ps-item'))) return track('project_view', { project_id: b.getAttribute('data-id') });
     if ((b = t.closest('.ps-chip'))) return track('project_filter', { filter: b.getAttribute('data-f') });
+    if ((b = t.closest('[data-mp-open]'))) return track('feedback_summary_click', { tab: b.getAttribute('data-mp-open') });
     if ((b = t.closest('.mp-tab'))) return track('proof_tab', { tab: b.getAttribute('data-mp') });
     if ((b = t.closest('.mp-view, #psMain'))) {
       if (!t.closest('.ps-nav')) track('image_zoom', { zone: zoneOf(b), section: sectionOf(b) });
