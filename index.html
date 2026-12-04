@@ -1884,9 +1884,12 @@
      image_zoom     {zone, section}  menu_open  back_to_top
    ───────────────────────────────────────────────────────────────────────── */
 (function(){
-  var GA_ID = '';        // vd 'G-XXXXXXXXXX'
+  var GA_ID = 'G-1F51ED9VFF';
   var CLARITY_ID = '';   // vd 'abcd1234ef'
   var DEBUG = /[?&]track_debug=1/.test(location.search);
+  // Only the live site sends data; local previews send nothing unless ?track_debug=1 (then GA4 DebugView).
+  var LIVE = /(^|\.)thehaudata\.com$/.test(location.hostname);
+  if (!LIVE && !DEBUG) { GA_ID = ''; CLARITY_ID = ''; }
   if (!GA_ID && !CLARITY_ID && !DEBUG) return;
 
   window.dataLayer = window.dataLayer || [];
