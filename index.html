@@ -1219,7 +1219,7 @@
       <p class="mp-hint">Cuộn để xem tiếp · Bấm vào ảnh để phóng to, đọc rõ từng tin nhắn</p>
       <div class="mp-panel active" id="mp-achievements"><div class="mp-view" data-title="Thành tích của mentees"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img src="images/mentee/achievements.webp" loading="lazy" decoding="async" alt="Thành tích của mentees: offer letter và tin nhắn báo tin vui"></div></div>
       <div class="mp-panel" id="mp-selfreview"><div class="mp-view" data-title="Mentee kể lại hành trình"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/self-review.webp" decoding="async" alt="Mentee tự chia sẻ hành trình: offer, phỏng vấn, cuộc thi và review khoá học"></div></div>
-      <div class="mp-panel" id="mp-feedbacks"><div class="mp-view" data-title="Course Feedbacks"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/feedbacks.webp" decoding="async" alt="Feedback của mentees về khoá học"></div></div>
+      <div class="mp-panel" id="mp-feedbacks"><div class="mp-view" data-title="Course Feedbacks"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/feedbacks.webp?v=2" decoding="async" alt="Tin nhắn và khảo sát feedback của mentees sau khoá học"></div></div>
       <div class="mp-panel" id="mp-referral"><div class="mp-view" data-title="Referral từ mentee các khoá"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/referral.webp" decoding="async" alt="Mentee giới thiệu bạn bè đến khoá học"></div></div>
       <div class="mp-panel" id="mp-community"><div class="mp-view" data-title="Career Support, Catchup &amp; Community"><button class="mp-zoombtn" type="button">🔍 Phóng to</button><img data-src="images/mentee/community.webp" decoding="async" alt="Catch-up offline và cộng đồng mentees"></div></div>
     </div>
@@ -1264,18 +1264,19 @@
     <p class="sec-sub">Đây là slide trích từ deck capstone của học viên: từ issue tree, phân tích, đến recommendation cho business. Chọn một project để xem, bấm vào slide để phóng to.</p>
 
     <div class="ps-stats">
-      <div class="ps-stat"><b>13</b><span>deck capstone tiêu biểu</span></div>
-      <div class="ps-stat"><b>370+</b><span>slide phân tích</span></div>
-      <div class="ps-stat"><b>5</b><span>lĩnh vực: E-commerce, Credit Risk, Gaming, F&amp;B, Transport</span></div>
+      <div class="ps-stat"><b>24</b><span>deck capstone tiêu biểu</span></div>
+      <div class="ps-stat"><b>600+</b><span>slide phân tích</span></div>
+      <div class="ps-stat"><b>6</b><span>lĩnh vực: E-commerce, Retail, Finance &amp; Risk, Gaming, F&amp;B, Transport &amp; Airline</span></div>
     </div>
 
     <div class="ps-filters" id="psFilters" role="tablist">
       <button class="ps-chip active" data-f="all">Tất cả</button>
       <button class="ps-chip" data-f="ecom">🛒 E-commerce</button>
-      <button class="ps-chip" data-f="risk">🏦 Credit Risk</button>
+      <button class="ps-chip" data-f="retail">🖥️ Retail</button>
+      <button class="ps-chip" data-f="risk">🏦 Finance &amp; Risk</button>
       <button class="ps-chip" data-f="game">🎮 Gaming</button>
-      <button class="ps-chip" data-f="fnb">☕ F&amp;B Rewards</button>
-      <button class="ps-chip" data-f="transport">🚆 Transport</button>
+      <button class="ps-chip" data-f="fnb">☕ F&amp;B</button>
+      <button class="ps-chip" data-f="transport">✈️ Transport &amp; Airline</button>
     </div>
 
     <div class="ps-stage">
@@ -1285,7 +1286,7 @@
           <img id="psImg" src="images/projects/credit-phuc-1.webp" alt="Slide project học viên" decoding="async">
           <button class="ps-nav ps-prev" id="psPrev" type="button" aria-label="Slide trước">‹</button>
           <button class="ps-nav ps-next" id="psNext" type="button" aria-label="Slide sau">›</button>
-          <span class="ps-count" id="psCount">1 / 5</span>
+          <span class="ps-count" id="psCount">1 / 7</span>
           <span class="ps-zoom">⛶ Phóng to</span>
         </div>
         <div class="ps-meta">
@@ -1544,25 +1545,36 @@
 
   // ── PROJECT SHOWCASE ──
   const PROJECTS = [
-    {id:'credit-phuc', n:5, d:'risk', title:'Nova Bank: Credit Risk Analytics', who:'Đặng Huy Phúc · K13', tags:['SQL Server','Python','Power BI','Default drivers']},
-    {id:'game', n:5, d:'game', title:'Player Retention & Monetization Optimization', who:'Game Analytics · Học viên TheHauData', tags:['Retention','Monetization','Issue tree']},
-    {id:'thelook-dan', n:5, d:'ecom', title:'The Look: Sales, Customer & Product Portfolio', who:'Chu Ngọc Linh Đan', tags:['Cohort retention','RFM','Product portfolio']},
-    {id:'credit-tam', n:6, d:'risk', title:'SHBFinance: Credit Risk Analysis', who:'Thanh Tâm', tags:['Roll rate','Vintage','Logistic regression','K-means']},
-    {id:'thelook-nhan', n:5, d:'ecom', title:'The Look: Traffic, User Funnel & Behaviors', who:'Nguyễn Lê Phúc Nhân · K07', tags:['Funnel','Traffic source','RFM']},
-    {id:'thelook-khang', n:5, d:'ecom', title:'Look E-commerce: Insights & Analysis', who:'Võ Hưng Khang', tags:['Basket analysis','LTV drivers','Return rate']},
-    {id:'coffee-ngan', n:6, d:'fnb', title:'Coffee Rewards Program Optimization', who:'Ngân Nguyễn · K11', tags:['Data cleaning','Offer analysis','RFM']},
-    {id:'thelook-ngan', n:6, d:'ecom', title:'The Look: Traffic, Growth & Operations', who:'Trần Lê Ngân · K11', tags:['SQL','Funnel','Revenue growth','Operations']},
-    {id:'thelook-bang', n:5, d:'ecom', title:'The Look: Business Performance & Customer Insights', who:'Thiên Băng · K06', tags:['Sales performance','Cohort','Root cause']},
-    {id:'train-linh', n:5, d:'transport', title:'UK Train: Operations & Passenger Behavior', who:'Linh Lê', tags:['Purchase patterns','Delay root cause','Issue tree']},
-    {id:'rail-ivy', n:4, d:'transport', title:'UK National Rail: Customer Behavior', who:'Ivy Phan · K06', tags:['Python','Segmentation','Customer profiles']},
-    {id:'cafe-dat', n:3, d:'fnb', title:'Cafe Rewards: Insights & Analysis', who:'Phạm Thành Đạt · K01', tags:['Power BI','Offer performance','Clustering']},
-    {id:'thelook-trang', n:4, d:'ecom', title:'The Look: Customer Segmentation & Behavior', who:'Mai Huyền Trang · K03', tags:['Power BI','Segmentation','RFM']}
+    {id:'credit-phuc', n:7, d:'risk', title:'Nova Bank: Credit Risk Analytics', who:'Đặng Huy Phúc · K13', tags:['SQL Server','Python','Power BI','Default drivers']},
+    {id:'gbe-nghi', n:8, d:'retail', title:'Global Electronics: Sales, Seasonality & Channels', who:'Nghi Huynh · Track 1', tags:['Seasonal trend','Category mix','Online vs In-store']},
+    {id:'air-thao', n:8, d:'transport', title:'Airline Loyalty Program: Card Tiers & Retention', who:'Thảo · K04', tags:['CLV','Card tier','Promotion impact']},
+    {id:'game', n:7, d:'game', title:'Player Retention & Monetization Optimization', who:'Game Analytics · Học viên TheHauData', tags:['Retention','Monetization','Issue tree']},
+    {id:'fuzzy', n:8, d:'ecom', title:'Fuzzy Store: Products, Traffic & Customers', who:'Nguyễn Quang Huy', tags:['Issue tree','Conversion funnel','Basket analysis']},
+    {id:'thelook-dan', n:7, d:'ecom', title:'The Look: Sales, Customer & Product Portfolio', who:'Chu Ngọc Linh Đan', tags:['Cohort retention','RFM','Product portfolio']},
+    {id:'credit-tam', n:8, d:'risk', title:'SHBFinance: Credit Risk Analysis', who:'Thanh Tâm', tags:['Roll rate','Vintage','Logistic regression','K-means']},
+    {id:'gbe-my', n:8, d:'retail', title:'Global Electronics: Location & Customer Analysis', who:'Tra My · Track 2', tags:['Growth framework','Revenue per m²','Cohort retention']},
+    {id:'food-anh', n:8, d:'fnb', title:'Food App: Customer Segmentation & Campaigns', who:'Hong Anh · K03', tags:['Issue tree','Clustering','Campaign response']},
+    {id:'thelook-nhan', n:7, d:'ecom', title:'The Look: Traffic, User Funnel & Behaviors', who:'Nguyễn Lê Phúc Nhân · K07', tags:['Funnel','Traffic source','RFM']},
+    {id:'train-tung', n:8, d:'transport', title:'UK Train: Growing Revenue via Routes & AOV', who:'Hoang Tung · K08', tags:['AOV','Route analysis','Time of day']},
+    {id:'fin-trang', n:7, d:'risk', title:'Financial Transactions: Fraud Patterns', who:'Mai Huyền Trang · K03', tags:['Fraud rate','Issue tree','Python']},
+    {id:'thelook-khang', n:7, d:'ecom', title:'Look E-commerce: Insights & Analysis', who:'Võ Hưng Khang', tags:['Basket analysis','LTV drivers','Return rate']},
+    {id:'coffee-ngan', n:8, d:'fnb', title:'Coffee Rewards Program Optimization', who:'Ngân Nguyễn · K11', tags:['Data cleaning','Offer analysis','RFM']},
+    {id:'gbe-thao', n:7, d:'retail', title:'Global Electronics: Customer Segmentation', who:'Phuong Thao · Track 1', tags:['RFM','Cohort retention','Segmentation']},
+    {id:'air-tung', n:8, d:'transport', title:'Airline Loyalty: Card Tier & Promotion Analysis', who:'Hoang Tung · K08', tags:['Card tier','CLV','Promotion vs Standard']},
+    {id:'thelook-ngan', n:8, d:'ecom', title:'The Look: Traffic, Growth & Operations', who:'Trần Lê Ngân · K11', tags:['SQL','Funnel','Revenue growth','Operations']},
+    {id:'train-thao', n:8, d:'transport', title:'UK Train: Revenue, Delays & Refunds', who:'Phương Thảo Nguyễn', tags:['Issue tree','Punctuality','Refund drivers']},
+    {id:'thelook-bang', n:7, d:'ecom', title:'The Look: Business Performance & Customer Insights', who:'Thiên Băng · K06', tags:['Sales performance','Cohort','Root cause']},
+    {id:'air-nguyen', n:8, d:'transport', title:'Airline Loyalty Program Analytics', who:'Phi Hanh Nguyen · K04', tags:['Customer trend','Redemption rate','Retention']},
+    {id:'train-linh', n:7, d:'transport', title:'UK Train: Operations & Passenger Behavior', who:'Linh Lê', tags:['Purchase patterns','Delay root cause','Issue tree']},
+    {id:'rail-ivy', n:6, d:'transport', title:'UK National Rail: Customer Behavior', who:'Ivy Phan · K06', tags:['Python','Segmentation','Customer profiles']},
+    {id:'cafe-dat', n:5, d:'fnb', title:'Cafe Rewards: Insights & Analysis', who:'Phạm Thành Đạt · K01', tags:['Power BI','Offer performance','Clustering']},
+    {id:'thelook-trang', n:6, d:'ecom', title:'The Look: Customer Segmentation & Behavior', who:'Mai Huyền Trang · K03', tags:['Power BI','Segmentation','RFM']}
   ];
   (function(){
     const list=document.getElementById('psList'), img=document.getElementById('psImg'), thumbs=document.getElementById('psThumbs');
     const tEl=document.getElementById('psTitle'), wEl=document.getElementById('psWho'), tagEl=document.getElementById('psTags'), cEl=document.getElementById('psCount');
     let cur=PROJECTS[0], idx=0;
-    const src=(p,k,t)=>'images/projects/'+(t?'t/':'')+p.id+'-'+k+'.webp';
+    const src=(p,k,t)=>'images/projects/'+(t?'t/':'')+p.id+'-'+k+'.webp?v=2';
     function renderList(f){
       list.innerHTML=PROJECTS.filter(p=>f==='all'||p.d===f).map(p=>
         `<button type="button" class="ps-item${p===cur?' active':''}" data-id="${p.id}"><img src="${src(p,1,1)}" alt="" loading="lazy"><span><b>${p.title}</b><small>${p.who}</small></span></button>`).join('');
