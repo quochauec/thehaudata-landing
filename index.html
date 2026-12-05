@@ -504,6 +504,24 @@
   .tl-prog-fill::after{content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shimmer 2.8s infinite}
   .tl-prog-note{font-size:.76rem;font-weight:600;color:var(--ink2);margin-top:8px;line-height:1.5}
   .tl-m{font-size:.74rem;font-weight:700;color:var(--ink2);background:var(--bg);border:1.5px solid var(--border2);border-radius:20px;padding:3px 11px}
+  /* K20 highlight */
+  .tl-hot .tl-dot{width:64px;height:64px;font-size:1.4rem;margin-left:-4px;box-shadow:0 0 0 6px rgba(156,39,255,.15),0 8px 26px rgba(91,33,255,.45);animation:hotRing 2.4s ease-in-out infinite}
+  .tl-hot .tl-card{position:relative;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad-hero) border-box;box-shadow:0 14px 44px rgba(91,33,255,.22);padding:30px 32px}
+  .tl-hot .tl-card:hover{transform:translateY(-3px);box-shadow:0 20px 56px rgba(91,33,255,.3)}
+  .tl-hot .tl-title{font-size:1.45rem;background:var(--grad-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .tl-hot .tl-desc{font-size:.92rem;color:var(--ink2)}
+  .tl-ribbon{position:absolute;top:-14px;left:28px;background:var(--grad-warm);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:20px;box-shadow:0 6px 18px rgba(255,109,0,.4)}
+  .tl-perks{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:7px}
+  .tl-perks li{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;font-weight:600;color:var(--ink)}
+  .tl-perks li span{width:20px;height:20px;border-radius:50%;background:var(--grad-hero);color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .tl-m-hot{background:var(--amber-lite)!important;border-color:rgba(255,109,0,.35)!important;color:var(--orange)!important}
+  .tl-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px}
+  .tl-cta{font-size:.98rem!important;padding:14px 30px!important;animation:labPulse 2.6s ease-in-out infinite}
+  .tl-cta-note{font-size:.78rem;font-weight:600;color:var(--muted)}
+  .tl-done .tl-card{opacity:.82}
+  .tl-done .tl-card:hover{opacity:1}
+  @keyframes hotRing{0%,100%{box-shadow:0 0 0 6px rgba(156,39,255,.15),0 8px 26px rgba(91,33,255,.45)}50%{box-shadow:0 0 0 12px rgba(156,39,255,.06),0 8px 30px rgba(91,33,255,.55)}}
+  @media(max-width:680px){.tl-hot .tl-dot{width:46px;height:46px;font-size:1rem;margin-left:-3px}.tl-hot .tl-card{padding:26px 18px 20px}.tl-hot .tl-title{font-size:1.2rem}.tl-ribbon{left:16px}.tl-cta{width:100%;justify-content:center}}
   @media(max-width:680px){.timeline::before{left:19px}.tl-dot{width:40px;height:40px;font-size:.88rem}.tl-item{gap:14px}.tl-top{flex-direction:column;gap:8px}#upcoming{padding:58px 20px}}
 
   /* ── COMPANY LOGO WALL ── */
@@ -945,13 +963,44 @@
   <div class="container reveal">
     <span class="eyebrow">🔥 Khoá sắp mở</span>
     <h2 class="sec-title">Upcoming <span class="gt">Courses</span></h2>
-    <p class="sec-sub">Khoá 19 đã full slot. Khoá 20 đang mở tuyển sinh, dự kiến khai giảng sau Tết.</p>
+    <p class="sec-sub"><strong>Khoá 20 đang mở tuyển sinh</strong>, dự kiến khai giảng sau Tết. Khoá 19 đã full slot.</p>
 
     <div class="timeline">
 
-      <!-- 1: Pro Tracks Live Zoom K19 -->
-      <div class="tl-item">
+      <!-- 1: Pro Tracks Live Zoom K20 (open enrolment, highlighted) -->
+      <div class="tl-item tl-hot">
         <div class="tl-dot">1</div>
+        <div class="tl-card">
+          <div class="tl-ribbon">🔥 Đang tuyển sinh</div>
+          <div class="tl-top">
+            <div>
+              <div class="tl-badge">🎥 Live Zoom · Khoá 20</div>
+              <h3 class="tl-title">Pro Analyst with Agentic AI</h3>
+              <p class="tl-desc">Khoá 19 đã full slot, Khoá 20 đang nhận đăng ký. Học live qua Zoom với mentor, lớp nhỏ, được chấm bài và feedback project trực tiếp. Đăng ký sớm để giữ chỗ.</p>
+            </div>
+            <div class="tl-status open">ĐANG MỞ TUYỂN SINH</div>
+          </div>
+          <ul class="tl-perks">
+            <li><span>✓</span>21 buổi live Zoom + 7 buổi video bổ sung</li>
+            <li><span>✓</span>Case study thực tế, tích hợp Agentic AI vào workflow phân tích</li>
+            <li><span>✓</span>Lớp nhỏ 25–30 người, mentor chấm bài từng bạn</li>
+          </ul>
+          <div class="tl-meta">
+            <span class="tl-m">📅 Dự kiến khai giảng sau Tết</span>
+            <span class="tl-m">🎓 28 buổi (21 live + 7 video)</span>
+            <span class="tl-m">👥 Lớp 25–30 người</span>
+            <span class="tl-m tl-m-hot">🎓 Ưu đãi riêng cho sinh viên &amp; học viên cũ giới thiệu</span>
+          </div>
+          <div class="tl-cta-row">
+            <a href="https://zalo.me/0362550761" target="_blank" class="btn-p tl-cta">💬 Đăng ký giữ chỗ Khoá 20 →</a>
+            <span class="tl-cta-note">Nhắn Zalo để được tư vấn và giữ chỗ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2: Pro Tracks Live Zoom K19 (full) -->
+      <div class="tl-item tl-done">
+        <div class="tl-dot">2</div>
         <div class="tl-card">
           <div class="tl-top">
             <div>
@@ -973,27 +1022,6 @@
             <p class="tl-prog-note">Khoá 19 đã full slot, cảm ơn các bạn đã tin tưởng. Bạn nào chưa kịp đăng ký thì giữ chỗ Khoá 20 nhé.</p>
           </div>
           <a href="https://zalo.me/0362550761" target="_blank" class="btn-s" style="margin-top:18px;display:inline-flex;font-size:.85rem;padding:10px 22px">💬 Đăng ký giữ chỗ Khoá 20 →</a>
-        </div>
-      </div>
-
-      <!-- 2: Pro Tracks Live Zoom K20 (open enrolment) -->
-      <div class="tl-item">
-        <div class="tl-dot">2</div>
-        <div class="tl-card">
-          <div class="tl-top">
-            <div>
-              <div class="tl-badge">🎥 Live Zoom · Khoá 20</div>
-              <h3 class="tl-title">Pro Analyst with Agentic AI</h3>
-              <p class="tl-desc">Khoá 20 đã mở tuyển sinh. Vẫn học live qua Zoom với mentor, lớp nhỏ, chấm bài và feedback project live. Khoá 19 đã full slot, bạn đăng ký Khoá 20 để giữ chỗ sớm.</p>
-            </div>
-            <div class="tl-status open">ĐANG MỞ TUYỂN SINH</div>
-          </div>
-          <div class="tl-meta">
-            <span class="tl-m">📅 Dự kiến khai giảng sau Tết</span>
-            <span class="tl-m">🎓 28 buổi (21 live + 7 video)</span>
-            <span class="tl-m">👥 Lớp 25–30 người</span>
-          </div>
-          <a href="https://zalo.me/0362550761" target="_blank" class="btn-p" style="margin-top:18px;display:inline-flex;font-size:.85rem;padding:10px 22px">💬 Đăng ký giữ chỗ Khoá 20 →</a>
         </div>
       </div>
 
