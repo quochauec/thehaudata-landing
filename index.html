@@ -785,6 +785,11 @@
   .nc-o{font-size:.84rem;color:var(--muted);line-height:1.5;margin-top:3px}
   .nc-hint{display:inline-block;margin-top:4px;color:#00838F;font-weight:800;text-decoration:none}
   .nc-hint:hover{text-decoration:underline}
+  .nc-ribbon{position:absolute;top:-15px;right:28px;background:var(--grad-warm);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:6px 14px;border-radius:50px;box-shadow:0 6px 18px rgba(255,109,0,.3)}
+  .nc-meta .nc-eb{color:#C2410C;background:var(--amber-lite);border-color:rgba(255,109,0,.35)}
+  .nc-outs{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0}
+  .nc-outs li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;background:var(--bg);border:1.5px solid var(--border2);border-radius:14px;padding:14px 16px;font-size:.93rem;font-weight:700;color:var(--ink);line-height:1.5}
+  .nc-ck{width:30px;height:30px;border-radius:9px;background:var(--grad-teal);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
   @media(max-width:900px){.nc-card{grid-template-columns:1fr;padding:30px 22px;gap:26px}}
   /* SOCIAL PROOF (inside hero, above Hành trình học) */
   .hero-proof{grid-column:1/-1;animation:fu .6s .4s ease both}
@@ -880,6 +885,7 @@
   <ul class="nav-links">
     <li><a href="#hero" class="nav-home" aria-label="Home: về đầu trang" title="Home: về đầu trang">🏠</a></li>
     <li><a href="#khoa-sap-mo">🔥 Khoá sắp mở</a></li>
+    <li><a href="#khoa-moi">✨ Khoá Power BI mới</a></li>
     <li><a href="#chuong-trinh">Chương trình &amp; Học phí</a></li>
     <li><a href="#ve-mentor">Về Mentor</a></li>
     <li><a href="#hoc-vien">Feedbacks &amp; Outcome Học viên</a></li>
@@ -898,6 +904,7 @@
   <div class="mobile-menu-inner">
     <a href="#hero" class="mob-link">🏠 Home</a>
     <a href="#khoa-sap-mo" class="mob-link">🔥 Khoá sắp mở</a>
+    <a href="#khoa-moi" class="mob-link">✨ Khoá Power BI mới · Early bird 10%</a>
     <a href="#chuong-trinh" class="mob-link">📖 Chương trình &amp; Học phí</a>
     <a href="#ve-mentor" class="mob-link">👤 Về Mentor</a>
     <a href="#hoc-vien" class="mob-link">🏆 Feedbacks &amp; Outcome Học viên</a>
@@ -1005,7 +1012,7 @@
   <div class="container reveal">
     <span class="eyebrow">🔥 Khoá sắp mở</span>
     <h2 class="sec-title">Upcoming <span class="gt">Courses</span></h2>
-    <p class="sec-sub"><strong>Khoá 20 đang mở tuyển sinh</strong>, dự kiến khai giảng sau Tết. Khoá 19 đã full slot.<br><a href="#new-course" class="nc-hint">✨ Mới: khoá Power BI cho business professionals, đầu tháng 3&nbsp;↓</a></p>
+    <p class="sec-sub"><strong>Khoá 20 đang mở tuyển sinh</strong>, dự kiến khai giảng sau Tết. Khoá 19 đã full slot.<br><a href="#new-course" class="nc-hint">✨ Mới: khoá Power BI cho business professionals, đầu tháng 3, early bird giảm 10%&nbsp;↓</a></p>
 
     <div class="timeline">
 
@@ -1094,6 +1101,10 @@
 </section>
 
 
+</div>
+
+<!-- ═══ ZONE: KHOÁ MỚI (Power BI cho business professionals) ═══ -->
+<div class="zone" id="khoa-moi" data-zone="khoa_moi_powerbi">
 <!-- NEW COURSE TEASER — facts from the course syllabus artifact SwQbSKtbkzVPeHFgFUiZG3 (2026-12-06) -->
 <section id="new-course">
   <div class="container reveal">
@@ -1101,13 +1112,14 @@
     <h2 class="sec-title">Đặt đúng câu hỏi, đọc đúng số, <span class="gt">dùng AI đúng cách</span></h2>
     <p class="sec-sub">Khoá này dành cho các bạn làm sales, marketing, vận hành, tài chính, không định chuyển nghề sang data. Bạn học cách chia nhỏ vấn đề, chọn metric và đọc số trước, rồi mới dùng Power BI và AI agent để làm nhanh hơn, ít sai hơn.</p>
     <div class="nc-card">
+      <div class="nc-ribbon">🐣 Early bird giảm 10%</div>
       <div>
         <span class="nc-tag">📊 Dành cho business professionals</span>
         <h3 class="nc-title">Dashboard &amp; Analytics with Power BI &amp; Agentic Data</h3>
         <p class="nc-desc">Khoá đi từ tư duy phân tích (hiểu business, dựng issue tree, chọn đúng metric) đến dashboard trên Power BI hoặc Claude. Bạn giao việc lặp lại cho AI agent, rồi soát lại từng con số trước khi gửi sếp. Không cần biết code hay SQL.</p>
         <div class="nc-meta">
           <span class="nc-date">📅 Dự kiến khai giảng đầu tháng 3</span>
-          <span>📚 14 bài · 4 module</span>
+          <span class="nc-eb">🐣 Early bird: giảm 10% học phí khi đăng ký sớm</span>
           <span>🎁 Tặng thêm video học Excel cùng AI miễn phí</span>
           <span>🏁 Capstone đưa vào portfolio</span>
         </div>
@@ -1118,6 +1130,14 @@
         <p class="nc-note">Lớp dùng Power BI Desktop (chạy trên Windows) và Claude. Một số bài cần gói Claude trả phí, mentor sẽ nói rõ khi bạn đăng ký.</p>
       </div>
       <div>
+        <div class="nc-mods-h">Học xong, bạn làm được gì</div>
+        <ul class="nc-outs">
+          <li><span class="nc-ck">✓</span>Chia nhỏ vấn đề bằng issue tree, chọn đúng metric trước khi mở công cụ</li>
+          <li><span class="nc-ck">✓</span>Tự làm dashboard đạt chuẩn trên Power BI hoặc Claude, team đọc là hiểu</li>
+          <li><span class="nc-ck">✓</span>Giao việc lặp lại cho AI agent, rồi soát lại từng con số trước khi gửi đi</li>
+          <li><span class="nc-ck">✓</span>Báo cáo tự refresh và tự gửi, bớt việc làm tay mỗi tuần</li>
+        </ul>
+        <!-- Hidden until the course is finished (owner 2026-12-06): module list
         <div class="nc-mods-h">Học gì, làm ra gì</div>
         <ol class="nc-mods">
           <li><span class="nc-k">1</span><div><div class="nc-m">Big Picture &amp; Analytical Thinking</div><div class="nc-o">Hiểu dữ liệu đi từ nguồn đến quyết định. Làm ra issue tree, metric tree và report đầu tiên.</div></div></li>
@@ -1125,6 +1145,7 @@
           <li><span class="nc-k">3</span><div><div class="nc-m">DAX &amp; Professional Dashboards</div><div class="nc-o">Dashboard nhiều trang đạt 10 tiêu chí của TheHauData Dashboard Standard, kèm deck kể chuyện bằng số liệu.</div></div></li>
           <li><span class="nc-k">4</span><div><div class="nc-m">AI, Automation &amp; End-to-End Delivery</div><div class="nc-o">Dashboard Claude từ dữ liệu trên máy, báo cáo tự refresh và tự gửi đi.</div></div></li>
         </ol>
+        -->
       </div>
     </div>
   </div>
