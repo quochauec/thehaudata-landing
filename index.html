@@ -765,6 +765,18 @@
   .ls-more:hover{text-decoration:underline}
   @media(max-width:900px){#logo-strip{display:block}}
   @media(max-width:700px){#logo-strip{padding:14px 18px}.ls-inner{font-size:.84rem}}
+  /* SOCIAL PROOF band (right under hero) */
+  #proof{background:var(--surface);border-top:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);padding:34px 40px}
+  .pf-inner{max-width:1160px;margin:0 auto}
+  .pf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pf-item{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+  a.pf-item:hover{border-color:var(--violet-lite);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  .pf-n{font-family:var(--font-display);font-size:2.6rem;font-weight:900;line-height:1;background:var(--grad-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-variant-numeric:tabular-nums}
+  .pf-l{font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.4}
+  .pf-s{font-size:.82rem;font-weight:500;color:var(--muted);line-height:1.45}
+  .pf-more{font-size:.82rem;font-weight:800;color:var(--violet);margin-top:auto;padding-top:4px}
+  @media(max-width:900px){#proof{padding:26px 20px}.pf-grid{grid-template-columns:repeat(2,1fr);gap:12px}.pf-item{padding:16px}.pf-n{font-size:2.1rem}}
+  @media(max-width:380px){.pf-n{font-size:1.8rem}.pf-l{font-size:.88rem}}
   /* alternate backgrounds in the current section order */
   #for-whom,#outcomes,#process,#why,#projects,#faq,#cta-final{background:var(--surface)}
   #upcoming,#tracks,#pricing,#mentor,#company-logos,#feedback,#community{background:var(--bg2)}
@@ -945,6 +957,18 @@
   </div>
 </section>
 
+
+<!-- SOCIAL PROOF — real numbers from the owner (2026-12-06) -->
+<section id="proof" data-zone="social_proof" aria-label="TheHauData Academy qua các con số">
+  <div class="pf-inner">
+    <div class="pf-grid">
+      <div class="pf-item"><div class="pf-n" data-count="400">400+</div><div class="pf-l">học viên đã theo học</div><div class="pf-s">từ sinh viên, bạn trái ngành đến người đang đi làm</div></div>
+      <div class="pf-item"><div class="pf-n" data-count="20">20+</div><div class="pf-l">lớp đã và đang học</div><div class="pf-s">SQL, Python, Power BI và Analytical Thinking</div></div>
+      <a class="pf-item" href="#feedback"><div class="pf-n" data-count="100">100+</div><div class="pf-l">feedback tích cực từ học viên</div><span class="pf-more">Đọc feedback&nbsp;→</span></a>
+      <a class="pf-item" href="#company-logos"><div class="pf-n" data-count="30">30+</div><div class="pf-l">học viên đi làm tại các công ty lớn</div><div class="pf-s">ở Việt Nam, Úc, Hà Lan, Anh...</div><span class="pf-more">Xem công ty&nbsp;→</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- MENTEE COMPANIES STRIP (full logo wall is in #company-logos) -->
 <div id="logo-strip" data-zone="logo_strip">
@@ -2042,6 +2066,22 @@
 <script>
 /* Hero promo banner: hidden after its data-until date (end of the November offer) */
 (function(){var el=document.getElementById('heroPromo');if(!el)return;var u=new Date(el.getAttribute('data-until')+'T23:59:59+07:00');if(Date.now()>u.getTime())el.hidden=true;})();
+</script>
+<script>
+/* Social proof count-up: numbers are already correct in HTML; this only animates them once in view. */
+(function(){
+  var els=document.querySelectorAll('#proof [data-count]');
+  if(!els.length||!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function run(el){
+    var end=+el.getAttribute('data-count'),t0=null,d=1200;
+    function f(t){ if(!t0)t0=t; var k=Math.min((t-t0)/d,1),e=1-Math.pow(1-k,3);
+      el.textContent=Math.round(end*e)+'+'; if(k<1)requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ run(x.target); io.unobserve(x.target); } }); },{threshold:.6});
+  els.forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
