@@ -765,6 +765,27 @@
   .ls-more:hover{text-decoration:underline}
   @media(max-width:900px){#logo-strip{display:block}}
   @media(max-width:700px){#logo-strip{padding:14px 18px}.ls-inner{font-size:.84rem}}
+  /* NEW COURSE TEASER: Power BI course for business professionals */
+  #new-course{background:var(--surface)}
+  .nc-card{position:relative;margin-top:34px;border-radius:24px;padding:40px 44px;background:linear-gradient(#fff,#fff) padding-box,var(--grad-teal) border-box;border:2px solid transparent;box-shadow:0 14px 44px rgba(0,188,212,.16);display:grid;grid-template-columns:1.05fr 1fr;gap:40px}
+  .nc-tag{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#00838F;background:var(--teal-lite);border:1.5px solid rgba(0,188,212,.35);padding:5px 12px;border-radius:50px}
+  .nc-title{font-family:var(--font-display);font-weight:900;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.18;color:var(--ink);margin:14px 0 12px;letter-spacing:-.02em}
+  .nc-desc{color:var(--ink2);font-size:.98rem;line-height:1.7;margin-bottom:16px}
+  .nc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .nc-meta span{font-size:.82rem;font-weight:700;color:var(--ink2);background:var(--bg);border:1.5px solid var(--border2);padding:6px 12px;border-radius:50px}
+  .nc-meta .nc-date{color:#00838F;background:var(--teal-lite);border-color:rgba(0,188,212,.35)}
+  .nc-rule{font-size:.92rem;color:var(--ink2);line-height:1.6;border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin-bottom:22px}
+  .nc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .nc-note{font-size:.8rem;color:var(--muted);line-height:1.55;margin-top:14px}
+  .nc-mods-h{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle);margin-bottom:12px}
+  .nc-mods{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0}
+  .nc-mods li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--bg);border:1.5px solid var(--border2);border-radius:14px;padding:13px 16px}
+  .nc-k{width:34px;height:34px;border-radius:10px;background:var(--grad-teal);color:#fff;font-family:var(--font-display);font-weight:900;display:flex;align-items:center;justify-content:center}
+  .nc-m{font-weight:800;color:var(--ink);font-size:.93rem;line-height:1.35}
+  .nc-o{font-size:.84rem;color:var(--muted);line-height:1.5;margin-top:3px}
+  .nc-hint{display:inline-block;margin-top:4px;color:#00838F;font-weight:800;text-decoration:none}
+  .nc-hint:hover{text-decoration:underline}
+  @media(max-width:900px){.nc-card{grid-template-columns:1fr;padding:30px 22px;gap:26px}}
   /* SOCIAL PROOF (inside hero, above Hành trình học) */
   .hero-proof{grid-column:1/-1;animation:fu .6s .4s ease both}
   .pf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -984,7 +1005,7 @@
   <div class="container reveal">
     <span class="eyebrow">🔥 Khoá sắp mở</span>
     <h2 class="sec-title">Upcoming <span class="gt">Courses</span></h2>
-    <p class="sec-sub"><strong>Khoá 20 đang mở tuyển sinh</strong>, dự kiến khai giảng sau Tết. Khoá 19 đã full slot.</p>
+    <p class="sec-sub"><strong>Khoá 20 đang mở tuyển sinh</strong>, dự kiến khai giảng sau Tết. Khoá 19 đã full slot.<br><a href="#new-course" class="nc-hint">✨ Mới: khoá Power BI cho business professionals, đầu tháng 3&nbsp;↓</a></p>
 
     <div class="timeline">
 
@@ -1068,6 +1089,43 @@
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+
+<!-- NEW COURSE TEASER — facts from the course syllabus artifact SwQbSKtbkzVPeHFgFUiZG3 (2026-12-06) -->
+<section id="new-course">
+  <div class="container reveal">
+    <span class="eyebrow">✨ Khoá mới · Đầu tháng 3</span>
+    <h2 class="sec-title">Không làm analyst, vẫn cần <span class="gt">tự làm dashboard?</span></h2>
+    <p class="sec-sub">Khoá này dành cho các bạn làm sales, marketing, vận hành, tài chính: cần đọc số và làm báo cáo cho team, nhưng không định chuyển nghề sang data.</p>
+    <div class="nc-card">
+      <div>
+        <span class="nc-tag">📊 Dành cho business professionals</span>
+        <h3 class="nc-title">Dashboard &amp; Analytics with Power BI &amp; Agentic Data</h3>
+        <p class="nc-desc">Bạn tự dựng dashboard đạt chuẩn bằng Power BI hoặc Claude, giao những việc lặp lại cho AI agent, và biết cách soát lại từng con số trước khi gửi sếp. Không cần biết code hay SQL.</p>
+        <div class="nc-meta">
+          <span class="nc-date">📅 Dự kiến khai giảng đầu tháng 3</span>
+          <span>📚 14 bài · 4 module</span>
+          <span>🎁 3 bài hook miễn phí, 60 phút mỗi bài</span>
+          <span>🏁 Capstone đưa vào portfolio</span>
+        </div>
+        <p class="nc-rule">Cách học xuyên suốt khoá: làm tay một lần cho hiểu, giao cho agent, rồi so kết quả với bản tự làm.</p>
+        <div class="nc-cta">
+          <a href="https://zalo.me/0362550761" target="_blank" class="btn-p">💬 Nhắn Zalo nhận thông tin sớm</a>
+        </div>
+        <p class="nc-note">Lớp dùng Power BI Desktop (chạy trên Windows) và Claude. Một số bài cần gói Claude trả phí, mentor sẽ nói rõ khi bạn đăng ký.</p>
+      </div>
+      <div>
+        <div class="nc-mods-h">Học gì, làm ra gì</div>
+        <ol class="nc-mods">
+          <li><span class="nc-k">1</span><div><div class="nc-m">Big Picture &amp; Analytical Thinking</div><div class="nc-o">Hiểu dữ liệu đi từ nguồn đến quyết định. Làm ra issue tree, metric tree và report đầu tiên.</div></div></li>
+          <li><span class="nc-k">2</span><div><div class="nc-m">Data Quality, Power Query &amp; EDA Agent</div><div class="nc-o">Làm sạch dữ liệu, dựng data model, cho agent khám phá dữ liệu rồi chấm lại kết quả.</div></div></li>
+          <li><span class="nc-k">3</span><div><div class="nc-m">DAX &amp; Professional Dashboards</div><div class="nc-o">Dashboard nhiều trang đạt 10 tiêu chí của TheHauData Dashboard Standard, kèm deck kể chuyện bằng số liệu.</div></div></li>
+          <li><span class="nc-k">4</span><div><div class="nc-m">AI, Automation &amp; End-to-End Delivery</div><div class="nc-o">Dashboard Claude từ dữ liệu trên máy, báo cáo tự refresh và tự gửi đi.</div></div></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
