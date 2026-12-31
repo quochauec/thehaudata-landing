@@ -1021,19 +1021,19 @@
   .pr-steps li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--violet-pale);color:var(--violet);font-weight:900;display:grid;place-items:center;flex-shrink:0}
   .pr-form{text-align:center;margin-top:8px}
   /* side rail (desktop) */
-  #side-rail{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:10px}
+  #side-rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:10px}
   #side-rail>*{position:relative;width:46px;height:46px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;text-decoration:none;color:#fff;box-shadow:0 4px 14px rgba(26,10,79,.2);transition:transform .2s}
   #side-rail>*:hover{transform:scale(1.07)}
   #side-rail svg{width:21px;height:21px;fill:#fff}
   #side-rail img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--violet)}
   .sr-z{background:#0068FF}.sr-z i{font:900 .78rem var(--font-display)}.sr-t{background:#111}.sr-i{background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)}
-  .sr-tip{position:absolute;left:56px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font:700 .8rem var(--font-body);padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+  .sr-tip{position:absolute;right:56px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font:700 .8rem var(--font-body);padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
   #side-rail>*:hover .sr-tip,#side-rail>*:focus-visible .sr-tip{opacity:1}
   /* mentor sheet */
   #mentor-sheet{position:fixed;inset:0;z-index:1100}
   #mentor-sheet[hidden]{display:none}
   .ms-back{position:absolute;inset:0;background:rgba(26,10,79,.45);opacity:0;transition:opacity .25s}
-  .ms-panel{position:absolute;left:74px;top:50%;width:400px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px;padding:26px;outline:0;transform:translate(-24px,-50%);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .2s}
+  .ms-panel{position:absolute;right:74px;top:50%;width:400px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px;padding:26px;outline:0;transform:translate(24px,-50%);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .2s}
   #mentor-sheet.on .ms-back{opacity:1}
   #mentor-sheet.on .ms-panel{transform:translate(0,-50%);opacity:1}
   .ms-grip{display:none}
@@ -1048,10 +1048,30 @@
   .ms-soc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .ms-soc a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1.5px solid var(--border);border-radius:50px;color:var(--ink);font-weight:800;font-size:.9rem;text-decoration:none}
   .ms-soc svg{width:18px;height:18px;fill:var(--ink)}
-  .bar-mentor{display:flex;align-items:center;gap:8px;border:0;background:none;font:800 .86rem var(--font-body);color:var(--ink);padding:0 6px 0 0;min-height:46px;cursor:pointer}
-  .bar-mentor img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--violet)}
+  #fab{display:none}
+  @media(max-width:900px){
+    #fab{display:block;position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:997}
+    .fb-btn{position:relative;display:block;width:56px;height:56px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:0 6px 20px rgba(26,10,79,.35)}
+    .fb-btn img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--violet)}
+    .fb-btn em{position:absolute;right:-3px;bottom:-3px;width:23px;height:23px;border-radius:50%;background:var(--violet);border:2px solid #fff;color:#fff;font:800 1rem/19px var(--font-body);text-align:center;transition:transform .2s}
+    #fab.open .fb-btn em{transform:rotate(45deg)}
+    #fab.hint .fb-btn{animation:avh 1.4s ease-out infinite}
+    @keyframes avh{0%{box-shadow:0 0 0 0 rgba(91,33,255,.5)}100%{box-shadow:0 0 0 14px rgba(91,33,255,0)}}
+    .fb-list{position:absolute;right:5px;bottom:68px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;visibility:hidden;transition:visibility .2s}
+    .fb-list>*{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0;text-decoration:none;cursor:pointer;opacity:0;transform:translateY(14px) scale(.9);transform-origin:right;transition:opacity .18s,transform .18s}
+    .fb-list span{background:#fff;color:var(--ink);font:800 .88rem var(--font-body);padding:8px 13px;border-radius:30px;white-space:nowrap;box-shadow:0 4px 16px rgba(26,10,79,.25)}
+    .fb-list i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;overflow:hidden;box-shadow:0 4px 16px rgba(26,10,79,.3)}
+    .fb-list i b{font:900 .78rem var(--font-display)}.fb-list svg{width:21px;height:21px;fill:#fff}
+    .fb-m img{width:46px;height:46px;object-fit:cover;object-position:top}
+    #fab.open .fb-list{visibility:visible}#fab.open .fb-list>*{opacity:1;transform:none}
+    #fab.open .fb-list>:nth-child(3){transition-delay:.03s}#fab.open .fb-list>:nth-child(2){transition-delay:.06s}#fab.open .fb-list>:nth-child(1){transition-delay:.09s}
+    .fb-tip{position:absolute;right:68px;bottom:4px;width:178px;padding:9px 13px;border-radius:14px;background:var(--ink);color:#fff;font:700 .84rem/1.4 var(--font-body);box-shadow:0 6px 22px rgba(26,10,79,.35);opacity:0;visibility:hidden;transform:translateX(8px);transition:opacity .3s,transform .3s,visibility .3s;cursor:pointer}
+    .fb-tip::after{content:"";position:absolute;right:-6px;bottom:18px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:3px}
+    #fab.hint .fb-tip{opacity:1;visibility:visible;transform:none}
+    #back-to-top{right:auto;left:14px}
+  }
   button:focus-visible,summary:focus-visible,#side-rail a:focus-visible{outline:3px solid var(--violet-mid);outline-offset:2px}
-  @media(min-width:901px) and (max-width:1359px){section,#company-logos,#upcoming,#projects,#community,#hero,#cta-final{padding-left:74px!important;padding-right:40px!important}.ck-grid,.md-grid{gap:14px}.hero-inner{grid-template-columns:1fr 410px;gap:40px}}
+  @media(min-width:901px) and (max-width:1359px){section,#company-logos,#upcoming,#projects,#community,#hero,#cta-final{padding-left:40px!important;padding-right:74px!important}.ck-grid,.md-grid{gap:14px}.hero-inner{grid-template-columns:1fr 410px;gap:40px}}
   @media(max-width:900px){
     #side-rail{display:none}
     #mobile-cta-bar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
@@ -1096,8 +1116,8 @@
     .ms-grip{display:block;position:absolute;top:0;left:0;right:0;height:24px}
     .ms-grip::after{content:"";position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:var(--border)}
   }
-  @media(max-width:374px){.bar-mentor span{display:none}.nav-logo{font-size:1.05rem;gap:7px}#mobile-cta-bar a{font-size:.84rem;min-width:0}}
-  @media(prefers-reduced-motion:reduce){.ms-panel,.ms-back{transition:none}}
+  @media(max-width:374px){.nav-logo{font-size:1.05rem;gap:7px}#mobile-cta-bar a{font-size:.84rem;min-width:0}}
+  @media(prefers-reduced-motion:reduce){.ms-panel,.ms-back,.fb-list>*,.fb-tip{transition:none}#fab.hint .fb-btn{animation:none}}
   #new-course{padding-top:110px}.pb-back{text-align:center;padding:0 20px 56px;background:var(--surface)}.pb-back a{color:var(--violet);font-weight:800;text-decoration:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mình trái ngành, chưa biết SQL thì có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: \"Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL.\" Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước."}}, {"@type": "Question", "name": "Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?", "acceptedAnswer": {"@type": "Answer", "text": "Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn."}}, {"@type": "Question", "name": "Lớp học lúc mấy giờ? Lỡ buổi thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại."}}, {"@type": "Question", "name": "Ngoài giờ học cần dành bao nhiêu thời gian?", "acceptedAnswer": {"@type": "Answer", "text": "Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần."}}, {"@type": "Question", "name": "Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Khoá Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Khoá Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng."}}, {"@type": "Question", "name": "Ngoài giờ học, mình hỏi bài ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: \"Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project.\""}}, {"@type": "Question", "name": "Học xong có được hỗ trợ xin việc không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio."}}, {"@type": "Question", "name": "Cần chuẩn bị máy gì? Dùng MacBook có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt."}}, {"@type": "Question", "name": "Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký."}}]}</script>
@@ -1126,6 +1146,7 @@
       <span class="acc">TheHauData</span> Academy
   </a>
   <ul class="nav-links">
+    <li><a href="/#hero">Home</a></li>
     <li><a href="/#ve-mentor">Mentor</a></li>
     <li><a href="/#khoa-sap-mo">Khoá học &amp; Học phí</a></li>
     <li><a href="/#chuong-trinh">Chương trình</a></li>
@@ -1143,6 +1164,7 @@
 <!-- MOBILE MENU (slide-down dropdown) -->
 <div class="mobile-menu" id="mobileMenu" data-zone="mobile_menu" role="navigation" aria-label="Mobile navigation">
   <div class="mobile-menu-inner">
+    <a href="/#hero" class="mob-link">🏠 Home</a>
     <a href="/#ve-mentor" class="mob-link">👤 Mentor</a>
     <a href="/#khoa-sap-mo" class="mob-link">🔥 Khoá học &amp; Học phí</a>
     <a href="/#chuong-trinh" class="mob-link">📖 Chương trình</a>
@@ -1250,8 +1272,19 @@
 
 <!-- MOBILE STICKY CTA BAR -->
 <div id="mobile-cta-bar" data-zone="mobile_bar">
-  <button type="button" class="bar-mentor" data-mentor-open aria-label="Thông tin mentor"><img src="/images/mentor-avatar.jpg" alt="" width="42" height="42"><span>Mentor</span></button>
   <a href="https://zalo.me/0362550761" target="_blank" class="mob-bar-zalo">💬 Nhắn Zalo nhận thông tin sớm</a>
+</div>
+
+<!-- MOBILE FLOATING BUTTON: tap to fan out the icons -->
+<div id="fab" data-zone="side_rail">
+  <div class="fb-list" id="fabList">
+    <button type="button" data-mentor-open><span>Về mentor</span><i class="fb-m"><img src="/images/mentor-avatar.jpg" alt="" width="46" height="46"></i></button>
+    <a href="https://zalo.me/0362550761" target="_blank"><span>Nhắn Zalo</span><i class="sr-z"><b>Zalo</b></i></a>
+    <a href="https://www.threads.com/@thehaudata" target="_blank" rel="noopener"><span>Threads</span><i class="sr-t"><svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.15-23.821 1.372-39.134 15.265-38.105 34.569.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 10.208 125.202.195 97.07 0h-.113C68.882.195 47.292 10.24 32.788 29.808 19.882 47.27 13.224 72.569 13.002 96v.027c.222 23.43 6.88 48.73 19.786 66.193 14.504 19.568 36.094 29.613 64.199 29.808h.113c25.316-.177 43.08-6.805 57.707-21.42 19.13-19.112 18.524-43.234 12.238-57.953-4.61-10.741-13.295-19.371-25.508-24.667zM97.44 135.4c-10.43.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.745 22.461-16.735 1.966-.113 3.895-.169 5.79-.169 6.235 0 12.068.606 17.354 1.765-1.971 24.558-13.797 28.688-23.785 29.274z"/></svg></i></a>
+    <a href="https://www.instagram.com/thehaudata" target="_blank" rel="noopener"><span>Instagram</span><i class="sr-i"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H7zm5 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM17.8 4.9a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg></i></a>
+  </div>
+  <div class="fb-tip" id="fabTip" aria-hidden="true">👋 Bấm để xem mentor, Threads, Instagram</div>
+  <button type="button" class="fb-btn" id="fabBtn" aria-label="Liên hệ và thông tin mentor" aria-expanded="false" aria-controls="fabList"><img src="/images/mentor-avatar.jpg" alt="" width="56" height="56"><em>+</em></button>
 </div>
 
 <!-- DESKTOP SIDE RAIL -->
@@ -1357,7 +1390,7 @@
   // Zalo buttons (btn-p & pcta variants) → Zalo brand blue + pulse
   document.querySelectorAll('a[href*="zalo.me"]').forEach(btn => {
     // Skip the mentor card mcbtn (different style) and nav-cta
-    if (!btn.closest('footer') && !btn.classList.contains('nav-cta')) {
+    if (!btn.closest('footer, #fab') && !btn.classList.contains('nav-cta')) {
       btn.classList.add('btn-zalo', 'btn-zalo-pulse');
     }
   });
@@ -1405,6 +1438,24 @@
   p.addEventListener('touchmove',function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){e.preventDefault();p.style.transition='none';p.style.transform='translateY('+dy+'px)'}},{passive:false});
   p.addEventListener('touchend',function(){if(y0===null)return;p.style.transition='';if(dy>90)close();else p.style.transform='';y0=null});
   p.addEventListener('touchcancel',function(){p.style.transition='';p.style.transform='';y0=null});
+  /* mobile floating button: tap fans out the icons; tap outside, scroll away or Escape closes */
+  (function(){
+    var f=document.getElementById('fab'),b=document.getElementById('fabBtn'),off,y=0;
+    function seen(){try{return sessionStorage.getItem('thd_tip')}catch(e){return null}}
+    function hide(){clearTimeout(off);f.classList.remove('hint')}
+    function set(o){hide();f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);y=scrollY}
+    b.addEventListener('click',function(){set(!f.classList.contains('open'))});
+    document.getElementById('fabTip').addEventListener('click',function(){set(true)});
+    document.getElementById('fabList').addEventListener('click',function(){set(false)});
+    document.addEventListener('click',function(e){if(f.classList.contains('open')&&!f.contains(e.target))set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&f.classList.contains('open'))set(false)});
+    addEventListener('scroll',function(){if(f.classList.contains('open')&&Math.abs(scrollY-y)>120)set(false)},{passive:true});
+    /* hint: once per visit, after the visitor starts scrolling; hides after 8s */
+    function show(){removeEventListener('scroll',show);if(!mob.matches)return;
+      setTimeout(function(){if(!sh.hidden||f.classList.contains('open')||seen())return;try{sessionStorage.setItem('thd_tip','1')}catch(e){}
+        f.classList.add('hint');off=setTimeout(hide,8000)},1500)}
+    if(!seen())addEventListener('scroll',show,{passive:true});
+  })();
   if(innerWidth>900)document.querySelectorAll('[data-desk-open]').forEach(function(d){d.open=true});
   /* trial video: load the YouTube player only after a tap */
   document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){
@@ -1506,6 +1557,7 @@
     }
     if ((b = t.closest('[data-mentor-open]'))) return track('mentor_open', { zone: zoneOf(b) });
     if (t.closest('#mentee-proof>summary')) return track('proof_open');
+    if (t.closest('#fabBtn, #fabTip')) return track('contact_menu_open');
     if ((b = t.closest('[data-yt]'))) return track('video_play', { video: b.getAttribute('data-title') });
     if (t.closest('#navHamburger')) return track('menu_open');
     if (t.closest('#back-to-top')) return track('back_to_top');
