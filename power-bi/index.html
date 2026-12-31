@@ -1048,7 +1048,7 @@
   .ms-soc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .ms-soc a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1.5px solid var(--border);border-radius:50px;color:var(--ink);font-weight:800;font-size:.9rem;text-decoration:none}
   .ms-soc svg{width:18px;height:18px;fill:var(--ink)}
-  #fab{display:none}
+  #fab,#navfab{display:none}
   @media(max-width:900px){
     #fab{display:block;position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:997}
     .fb-btn{position:relative;display:block;width:56px;height:56px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:0 6px 20px rgba(26,10,79,.35)}
@@ -1068,7 +1068,19 @@
     .fb-tip{position:absolute;right:68px;bottom:4px;width:178px;padding:9px 13px;border-radius:14px;background:var(--ink);color:#fff;font:700 .84rem/1.4 var(--font-body);box-shadow:0 6px 22px rgba(26,10,79,.35);opacity:0;visibility:hidden;transform:translateX(8px);transition:opacity .3s,transform .3s,visibility .3s;cursor:pointer}
     .fb-tip::after{content:"";position:absolute;right:-6px;bottom:18px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:3px}
     #fab.hint .fb-tip{opacity:1;visibility:visible;transform:none}
-    #back-to-top{right:auto;left:14px}
+    #back-to-top{display:none}
+    #navfab{display:block;position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:997}
+    .nf-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:56px;height:56px;border:3px solid #fff;border-radius:50%;background:var(--grad-hero);cursor:pointer;padding:0;box-shadow:0 6px 20px rgba(26,10,79,.35)}
+    .nf-btn span{width:22px;height:2.5px;border-radius:3px;background:#fff;transition:transform .2s,opacity .2s}
+    #navfab.open .nf-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    #navfab.open .nf-btn span:nth-child(2){opacity:0}
+    #navfab.open .nf-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+    .nf-list{position:absolute;left:0;bottom:66px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;visibility:hidden;transition:visibility .2s}
+    .nf-list a{display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 5px;border-radius:30px;border:2px solid #fff;background:linear-gradient(100deg,#5B21FF 0%,#9C27FF 60%,#C026D3 100%);color:#fff;font:800 .94rem var(--font-body);text-decoration:none;white-space:nowrap;box-shadow:0 5px 18px rgba(26,10,79,.45);opacity:0;transform:translateY(14px) scale(.9);transform-origin:left;transition:opacity .18s,transform .18s}
+    .nf-list i{width:31px;height:31px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:1rem}
+    #navfab::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(26,10,79,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+    #navfab.open::before{opacity:1;visibility:visible}
+    #navfab.open .nf-list{visibility:visible}#navfab.open .nf-list a{opacity:1;transform:none}
   }
   button:focus-visible,summary:focus-visible,#side-rail a:focus-visible{outline:3px solid var(--violet-mid);outline-offset:2px}
   @media(min-width:901px) and (max-width:1359px){section,#company-logos,#upcoming,#projects,#community,#hero,#cta-final{padding-left:40px!important;padding-right:74px!important}.ck-grid,.md-grid{gap:14px}.hero-inner{grid-template-columns:1fr 410px;gap:40px}}
@@ -1117,7 +1129,7 @@
     .ms-grip::after{content:"";position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:var(--border)}
   }
   @media(max-width:374px){.nav-logo{font-size:1.05rem;gap:7px}#mobile-cta-bar a{font-size:.84rem;min-width:0}}
-  @media(prefers-reduced-motion:reduce){.ms-panel,.ms-back,.fb-list>*,.fb-tip{transition:none}#fab.hint .fb-btn{animation:none}}
+  @media(prefers-reduced-motion:reduce){.ms-panel,.ms-back,.fb-list>*,.fb-tip,.nf-list a,.nf-btn span{transition:none}#fab.hint .fb-btn{animation:none}}
   #new-course{padding-top:110px}.pb-back{text-align:center;padding:0 20px 56px;background:var(--surface)}.pb-back a{color:var(--violet);font-weight:800;text-decoration:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mình trái ngành, chưa biết SQL thì có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: \"Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL.\" Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước."}}, {"@type": "Question", "name": "Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?", "acceptedAnswer": {"@type": "Answer", "text": "Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn."}}, {"@type": "Question", "name": "Lớp học lúc mấy giờ? Lỡ buổi thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại."}}, {"@type": "Question", "name": "Ngoài giờ học cần dành bao nhiêu thời gian?", "acceptedAnswer": {"@type": "Answer", "text": "Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần."}}, {"@type": "Question", "name": "Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Khoá Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Khoá Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng."}}, {"@type": "Question", "name": "Ngoài giờ học, mình hỏi bài ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: \"Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project.\""}}, {"@type": "Question", "name": "Học xong có được hỗ trợ xin việc không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio."}}, {"@type": "Question", "name": "Cần chuẩn bị máy gì? Dùng MacBook có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt."}}, {"@type": "Question", "name": "Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký."}}]}</script>
@@ -1273,6 +1285,14 @@
 <!-- MOBILE STICKY CTA BAR -->
 <div id="mobile-cta-bar" data-zone="mobile_bar">
   <a href="https://zalo.me/0362550761" target="_blank" class="mob-bar-zalo">💬 Nhắn Zalo nhận thông tin sớm</a>
+</div>
+
+<!-- MOBILE FLOATING MENU (left) -->
+<div id="navfab" data-zone="nav_fab">
+  <div class="nf-list" id="navfabList">
+    <a href="/#hero"><i>🏠</i>Home</a><a href="/#ve-mentor"><i>👤</i>Mentor</a><a href="/#khoa-sap-mo"><i>🔥</i>Khoá học &amp; Học phí</a><a href="/#chuong-trinh"><i>📖</i>Chương trình</a><a href="/#projects"><i>📁</i>Projects</a><a href="/#feedback"><i>💬</i>Feedbacks</a><a href="/#faqs"><i>❓</i>FAQs</a>
+  </div>
+  <button type="button" class="nf-btn" id="navfabBtn" aria-label="Menu" aria-expanded="false" aria-controls="navfabList"><span></span><span></span><span></span></button>
 </div>
 
 <!-- MOBILE FLOATING BUTTON: tap to fan out the icons -->
@@ -1438,6 +1458,17 @@
   p.addEventListener('touchmove',function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){e.preventDefault();p.style.transition='none';p.style.transform='translateY('+dy+'px)'}},{passive:false});
   p.addEventListener('touchend',function(){if(y0===null)return;p.style.transition='';if(dy>90)close();else p.style.transform='';y0=null});
   p.addEventListener('touchcancel',function(){p.style.transition='';p.style.transform='';y0=null});
+  /* floating menu on the left: same behaviour as the mentor button */
+  (function(){
+    var f=document.getElementById('navfab'),b=document.getElementById('navfabBtn'),y=0;
+    f.addEventListener('click',function(e){if(e.target===f)set(false)}); /* tap on the dimmed page */
+    function set(o){f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);y=scrollY}
+    b.addEventListener('click',function(){set(!f.classList.contains('open'))});
+    document.getElementById('navfabList').addEventListener('click',function(){set(false)});
+    document.addEventListener('click',function(e){if(f.classList.contains('open')&&!f.contains(e.target))set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&f.classList.contains('open'))set(false)});
+    addEventListener('scroll',function(){if(f.classList.contains('open')&&Math.abs(scrollY-y)>120)set(false)},{passive:true});
+  })();
   /* mobile floating button: tap fans out the icons; tap outside, scroll away or Escape closes */
   (function(){
     var f=document.getElementById('fab'),b=document.getElementById('fabBtn'),off,y=0;
@@ -1558,6 +1589,7 @@
     if ((b = t.closest('[data-mentor-open]'))) return track('mentor_open', { zone: zoneOf(b) });
     if (t.closest('#mentee-proof>summary')) return track('proof_open');
     if (t.closest('#fabBtn, #fabTip')) return track('contact_menu_open');
+    if (t.closest('#navfabBtn')) return track('menu_open');
     if ((b = t.closest('[data-yt]'))) return track('video_play', { video: b.getAttribute('data-title') });
     if (t.closest('#navHamburger')) return track('menu_open');
     if (t.closest('#back-to-top')) return track('back_to_top');
