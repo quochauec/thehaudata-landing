@@ -867,7 +867,7 @@
   .hm-list{list-style:none;margin:20px 0 0;border-top:1.5px solid var(--border2)}
   .hm-list li{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:11px 0;border-bottom:1.5px solid var(--border2);font-size:.9rem;line-height:1.5;color:var(--ink2);font-weight:500}
   .hm-list b{color:var(--ink);font-weight:800}
-  .hm-momo{display:flex;align-items:center;gap:14px;margin-top:20px;padding:12px 16px;border-radius:16px;background:#A50064;color:#fff}
+  .hm-momo{display:flex;align-items:center;gap:14px;margin-top:20px;padding:12px 16px;border-radius:16px;background:linear-gradient(100deg,#5B21FF 0%,#9C27FF 60%,#C026D3 100%);color:#fff}
   .hm-momo img{width:52px;height:52px;border-radius:13px;border:2px solid rgba(255,255,255,.55);flex-shrink:0}
   .hm-momo small{display:block;font-size:.86rem;font-weight:600;line-height:1.3}
   .hm-momo b{display:block;font-family:var(--font-display);font-weight:900;font-size:1.7rem;line-height:1.1}
@@ -1052,15 +1052,15 @@
   @media(max-width:900px){
     #fab{display:block;position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:997}
     .fb-btn{position:relative;display:block;width:56px;height:56px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:0 6px 20px rgba(26,10,79,.35)}
-    .fb-btn img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--violet)}
-    .fb-btn em{position:absolute;right:-3px;bottom:-3px;width:23px;height:23px;border-radius:50%;background:var(--violet);border:2px solid #fff;color:#fff;font:800 1rem/19px var(--font-body);text-align:center;transition:transform .2s}
+    .fb-btn img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#5B21FF 0%,#9C27FF 60%,#C026D3 100%) border-box}
+    .fb-btn em{position:absolute;right:-3px;bottom:-3px;width:23px;height:23px;border-radius:50%;background:linear-gradient(100deg,#5B21FF 0%,#9C27FF 60%,#C026D3 100%);border:2px solid #fff;color:#fff;font:800 1rem/19px var(--font-body);text-align:center;transition:transform .2s}
     #fab.open .fb-btn em{transform:rotate(45deg)}
     #fab.hint .fb-btn{animation:avh 1.4s ease-out infinite}
     @keyframes avh{0%{box-shadow:0 0 0 0 rgba(91,33,255,.5)}100%{box-shadow:0 0 0 14px rgba(91,33,255,0)}}
     .fb-list{position:absolute;right:5px;bottom:68px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;visibility:hidden;transition:visibility .2s}
     .fb-list>*{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0;text-decoration:none;cursor:pointer;opacity:0;transform:translateY(14px) scale(.9);transform-origin:right;transition:opacity .18s,transform .18s}
-    .fb-list span{background:#fff;color:var(--ink);font:800 .88rem var(--font-body);padding:8px 13px;border-radius:30px;white-space:nowrap;box-shadow:0 4px 16px rgba(26,10,79,.25)}
-    .fb-list i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;overflow:hidden;box-shadow:0 4px 16px rgba(26,10,79,.3)}
+    .fb-list span{border:2px solid #fff;background:linear-gradient(100deg,#5B21FF 0%,#9C27FF 60%,#C026D3 100%);color:#fff;font:800 .94rem var(--font-body);padding:9px 16px;border-radius:30px;white-space:nowrap;box-shadow:0 4px 16px rgba(26,10,79,.25)}
+    .fb-list i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;overflow:hidden;border:2px solid #fff;box-shadow:0 4px 16px rgba(26,10,79,.3)}
     .fb-list i b{font:900 .78rem var(--font-display)}.fb-list svg{width:21px;height:21px;fill:#fff}
     .fb-m img{width:46px;height:46px;object-fit:cover;object-position:top}
     #fab.open .fb-list{visibility:visible}#fab.open .fb-list>*{opacity:1;transform:none}
@@ -1078,8 +1078,9 @@
     .nf-list{position:absolute;left:0;bottom:66px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;visibility:hidden;transition:visibility .2s}
     .nf-list a{display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 5px;border-radius:30px;border:2px solid #fff;background:linear-gradient(100deg,#5B21FF 0%,#9C27FF 60%,#C026D3 100%);color:#fff;font:800 .94rem var(--font-body);text-decoration:none;white-space:nowrap;box-shadow:0 5px 18px rgba(26,10,79,.45);opacity:0;transform:translateY(14px) scale(.9);transform-origin:left;transition:opacity .18s,transform .18s}
     .nf-list i{width:31px;height:31px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:1rem}
-    #navfab::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(26,10,79,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-    #navfab.open::before{opacity:1;visibility:visible}
+    #fab.open{z-index:996} /* keeps the menu button tappable above the dimmed page */
+    #fab::before,#navfab::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(26,10,79,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+    #fab.open::before,#navfab.open::before{opacity:1;visibility:visible}
     #navfab.open .nf-list{visibility:visible}#navfab.open .nf-list a{opacity:1;transform:none}
   }
   button:focus-visible,summary:focus-visible,#side-rail a:focus-visible{outline:3px solid var(--violet-mid);outline-offset:2px}
@@ -1223,7 +1224,7 @@
           <div class="hm-role">Data Analytics Team Leader</div>
         </div>
       </div>
-      <div class="hm-momo"><img src="images/logo-momo.svg" alt="" width="52" height="52"><div><small>Đang làm tại</small><b>MoMo</b></div></div>
+      <div class="hm-momo"><img src="images/logo-momo-white.svg" alt="" width="52" height="52"><div><small>Đang làm tại</small><b>MoMo</b></div></div>
       <div class="hm-ex"><small>Từng làm tại</small>
         <ul>
           <li><img src="images/logo-shopee.png" alt="" width="28" height="28">Shopee</li>
@@ -2004,6 +2005,7 @@
     function hide(){clearTimeout(off);f.classList.remove('hint')}
     function set(o){hide();f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);y=scrollY}
     b.addEventListener('click',function(){set(!f.classList.contains('open'))});
+    f.addEventListener('click',function(e){if(e.target===f)set(false)});
     document.getElementById('fabTip').addEventListener('click',function(){set(true)});
     document.getElementById('fabList').addEventListener('click',function(){set(false)});
     document.addEventListener('click',function(e){if(f.classList.contains('open')&&!f.contains(e.target))set(false)});
