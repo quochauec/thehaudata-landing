@@ -753,9 +753,9 @@
   .zone{scroll-margin-top:66px}
   .nav-links a{white-space:nowrap;display:block}
   .nav-links a.nav-home{font-size:1rem;line-height:1.2;padding-left:10px;padding-right:10px}
-  @media(max-width:1440px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
+  @media(max-width:1510px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
   /* 8 nav items no longer fit below 1460px: switch to the hamburger menu there */
-  @media(max-width:1230px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
+  @media(max-width:1290px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
   /* desktop: the hero card already lists the companies; strip only shows when .hero-visual is hidden */
   #logo-strip{display:none;background:var(--surface);border-top:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);padding:16px 40px}
   .ls-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.6;color:var(--muted);font-weight:600}
@@ -964,7 +964,7 @@
   .aw ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:10px}
   .aw li{background:var(--surface);border:1.5px solid #F2C94C;border-radius:30px;padding:7px 15px;font-weight:800;font-size:.92rem;color:var(--ink)}
   .aw small{font-weight:600;color:var(--muted);font-size:.82rem;margin-left:3px}
-  #hoc-thu{background:var(--surface);padding-top:0;padding-bottom:72px}
+  #hoc-thu{background:var(--surface);padding-top:0;padding-bottom:72px;scroll-margin-top:96px}
   .tv-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px 18px;margin-top:24px}
   .tv:first-child{grid-row:span 2}.tv{align-self:start;width:100%}.tv:first-child .tv-p~b{font-size:1.3rem}.tv-cta{margin-top:26px}
   .tv{display:block;text-align:left;background:none;border:0;padding:0;font-family:var(--font-body);color:var(--ink)}
@@ -1169,6 +1169,7 @@
     <li><a href="#ve-mentor">Mentor profile</a></li>
     <li><a href="#khoa-sap-mo">Khoá Học và Học Phí</a></li>
     <li><a href="#chuong-trinh">Chương trình học</a></li>
+    <li><a href="#hoc-thu">Học thử</a></li>
     <li><a href="#projects">Project học viên</a></li>
     <li><a href="#feedback">Feedbacks học viên</a></li>
     <li><a href="#faqs">FAQs</a></li>
@@ -1187,6 +1188,7 @@
     <a href="#ve-mentor" class="mob-link">👤 Mentor profile</a>
     <a href="#khoa-sap-mo" class="mob-link">🔥 Khoá Học và Học Phí</a>
     <a href="#chuong-trinh" class="mob-link">📖 Chương trình học</a>
+    <a href="#hoc-thu" class="mob-link">🎬 Học thử</a>
     <a href="#projects" class="mob-link">📁 Project học viên</a>
     <a href="#feedback" class="mob-link">💬 Feedbacks học viên</a>
     <a href="#faqs" class="mob-link">❓ FAQs</a>
@@ -1277,14 +1279,15 @@
 </section>
 
 
-<!-- MENTEE COMPANIES STRIP (full logo wall is in #company-logos) -->
-<div id="logo-strip" data-zone="logo_strip">
-  <div class="ls-inner">
-    <span class="ls-label">🏢 Mentees đang làm tại</span>
-    <span class="ls-names">VPBank · ACB · MB · TPBank · NAPAS · VNG · Zalo · Samsung · Bosch · ShopeeXpress · Ahamove · Jabil · ROKT</span>
-    <a href="#company-logos" class="ls-more">và nhiều công ty khác&nbsp;→</a>
+<section id="company-logos" data-zone="company_logos">
+  <div class="container reveal">
+    <span class="eyebrow">🏆 Học viên</span>
+    <h2 class="sec-title">Mentees đã trúng tuyển tại <span class="gt">các công ty lớn</span></h2>
+    <img src="images/companies.webp?v=20261225" loading="lazy" decoding="async" alt="Các công ty học viên TheHauData Academy đang làm việc" class="logo-wall-img" style="margin-top:22px">
+    <p class="logo-wall-note">🌍 Có cả <span>overseas companies</span>: ROKT · Whale Logistics · Metso</p>
+    <div class="aw"><b>🏆 Mentees đạt giải cao tại các cuộc thi</b><ul><li>Business Intelligence <small>UEL</small></li><li>DA Zone <small>FTU</small></li><li>Heading For The Future <small>AIESEC</small></li></ul></div>
   </div>
-</div>
+</section>
 
 <!-- ═══ ZONE: USP ═══ -->
 <div class="zone" id="diem-khac-biet" data-zone="usp">
@@ -1426,16 +1429,6 @@
 
 <!-- ═══ ZONE: HỌC VIÊN ═══ -->
 <div class="zone" id="hoc-vien" data-zone="hoc_vien_outcome">
-<section id="company-logos">
-  <div class="container reveal">
-    <span class="eyebrow">🏆 Học viên</span>
-    <h2 class="sec-title">Mentees đã trúng tuyển tại <span class="gt">các công ty lớn</span></h2>
-    <img src="images/companies.webp?v=20261225" loading="lazy" decoding="async" alt="Các công ty học viên TheHauData Academy đang làm việc" class="logo-wall-img" style="margin-top:22px">
-    <p class="logo-wall-note">🌍 Có cả <span>overseas companies</span>: ROKT · Whale Logistics · Metso</p>
-    <div class="aw"><b>🏆 Mentees đạt giải cao tại các cuộc thi</b><ul><li>Business Intelligence <small>UEL</small></li><li>DA Zone <small>FTU</small></li><li>Heading For The Future <small>AIESEC</small></li></ul></div>
-  </div>
-</section>
-
 <section id="projects">
   <div class="container reveal">
     <h2 class="sec-title">Project học viên <span class="gt">làm trong khoá</span></h2>
@@ -1675,7 +1668,7 @@
 <!-- MOBILE FLOATING MENU (left) -->
 <div id="navfab" data-zone="nav_fab">
   <div class="nf-list" id="navfabList">
-    <a href="#hero"><i>🏠</i>Home</a><a href="#ve-mentor"><i>👤</i>Mentor profile</a><a href="#khoa-sap-mo"><i>🔥</i>Khoá Học và Học Phí</a><a href="#chuong-trinh"><i>📖</i>Chương trình học</a><a href="#projects"><i>📁</i>Project học viên</a><a href="#feedback"><i>💬</i>Feedbacks học viên</a><a href="#faqs"><i>❓</i>FAQs</a>
+    <a href="#hero"><i>🏠</i>Home</a><a href="#ve-mentor"><i>👤</i>Mentor profile</a><a href="#khoa-sap-mo"><i>🔥</i>Khoá Học và Học Phí</a><a href="#chuong-trinh"><i>📖</i>Chương trình học</a><a href="#hoc-thu"><i>🎬</i>Học thử</a><a href="#projects"><i>📁</i>Project học viên</a><a href="#feedback"><i>💬</i>Feedbacks học viên</a><a href="#faqs"><i>❓</i>FAQs</a>
   </div>
   <button type="button" class="nf-btn" id="navfabBtn" aria-label="Menu" aria-expanded="false" aria-controls="navfabList"><span></span><span></span><span></span></button>
 </div>
@@ -1745,7 +1738,7 @@
     });
   });
 
-  const secs = document.querySelectorAll('#hero, .zone[id], #projects, #feedback');
+  const secs = document.querySelectorAll('#hero, .zone[id], #hoc-thu, #projects, #feedback');
   const navAs = document.querySelectorAll('.nav-links a, .nf-list a');
   window.addEventListener('scroll', () => {
     let cur = '';
