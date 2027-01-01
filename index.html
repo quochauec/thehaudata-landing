@@ -976,8 +976,19 @@
   .tv-end[hidden]{display:none}.tv .tv-end b{margin:0;font-size:1rem}
   .tv-end a{background:#fff;color:var(--violet);font-weight:800;font-size:.9rem;text-decoration:none;border-radius:30px;padding:10px 18px}
   .tv-end button{background:none;border:0;color:#fff;font:inherit;font-size:.86rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px}
-  .tv:first-child .tv-p i{width:60px;height:60px;font-size:1.25rem}
-  .tv-p i{position:absolute;left:5%;bottom:8%;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--violet);font-style:normal;font-size:.95rem;display:grid;place-items:center;padding-left:3px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  /* play pill: yellow is the one warm colour on the purple covers; the triangle is CSS so iOS cannot turn it into an emoji */
+  .tv-p i{position:absolute;left:5%;bottom:6%;display:flex;align-items:center;gap:9px;height:40px;padding:0 18px 0 16px;border-radius:40px;background:#FFD54A;color:#2A0E6B;font-style:normal;font-weight:800;font-size:.95rem;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+  .tv-p i::before{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor}
+  .tv-p i::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid #FFD54A;opacity:0;pointer-events:none}
+  .tv:first-child .tv-p i{height:62px;padding:0 30px 0 26px;gap:13px;font-size:1.3rem}
+  .tv:first-child .tv-p i::before{border-width:11px 0 11px 18px}
+  .tv:first-child .tv-p i::after{animation:tvpulse 2.2s ease-out infinite}
+  @keyframes tvpulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.22,1.5);opacity:0}}
+  .tv-p img{transition:transform .35s}
+  @media(hover:hover){button.tv:hover .tv-p i{transform:scale(1.08);background:#FFE07A}button.tv:hover .tv-p img{transform:scale(1.03)}button.tv:hover .tv-p~b{color:var(--violet)}}
+  button.tv:active .tv-p i{transform:scale(.96)}
+  button.tv:focus-visible{outline:none}button.tv:focus-visible .tv-p{outline:3px solid var(--violet-mid);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){.tv-p i::after{animation:none!important}.tv-p i,.tv-p img{transition:none}}
   .tv-p em{position:absolute;right:10px;top:10px;background:rgba(13,10,40,.8);color:#fff;font-style:normal;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:6px}
   .tz{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:28px;border-radius:var(--radius);background:#EAF3FF;border:1.5px solid #BBD7FF}
   .tz h2{font-family:var(--font-display);font-weight:900;font-size:1.5rem;line-height:1.25;color:var(--ink);margin-bottom:6px}
@@ -991,7 +1002,7 @@
   @media(max-width:900px){
     #hoc-thu{padding:0 16px 44px}
     .tv-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;gap:12px;margin:16px -16px 0;padding:0 16px 6px;scrollbar-width:none}
-    .tv-row::-webkit-scrollbar{display:none}.tv{flex:0 0 86%;scroll-snap-align:start}.tv:first-child .tv-p i{width:42px;height:42px;font-size:.95rem}.tv:first-child .tv-p~b{font-size:1.02rem}.tv-lab{margin-top:10px}
+    .tv-row::-webkit-scrollbar{display:none}.tv{flex:0 0 86%;scroll-snap-align:start}.tv .tv-p i,.tv:first-child .tv-p i{height:46px;padding:0 20px 0 18px;gap:10px;font-size:1.02rem}.tv:first-child .tv-p i::before{border-width:8px 0 8px 13px}.tv .tv-p i::after{animation:tvpulse 2.2s ease-out infinite}.tv:first-child .tv-p~b{font-size:1.02rem}.tv-lab{margin-top:10px}
   }
   /* capstone */
   .cp{margin-top:18px;padding:28px;border-radius:var(--radius);border:2px solid var(--violet);background:var(--grad-soft);display:grid;grid-template-columns:1fr auto;gap:18px 40px;align-items:center}
@@ -1416,7 +1427,7 @@
     <span class="eyebrow">▶ Học thử</span>
     <h2 class="sec-title">Xem thử một đoạn <span class="gt">trong buổi&nbsp;học</span></h2>
     <p class="sec-sub">5 đoạn ngắn khoảng 1 phút, cắt từ buổi học thật, để bạn xem cách mentor dạy trước khi đăng ký.</p>
-    <div class="tv-row"><button type="button" class="tv" data-clip="quy-trinh" data-title="Quy trình phân tích dữ liệu và bước quyết định kết quả"><span class="tv-p"><img src="images/hoc-thu/quy-trinh.webp" alt="" width="960" height="540" loading="lazy"><i>▶</i><em>0:42</em></span><b>Quy trình phân tích dữ liệu và bước quyết định kết quả</b><small>Mindset Orientation</small></button><button type="button" class="tv" data-clip="metrics" data-title="Input và Output metrics qua ví dụ Spotify"><span class="tv-p"><img src="images/hoc-thu/metrics.webp" alt="" width="960" height="540" loading="lazy"><i>▶</i><em>0:53</em></span><b>Input và Output metrics qua ví dụ Spotify</b><small>Analytical Thinking</small></button><button type="button" class="tv" data-clip="sql" data-title="Tính business metrics bằng SQL"><span class="tv-p"><img src="images/hoc-thu/sql.webp" alt="" width="960" height="540" loading="lazy"><i>▶</i><em>0:48</em></span><b>Tính business metrics bằng SQL</b><small>SQL &amp; Application</small></button><button type="button" class="tv" data-clip="duolingo" data-title="Duolingo chọn retention để tăng user mỗi ngày"><span class="tv-p"><img src="images/hoc-thu/duolingo.webp" alt="" width="960" height="540" loading="lazy"><i>▶</i><em>1:10</em></span><b>Duolingo chọn retention để tăng user mỗi ngày</b><small>Case study</small></button><button type="button" class="tv" data-clip="cohort" data-title="Đọc bảng Cohort Retention"><span class="tv-p"><img src="images/hoc-thu/cohort.webp" alt="" width="960" height="540" loading="lazy"><i>▶</i><em>0:48</em></span><b>Đọc bảng Cohort Retention</b><small>Case study</small></button></div>
+    <div class="tv-row"><button type="button" class="tv" data-clip="quy-trinh" data-title="Quy trình phân tích dữ liệu và bước quyết định kết quả"><span class="tv-p"><img src="images/hoc-thu/quy-trinh.webp" alt="" width="960" height="540" loading="lazy"><i>Xem thử</i><em>0:42</em></span><b>Quy trình phân tích dữ liệu và bước quyết định kết quả</b><small>Mindset Orientation</small></button><button type="button" class="tv" data-clip="metrics" data-title="Input và Output metrics qua ví dụ Spotify"><span class="tv-p"><img src="images/hoc-thu/metrics.webp" alt="" width="960" height="540" loading="lazy"><i>Xem thử</i><em>0:53</em></span><b>Input và Output metrics qua ví dụ Spotify</b><small>Analytical Thinking</small></button><button type="button" class="tv" data-clip="sql" data-title="Tính business metrics bằng SQL"><span class="tv-p"><img src="images/hoc-thu/sql.webp" alt="" width="960" height="540" loading="lazy"><i>Xem thử</i><em>0:48</em></span><b>Tính business metrics bằng SQL</b><small>SQL &amp; Application</small></button><button type="button" class="tv" data-clip="duolingo" data-title="Duolingo chọn retention để tăng user mỗi ngày"><span class="tv-p"><img src="images/hoc-thu/duolingo.webp" alt="" width="960" height="540" loading="lazy"><i>Xem thử</i><em>1:10</em></span><b>Duolingo chọn retention để tăng user mỗi ngày</b><small>Case study</small></button><button type="button" class="tv" data-clip="cohort" data-title="Đọc bảng Cohort Retention"><span class="tv-p"><img src="images/hoc-thu/cohort.webp" alt="" width="960" height="540" loading="lazy"><i>Xem thử</i><em>0:48</em></span><b>Đọc bảng Cohort Retention</b><small>Case study</small></button></div>
     <div class="tz tv-cta">
       <div><h2>Muốn xem bản đầy đủ của 5&nbsp;video?</h2>
         <p>Nhắn “Học thử” qua Zalo. Mentor gửi bạn playlist học thử và tư vấn lộ trình miễn phí.</p></div>
