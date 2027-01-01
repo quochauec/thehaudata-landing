@@ -753,9 +753,9 @@
   .zone{scroll-margin-top:66px}
   .nav-links a{white-space:nowrap;display:block}
   .nav-links a.nav-home{font-size:1rem;line-height:1.2;padding-left:10px;padding-right:10px}
-  @media(max-width:1240px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
+  @media(max-width:1440px){nav{padding:0 22px}.nav-links a{padding:7px 9px;font-size:.78rem}}
   /* 8 nav items no longer fit below 1460px: switch to the hamburger menu there */
-  @media(max-width:1060px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
+  @media(max-width:1230px){.nav-hamburger{display:flex}.nav-links{display:none!important}}
   /* desktop: the hero card already lists the companies; strip only shows when .hero-visual is hidden */
   #logo-strip{display:none;background:var(--surface);border-top:1.5px solid var(--border2);border-bottom:1.5px solid var(--border2);padding:16px 40px}
   .ls-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.6;color:var(--muted);font-weight:600}
@@ -1159,11 +1159,11 @@
   </a>
   <ul class="nav-links">
     <li><a href="#hero">Home</a></li>
-    <li><a href="#ve-mentor">Mentor</a></li>
-    <li><a href="#khoa-sap-mo">Khoá học &amp; Học phí</a></li>
-    <li><a href="#chuong-trinh">Chương trình</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#feedback">Feedbacks</a></li>
+    <li><a href="#ve-mentor">Mentor profile</a></li>
+    <li><a href="#khoa-sap-mo">Khoá Học và Học Phí</a></li>
+    <li><a href="#chuong-trinh">Chương trình học</a></li>
+    <li><a href="#projects">Project học viên</a></li>
+    <li><a href="#feedback">Feedbacks học viên</a></li>
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="https://zalo.me/0362550761" target="_blank" class="nav-cta">💬 Nhắn Zalo giữ chỗ →</a></li>
   </ul>
@@ -1177,11 +1177,11 @@
 <div class="mobile-menu" id="mobileMenu" data-zone="mobile_menu" role="navigation" aria-label="Mobile navigation">
   <div class="mobile-menu-inner">
     <a href="#hero" class="mob-link">🏠 Home</a>
-    <a href="#ve-mentor" class="mob-link">👤 Mentor</a>
-    <a href="#khoa-sap-mo" class="mob-link">🔥 Khoá học &amp; Học phí</a>
-    <a href="#chuong-trinh" class="mob-link">📖 Chương trình</a>
-    <a href="#projects" class="mob-link">📁 Projects</a>
-    <a href="#feedback" class="mob-link">💬 Feedbacks</a>
+    <a href="#ve-mentor" class="mob-link">👤 Mentor profile</a>
+    <a href="#khoa-sap-mo" class="mob-link">🔥 Khoá Học và Học Phí</a>
+    <a href="#chuong-trinh" class="mob-link">📖 Chương trình học</a>
+    <a href="#projects" class="mob-link">📁 Project học viên</a>
+    <a href="#feedback" class="mob-link">💬 Feedbacks học viên</a>
     <a href="#faqs" class="mob-link">❓ FAQs</a>
     <div class="mob-cta-wrap">
       <a href="https://zalo.me/0362550761" target="_blank" class="mob-zalo-btn">💬 Nhắn Zalo tư vấn miễn phí</a>
@@ -1428,15 +1428,15 @@
 <section id="projects">
   <div class="container reveal">
     <h2 class="sec-title">Project học viên <span class="gt">làm trong khoá</span></h2>
-    <p class="sec-sub">24 deck capstone thuộc 6 lĩnh vực. Chọn một project, bấm vào slide để phóng to.</p>
+    <p class="sec-sub">25 deck capstone thuộc 6 lĩnh vực. Chọn một project, bấm vào slide để phóng to.</p>
     <div class="ps-filters" id="psFilters" role="tablist">
       <button class="ps-chip active" data-f="all">Tất cả</button>
-      <button class="ps-chip" data-f="ecom">🛒 E-commerce</button>
-      <button class="ps-chip" data-f="retail">🖥️ Retail</button>
       <button class="ps-chip" data-f="risk">🏦 Finance &amp; Risk</button>
+      <button class="ps-chip" data-f="ecom">🛒 E-commerce</button>
       <button class="ps-chip" data-f="game">🎮 Gaming</button>
-      <button class="ps-chip" data-f="fnb">☕ F&amp;B</button>
+      <button class="ps-chip" data-f="retail">🖥️ Retail</button>
       <button class="ps-chip" data-f="transport">✈️ Transport &amp; Airline</button>
+      <button class="ps-chip" data-f="fnb">☕ F&amp;B</button>
     </div>
 
     <div class="ps-stage">
@@ -1631,9 +1631,9 @@
   <div class="foot-col">
     <h4>Chương trình</h4>
     <ul>
-      <li><a href="#khoa-sap-mo">Khoá học &amp; Học phí</a></li>
-      <li><a href="#chuong-trinh">Chương trình</a></li>
-      <li><a href="#projects">Projects học viên</a></li>
+      <li><a href="#khoa-sap-mo">Khoá Học và Học Phí</a></li>
+      <li><a href="#chuong-trinh">Chương trình học</a></li>
+      <li><a href="#projects">Project học viên</a></li>
       <li><a href="#feedback">Feedbacks học viên</a></li>
       <li><a href="#faqs">FAQs</a></li>
     </ul>
@@ -1664,7 +1664,7 @@
 <!-- MOBILE FLOATING MENU (left) -->
 <div id="navfab" data-zone="nav_fab">
   <div class="nf-list" id="navfabList">
-    <a href="#hero"><i>🏠</i>Home</a><a href="#ve-mentor"><i>👤</i>Mentor</a><a href="#khoa-sap-mo"><i>🔥</i>Khoá học &amp; Học phí</a><a href="#chuong-trinh"><i>📖</i>Chương trình</a><a href="#projects"><i>📁</i>Projects</a><a href="#feedback"><i>💬</i>Feedbacks</a><a href="#faqs"><i>❓</i>FAQs</a>
+    <a href="#hero"><i>🏠</i>Home</a><a href="#ve-mentor"><i>👤</i>Mentor profile</a><a href="#khoa-sap-mo"><i>🔥</i>Khoá Học và Học Phí</a><a href="#chuong-trinh"><i>📖</i>Chương trình học</a><a href="#projects"><i>📁</i>Project học viên</a><a href="#feedback"><i>💬</i>Feedbacks học viên</a><a href="#faqs"><i>❓</i>FAQs</a>
   </div>
   <button type="button" class="nf-btn" id="navfabBtn" aria-label="Menu" aria-expanded="false" aria-controls="navfabList"><span></span><span></span><span></span></button>
 </div>
@@ -1794,29 +1794,30 @@
   // ── PROJECT SHOWCASE ──
   const PROJECTS = [
     {id:'credit-phuc', n:7, d:'risk', title:'Nova Bank: Credit Risk Analytics', who:'Đặng Huy Phúc · K13', tags:['SQL Server','Python','Power BI','Default drivers']},
-    {id:'gbe-nghi', n:8, d:'retail', title:'Global Electronics: Sales, Seasonality & Channels', who:'Nghi Huynh · Track 1', tags:['Seasonal trend','Category mix','Online vs In-store']},
-    {id:'air-thao', n:8, d:'transport', title:'Airline Loyalty Program: Card Tiers & Retention', who:'Thảo · K04', tags:['CLV','Card tier','Promotion impact']},
-    {id:'game', n:7, d:'game', title:'Player Retention & Monetization Optimization', who:'Game Analytics · Học viên TheHauData', tags:['Retention','Monetization','Issue tree']},
+    {id:'credit-tam', n:8, d:'risk', title:'SHBFinance: Credit Risk Analysis', who:'Thanh Tâm', tags:['Roll rate','Vintage','Logistic regression','K-means']},
+    {id:'fin-trang', n:7, d:'risk', title:'Financial Transactions: Fraud Patterns', who:'Mai Huyền Trang · K03', tags:['Fraud rate','Issue tree','Python']},
+    {id:'fuzzy-dung', n:8, d:'ecom', title:'Fuzzy Store: Cross-sell & Profit per Order', who:'Pham Do Phuong Dung · Track 2', tags:['Issue tree','Cross-sell','Refund analysis','Impact sizing']},
     {id:'fuzzy', n:8, d:'ecom', title:'Fuzzy Store: Products, Traffic & Customers', who:'Nguyễn Quang Huy', tags:['Issue tree','Conversion funnel','Basket analysis']},
     {id:'thelook-dan', n:7, d:'ecom', title:'The Look: Sales, Customer & Product Portfolio', who:'Chu Ngọc Linh Đan', tags:['Cohort retention','RFM','Product portfolio']},
-    {id:'credit-tam', n:8, d:'risk', title:'SHBFinance: Credit Risk Analysis', who:'Thanh Tâm', tags:['Roll rate','Vintage','Logistic regression','K-means']},
-    {id:'gbe-my', n:8, d:'retail', title:'Global Electronics: Location & Customer Analysis', who:'Tra My · Track 2', tags:['Growth framework','Revenue per m²','Cohort retention']},
-    {id:'food-anh', n:8, d:'fnb', title:'Food App: Customer Segmentation & Campaigns', who:'Hong Anh · K03', tags:['Issue tree','Clustering','Campaign response']},
     {id:'thelook-nhan', n:7, d:'ecom', title:'The Look: Traffic, User Funnel & Behaviors', who:'Nguyễn Lê Phúc Nhân · K07', tags:['Funnel','Traffic source','RFM']},
-    {id:'train-tung', n:8, d:'transport', title:'UK Train: Growing Revenue via Routes & AOV', who:'Hoang Tung · K08', tags:['AOV','Route analysis','Time of day']},
-    {id:'fin-trang', n:7, d:'risk', title:'Financial Transactions: Fraud Patterns', who:'Mai Huyền Trang · K03', tags:['Fraud rate','Issue tree','Python']},
     {id:'thelook-khang', n:7, d:'ecom', title:'Look E-commerce: Insights & Analysis', who:'Võ Hưng Khang', tags:['Basket analysis','LTV drivers','Return rate']},
-    {id:'coffee-ngan', n:8, d:'fnb', title:'Coffee Rewards Program Optimization', who:'Ngân Nguyễn · K11', tags:['Data cleaning','Offer analysis','RFM']},
-    {id:'gbe-thao', n:7, d:'retail', title:'Global Electronics: Customer Segmentation', who:'Phuong Thao · Track 1', tags:['RFM','Cohort retention','Segmentation']},
-    {id:'air-tung', n:8, d:'transport', title:'Airline Loyalty: Card Tier & Promotion Analysis', who:'Hoang Tung · K08', tags:['Card tier','CLV','Promotion vs Standard']},
     {id:'thelook-ngan', n:8, d:'ecom', title:'The Look: Traffic, Growth & Operations', who:'Trần Lê Ngân · K11', tags:['SQL','Funnel','Revenue growth','Operations']},
-    {id:'train-thao', n:8, d:'transport', title:'UK Train: Revenue, Delays & Refunds', who:'Phương Thảo Nguyễn', tags:['Issue tree','Punctuality','Refund drivers']},
     {id:'thelook-bang', n:7, d:'ecom', title:'The Look: Business Performance & Customer Insights', who:'Thiên Băng · K06', tags:['Sales performance','Cohort','Root cause']},
+    {id:'thelook-trang', n:6, d:'ecom', title:'The Look: Customer Segmentation & Behavior', who:'Mai Huyền Trang · K03', tags:['Power BI','Segmentation','RFM']},
+    {id:'game', n:7, d:'game', title:'Player Retention & Monetization Optimization', who:'Game Analytics · Học viên TheHauData', tags:['Retention','Monetization','Issue tree']},
+    {id:'gbe-nghi', n:8, d:'retail', title:'Global Electronics: Sales, Seasonality & Channels', who:'Nghi Huynh · Track 1', tags:['Seasonal trend','Category mix','Online vs In-store']},
+    {id:'gbe-my', n:8, d:'retail', title:'Global Electronics: Location & Customer Analysis', who:'Tra My · Track 2', tags:['Growth framework','Revenue per m²','Cohort retention']},
+    {id:'gbe-thao', n:7, d:'retail', title:'Global Electronics: Customer Segmentation', who:'Phuong Thao · Track 1', tags:['RFM','Cohort retention','Segmentation']},
+    {id:'air-thao', n:8, d:'transport', title:'Airline Loyalty Program: Card Tiers & Retention', who:'Thảo · K04', tags:['CLV','Card tier','Promotion impact']},
+    {id:'train-tung', n:8, d:'transport', title:'UK Train: Growing Revenue via Routes & AOV', who:'Hoang Tung · K08', tags:['AOV','Route analysis','Time of day']},
+    {id:'air-tung', n:8, d:'transport', title:'Airline Loyalty: Card Tier & Promotion Analysis', who:'Hoang Tung · K08', tags:['Card tier','CLV','Promotion vs Standard']},
+    {id:'train-thao', n:8, d:'transport', title:'UK Train: Revenue, Delays & Refunds', who:'Phương Thảo Nguyễn', tags:['Issue tree','Punctuality','Refund drivers']},
     {id:'air-nguyen', n:8, d:'transport', title:'Airline Loyalty Program Analytics', who:'Phi Hanh Nguyen · K04', tags:['Customer trend','Redemption rate','Retention']},
     {id:'train-linh', n:7, d:'transport', title:'UK Train: Operations & Passenger Behavior', who:'Linh Lê', tags:['Purchase patterns','Delay root cause','Issue tree']},
     {id:'rail-ivy', n:6, d:'transport', title:'UK National Rail: Customer Behavior', who:'Ivy Phan · K06', tags:['Python','Segmentation','Customer profiles']},
-    {id:'cafe-dat', n:5, d:'fnb', title:'Cafe Rewards: Insights & Analysis', who:'Phạm Thành Đạt · K01', tags:['Power BI','Offer performance','Clustering']},
-    {id:'thelook-trang', n:6, d:'ecom', title:'The Look: Customer Segmentation & Behavior', who:'Mai Huyền Trang · K03', tags:['Power BI','Segmentation','RFM']}
+    {id:'food-anh', n:8, d:'fnb', title:'Food App: Customer Segmentation & Campaigns', who:'Hong Anh · K03', tags:['Issue tree','Clustering','Campaign response']},
+    {id:'coffee-ngan', n:8, d:'fnb', title:'Coffee Rewards Program Optimization', who:'Ngân Nguyễn · K11', tags:['Data cleaning','Offer analysis','RFM']},
+    {id:'cafe-dat', n:5, d:'fnb', title:'Cafe Rewards: Insights & Analysis', who:'Phạm Thành Đạt · K01', tags:['Power BI','Offer performance','Clustering']}
   ];
   (function(){
     const list=document.getElementById('psList'), img=document.getElementById('psImg'), thumbs=document.getElementById('psThumbs');
