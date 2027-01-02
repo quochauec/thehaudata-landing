@@ -967,6 +967,7 @@
   .pg-h p{font-size:.92rem;line-height:1.5;color:#fff;margin-top:4px}
   .pg-t .md summary b,.pg-t .md summary::after,.pg-t .md-ic,.pg-t .ck-more{color:#00707D}
   .pg .cp{margin-top:0;padding:20px;grid-template-columns:1fr;gap:14px;border-width:1.5px}.pg .cp h3{font-size:1.2rem}.pg .cp p{font-size:.92rem}.pg .cp-n{justify-content:space-between;gap:12px}.pg .cp-n b{font-size:1.7rem}.pg .cp-d{gap:6px}.pg .cp-d span{font-size:.8rem;padding:4px 10px}.pg .cp-a{padding:0}
+  .pg-note{font-size:.88rem;line-height:1.55;color:var(--ink2);border-left:3px solid #00838F;padding:2px 0 2px 12px}
   .md-k{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:#00707D;color:#fff;font-weight:900;font-size:.86rem;display:grid;place-items:center}
   .md li small{display:block;font-size:.86rem;font-weight:500;color:var(--muted);margin-top:2px}
   @media(min-width:901px){.pg-h{min-height:136px}}
@@ -1259,7 +1260,7 @@
       <p class="hero-desc">Dù bạn muốn trở thành Analyst hay chỉ muốn dùng data tốt hơn trong công việc hiện tại, ở đây đều có khoá dành cho bạn.</p>
       <div class="hr">
         <a href="#khoa-20" class="hr-i"><span class="hr-ic">🎯</span><span><small>Bạn muốn làm Analyst</small><b>Pro Analyst with Agentic AI</b>SQL, Python, Power BI, Statistics và Analytical Thinking, học từ số 0.</span><em>→</em></a>
-        <a href="/power-bi/" class="hr-i hr-n"><span class="hr-ic">📊</span><span><small>Bạn làm sales, marketing, vận hành, tài chính <mark>Khoá mới</mark></small><b>Power BI &amp; Agentic Data</b>Tự làm dashboard, giao việc lặp lại cho AI. Không cần biết code hay SQL.</span><em>→</em></a>
+        <a href="#khoa-moi" class="hr-i hr-n"><span class="hr-ic">📊</span><span><small>Bạn làm sales, marketing, vận hành, tài chính <mark>Khoá mới</mark></small><b>Power BI &amp; Agentic Data</b>Tự làm dashboard, giao việc lặp lại cho AI. Không cần biết code hay SQL.</span><em>→</em></a>
       </div>
       <div class="hero-actions">
         <a href="https://zalo.me/0362550761" target="_blank" class="btn-p" style="white-space:nowrap">💬 Nhắn Zalo chọn khoá phù hợp</a>
@@ -1410,7 +1411,7 @@
         <div class="enrol"><div class="enrol-t"><span>Tiến độ tuyển sinh</span><b>Đã fill 10%</b></div><div class="enrol-b" aria-hidden="true"><i style="width:10%"></i></div></div>
         <div class="ck-price"><b>4.000.000đ</b> <s>4.500.000đ</s><span>cho 10 bạn đăng ký đầu tiên trong tháng 1/2027. Sau đó học phí là 4.500.000đ.</span></div>
         <a href="https://zalo.me/0362550761" target="_blank" class="btn-p">💬 Giữ chỗ khoá Power BI</a>
-        <a href="/power-bi/" class="ck-more" data-cta="powerbi_page">Xem chi tiết khoá&nbsp;→</a>
+        <a href="#ct-power-bi" class="ck-more">Xem chương trình&nbsp;→</a>
       </article>
     </div>
     <ol class="pr-steps" id="process"><li>Nhắn Zalo mentor</li><li>Chọn cách học</li><li>Đặt cọc giữ chỗ</li><li>Vào học</li></ol>
@@ -1494,7 +1495,8 @@
           <li><span class="md-ic">✓</span><span>Capstone đưa vào portfolio</span></li>
         </ul>
       </details>
-      <a href="/power-bi/" class="ck-more" data-cta="powerbi_page">Xem chi tiết khoá Power BI&nbsp;→</a>
+      <p class="pg-note">Cách học xuyên suốt khoá: làm tay một lần cho hiểu, giao cho agent, rồi so kết quả với bản tự làm.</p>
+      <p class="pg-note">Lớp dùng Power BI Desktop (chạy trên Windows) và Claude. Một số bài cần gói Claude trả phí, mentor sẽ nói rõ khi bạn đăng ký.</p>
       </div>
     </div>
   </div>
@@ -2192,7 +2194,6 @@
     if (/instagram\.com/.test(h)) return 'instagram';
     if (/linkedin\.com/.test(h)) return 'linkedin';
     if (/substack\.com/.test(h)) return 'substack';
-    if (/power-bi/.test(h)) return 'powerbi_page';
     if (/discord/.test(h)) return 'discord';
     if (/facebook\.com|fb\.com/.test(h)) return 'facebook';
     if (/^mailto:/.test(h)) return 'email';
