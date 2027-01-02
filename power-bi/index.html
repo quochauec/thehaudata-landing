@@ -901,12 +901,12 @@
   .ck{overflow:hidden}
   .ck-end{margin-top:auto}
   .en{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;margin:-24px -24px 18px;padding:13px 24px;color:#fff;font-size:.86rem;line-height:1.4;font-weight:600}
-  .en-1{background:linear-gradient(100deg,#5B21FF,#A21CCF)}.en-2{background:linear-gradient(100deg,#B93E00,#D14900)}.en-3{background:linear-gradient(100deg,#00697A,#007F6E)}
+  .en-1{background:linear-gradient(100deg,#5B21FF,#A21CCF)}.en-3{background:linear-gradient(100deg,#00697A,#007F6E)}
   .en b{display:block;font-family:var(--font-display);font-weight:900;font-size:1.1rem;line-height:1.3}
   .en i{width:11px;height:11px;border-radius:50%;background:#fff;flex-shrink:0;animation:enp 1.8s ease-out infinite}
   @keyframes enp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
   .en::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-120%);animation:ens 4.5s ease-in-out infinite;pointer-events:none}
-  .en-2::after{animation-delay:.5s}.en-3::after{animation-delay:1s}
+  .en-3::after{animation-delay:1s}
   @keyframes ens{0%,45%{transform:translateX(-120%)}85%,100%{transform:translateX(320%)}}
   @media(max-width:900px){.en{margin:-18px -18px 14px;padding:12px 18px}}
   @media(prefers-reduced-motion:reduce){.en i,.en::after{animation:none}}
@@ -930,14 +930,22 @@
     .us-flow{gap:7px 17px;margin-top:14px}.us-flow span{font-size:.78rem;padding:5px 9px}.us-flow span+span::before{left:-15px}
   }
   /* course cards */
-  .ck-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .ck-grid{display:grid;grid-template-columns:1.85fr 1fr;gap:18px;margin-top:26px}
   .ck{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;scroll-margin-top:84px}
   .ck-hot{border:2px solid var(--violet);box-shadow:var(--shadow)}
   .ck-tag{align-self:flex-start;font-size:.8rem;font-weight:800;color:var(--violet);background:var(--violet-pale);border-radius:30px;padding:4px 12px}
-  .ck-tag-o{color:#B84A00;background:var(--amber-lite)}.ck-tag-t{color:#00707D;background:var(--teal-lite)}
+  .ck-tag-t{color:#00707D;background:var(--teal-lite)}
   .ck h3{font-family:var(--font-display);font-weight:900;font-size:1.25rem;line-height:1.25;margin:12px 0 8px}
   .ck-who{font-size:.93rem;line-height:1.55;color:var(--ink2)}
   .ck-facts{list-style:none;margin:12px 0 16px;display:grid;gap:5px;font-size:.9rem;font-weight:600;color:var(--ink2)}
+  /* two study formats inside the Pro Analyst card */
+  .op-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;flex:1}
+  .op{display:flex;flex-direction:column;background:var(--bg);border:1.5px solid var(--border);border-radius:16px;padding:18px;scroll-margin-top:84px}
+  .op h4{font-family:var(--font-display);font-weight:900;font-size:1.12rem;color:var(--ink)}
+  .op .btn-p{padding-left:12px;padding-right:12px;white-space:nowrap}
+  .op-who{font-size:.88rem;line-height:1.5;color:var(--ink2);margin-top:3px}
+  .op-both{font-size:.9rem;line-height:1.55;color:var(--ink2);margin-top:14px;text-align:center}.op-both+.ck-more{text-align:center}
+  @media(max-width:900px){.op-grid{grid-template-columns:1fr;gap:12px;margin-top:12px}.op{padding:16px 14px}.op-both{text-align:left}}
   .enrol{margin:auto 0 16px}.enrol+.ck-price{margin-top:0}
   .enrol-t{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;font-weight:700;color:var(--ink2);margin-bottom:7px}.enrol-t b{font-weight:900;color:var(--violet)}
   .enrol-b{height:10px;border-radius:10px;background:var(--violet-pale);overflow:hidden}.enrol-b i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#5B21FF,#C026D3)}
@@ -949,7 +957,21 @@
   .ck-more,.ps-all a,.pr-form a{display:inline-block;color:var(--violet);font-weight:800;font-size:.92rem;text-decoration:none;padding:10px 0}
   .ck .btn-p+.ck-more{text-align:center}
   /* programme */
-  .md-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;align-items:start}
+  /* two programmes side by side, divider in the gap */
+  .pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:28px;position:relative}
+  .pg-grid::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(180deg,var(--violet),#00838F)}
+  .pg{display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:84px}
+  .pg-h{padding:18px 20px;border-radius:var(--radius);color:#fff;background:linear-gradient(100deg,#5B21FF,#A21CCF)}
+  .pg-t .pg-h{background:linear-gradient(100deg,#00697A,#007F6E)}
+  .pg-h h3{font-family:var(--font-display);font-weight:900;font-size:1.25rem;line-height:1.3;color:#fff}
+  .pg-h p{font-size:.92rem;line-height:1.5;color:#fff;margin-top:4px}
+  .pg-t .md summary b,.pg-t .md summary::after,.pg-t .md-ic,.pg-t .ck-more{color:#00707D}
+  .pg .cp{margin-top:0;padding:20px;grid-template-columns:1fr;gap:14px;border-width:1.5px}.pg .cp h3{font-size:1.2rem}.pg .cp p{font-size:.92rem}.pg .cp-n{justify-content:space-between;gap:12px}.pg .cp-n b{font-size:1.7rem}.pg .cp-d{gap:6px}.pg .cp-d span{font-size:.8rem;padding:4px 10px}.pg .cp-a{padding:0}
+  .md-k{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:#00707D;color:#fff;font-weight:900;font-size:.86rem;display:grid;place-items:center}
+  .md li small{display:block;font-size:.86rem;font-weight:500;color:var(--muted);margin-top:2px}
+  @media(min-width:901px){.pg-h{min-height:136px}}
+  @media(max-width:1100px) and (min-width:901px){.pg-grid{gap:44px}}
+  @media(max-width:900px){.pg-grid{grid-template-columns:1fr;gap:57px;margin-top:18px}.pg-grid::before{display:none}.pg{gap:12px}.pg+.pg{position:relative}.pg+.pg::before{content:"";position:absolute;top:-30px;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violet),#00838F)}.pg-h{padding:15px 16px}.pg-h h3{font-size:1.12rem}}
   .md{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
   .md summary,#mentee-proof>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 18px;font-weight:800;font-size:.98rem;color:var(--ink)}
   .md summary::-webkit-details-marker,#mentee-proof>summary::-webkit-details-marker{display:none}
@@ -1034,9 +1056,7 @@
   .cm-grid figcaption{padding:14px 16px;font-size:.9rem;line-height:1.5;color:var(--ink2)}
   .cm-grid figcaption b{display:block;color:var(--ink);font-size:.98rem}
   /* pricing */
-  .pr-both{margin-top:22px}
   #process{background:none}#process li::before{background:#fff}
-  .pr-both{font-size:.95rem;color:var(--ink2);line-height:1.6;text-align:center}
   .pr-steps{list-style:none;counter-reset:n;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:20px}
   .pr-steps li{counter-increment:n;display:flex;align-items:center;gap:9px;font-weight:700;font-size:.93rem;color:var(--ink)}
   .pr-steps li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--violet-pale);color:var(--violet);font-weight:900;display:grid;place-items:center;flex-shrink:0}
@@ -1119,7 +1139,7 @@
     #navfab.open .nf-list{visibility:visible}#navfab.open .nf-list a{opacity:1;transform:none}
   }
   button:focus-visible,summary:focus-visible,#side-rail a:focus-visible{outline:3px solid var(--violet-mid);outline-offset:2px}
-  @media(min-width:901px) and (max-width:1359px){section,#company-logos,#upcoming,#projects,#community,#hero,#cta-final{padding-left:40px!important;padding-right:74px!important}.ck-grid,.md-grid{gap:14px}.hero-inner{grid-template-columns:1fr 410px;gap:40px}}
+  @media(min-width:901px) and (max-width:1359px){section,#company-logos,#upcoming,#projects,#community,#hero,#cta-final{padding-left:40px!important;padding-right:74px!important}.ck-grid{gap:14px}.hero-inner{grid-template-columns:1fr 410px;gap:40px}}
   @media(max-width:900px){
     #side-rail{display:none}
     #mobile-cta-bar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
@@ -1140,7 +1160,7 @@
     #upcoming,#tracks,#company-logos,#projects,#feedback,#community,#faq{padding:44px 16px}
     #hoc-vien section+section,#community{padding-top:0}
     .sec-title{font-size:1.65rem}
-    .ck-grid,.md-grid{grid-template-columns:1fr;gap:12px;margin-top:18px}
+    .ck-grid{grid-template-columns:1fr;gap:12px;margin-top:18px}
     .ck{padding:18px}.ck h3{font-size:1.15rem;margin:10px 0 6px}.ck-facts{margin:10px 0 12px}.ck-price{padding-top:12px;margin-bottom:10px}
     .ck-more{padding:12px 0}
     .ck-hot .ck-more{padding-bottom:0}
@@ -1153,7 +1173,6 @@
     .fs-grid>*{flex:0 0 84%;scroll-snap-align:start}
     .fs-hero{padding:24px 20px}.fs-num{font-size:3.6rem}.fs-hero-t{font-size:1.12rem}.fs-hero-p{display:none}
     .cm-grid{gap:10px;margin-top:14px}.cm-grid img{height:110px}.cm-grid figcaption{padding:11px 12px;font-size:.84rem}.cm-grid figcaption b{font-size:.88rem;line-height:1.35;margin-bottom:3px}
-    .pr-both{text-align:left}
     .pr-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;justify-content:start}
     #cta-final{padding:48px 18px 52px}#cta-final p{margin-bottom:20px}#cta-final .btn-s{display:flex}
     footer{grid-template-columns:1fr 1fr;gap:24px 16px;padding:36px 18px 24px}
@@ -1168,7 +1187,7 @@
   @media(prefers-reduced-motion:reduce){.ms-panel,.ms-back,.fb-list>*,.fb-tip,.nf-list a,.nf-btn span{transition:none}#fab.hint .fb-btn{animation:none}}
   #new-course{padding-top:110px}.nc-mods-2{margin-top:26px}.nc-price{margin-top:0}.nc-price b{font-size:1.9rem}.pb-back{text-align:center;padding:0 20px 56px;background:var(--surface)}.pb-back a{color:var(--violet);font-weight:800;text-decoration:none}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mình trái ngành, chưa biết SQL thì có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: \"Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL.\" Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước."}}, {"@type": "Question", "name": "Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?", "acceptedAnswer": {"@type": "Answer", "text": "Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn."}}, {"@type": "Question", "name": "Lớp học lúc mấy giờ? Lỡ buổi thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại."}}, {"@type": "Question", "name": "Ngoài giờ học cần dành bao nhiêu thời gian?", "acceptedAnswer": {"@type": "Answer", "text": "Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần."}}, {"@type": "Question", "name": "Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Khoá Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Khoá Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Khoá Power BI và Agentic Data 4.500.000 VNĐ, giảm còn 4.000.000 VNĐ cho 10 bạn đăng ký đầu tiên trong tháng 1/2027. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng."}}, {"@type": "Question", "name": "Ngoài giờ học, mình hỏi bài ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: \"Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project.\""}}, {"@type": "Question", "name": "Học xong có được hỗ trợ xin việc không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio."}}, {"@type": "Question", "name": "Cần chuẩn bị máy gì? Dùng MacBook có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt."}}, {"@type": "Question", "name": "Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mình trái ngành, chưa biết SQL thì có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Lộ trình bắt đầu từ SQL Foundation và bài tập khó dần theo từng buổi. Nhiều mentee vào lớp khi chưa biết gì về SQL, có bạn viết lại sau khoá: \"Em bắt đầu khoá học từ con số 0, newbie hoàn toàn với SQL. Sau khi hoàn thành khoá, em đã nắm vững các câu lệnh và các hàm trong SQL.\" Nếu vẫn phân vân, bạn học thử TheHauData Lab miễn phí trước."}}, {"@type": "Question", "name": "Live Zoom và Online Hybrid khác nhau thế nào? Nên chọn cái nào?", "acceptedAnswer": {"@type": "Answer", "text": "Live Zoom có 28 buổi: 21 buổi học live qua Zoom với mentor và 7 buổi video. Bài tập nào cũng được chấm chữa, cuối khoá bạn trình bày project và nhận feedback trực tiếp. Online Hybrid học qua video, khi cần thì hẹn live catch-up 1:1 với mentor. Bạn cần người kèm sát thì chọn Live Zoom. Bạn tự học tốt và lịch làm việc khó cố định thì Hybrid hợp hơn."}}, {"@type": "Question", "name": "Lớp học lúc mấy giờ? Lỡ buổi thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Lớp học 2 buổi mỗi tuần, thường bắt đầu lúc 19h45 (giờ Việt Nam), mỗi buổi khoảng 2 tiếng. Buổi nào lỡ thì bạn xem lại record, vì buổi học nào cũng được ghi lại."}}, {"@type": "Question", "name": "Ngoài giờ học cần dành bao nhiêu thời gian?", "acceptedAnswer": {"@type": "Answer", "text": "Sau mỗi buổi có bài tập về nhà, thường mất khoảng 1,5 đến 2 tiếng. Mentee hay nói bài tập khá khó nhưng dùng được ngay khi đi làm, nên bạn chừa thời gian làm bài đều trong tuần."}}, {"@type": "Question", "name": "Học phí bao nhiêu? Sinh viên được hỗ trợ thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Khoá Pro Analyst có 2 hình thức: Live Zoom 6.000.000 VNĐ, giảm còn 5.500.000 VNĐ cho sinh viên và bạn được học viên cũ giới thiệu (số suất có hạn). Online Hybrid 4.000.000 VNĐ, giảm còn 3.700.000 VNĐ. Khoá Power BI và Agentic Data 4.500.000 VNĐ, giảm còn 4.000.000 VNĐ cho 10 bạn đăng ký đầu tiên trong tháng 1/2027. Sinh viên còn được chia học phí ra đóng theo đợt, mentor xét duyệt từng trường hợp. Hạn đóng học phí thường là 1 tháng sau ngày khai giảng."}}, {"@type": "Question", "name": "Ngoài giờ học, mình hỏi bài ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor, vướng lúc nào hỏi lúc đó. Một mentee viết trong khảo sát sau khoá: \"Mentor hỗ trợ cực kỳ nhiệt tình, em thích nhất là trong quá trình học có thể hỏi bất cứ khi nào vướng mắc về bài tập hay project.\""}}, {"@type": "Question", "name": "Học xong có được hỗ trợ xin việc không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Mentor review CV 1-1, tư vấn ứng tuyển, cho bạn tập phỏng vấn thử và coffee chat để định hướng lộ trình. Nếu CV phù hợp, bạn được ưu tiên giới thiệu tới network của mentor. Khoá không cam kết việc làm. Cuối khoá bạn có capstone project để đưa vào portfolio."}}, {"@type": "Question", "name": "Cần chuẩn bị máy gì? Dùng MacBook có học được không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn cần một chiếc laptop. Lớp dùng SQL Server và Power BI Desktop, hai phần mềm này chỉ chạy trên Windows, nên bạn dùng MacBook sẽ được team hỗ trợ cài đặt. Mentee đăng ký khoá cũng được cấp TheHauData Lab bản đầy đủ để luyện SQL ngay trên trình duyệt."}}, {"@type": "Question", "name": "Đăng ký giữ chỗ thế nào? Hỏi về chính sách khoá học ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn nhắn Zalo cho mentor (0362 550 761) để giữ chỗ. Các câu hỏi về chính sách khoá học bạn cũng hỏi mentor qua Zalo. Nếu muốn, bạn có thể điền form đăng ký."}}]}</script>
 </head>
 <body>
 
